@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Wind Turbine Square-Cube Law</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Scaling Limit Lab</div><h1>Adjust rotor diameter &amp; mass exponent</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Rotor diameter (m) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="100" max="300" step="10" value="240"></div>
+<div class="ctl"><label>Mass exponent <span class="v" id="l-e"></span></label><input id="r-e" type="range" min="2.0" max="3.0" step="0.05" value="2.35"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Blade mass / MW vs. naive R³</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Wind Square-Cube Law', brandSub: 'R² Power vs R³ Blade Mass', repo: 'https://github.com/sanh2o/open-calc-energy-grid', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { rotorScale } from './js/model.js';
+const data = await (await fetch('./data/wind.json')).json();
+const rd=document.getElementById('r-d'),re=document.getElementById('r-e');
+function render(){const dm=+rd.value,ex=+re.value,r=rotorScale(data,dm,{exp:ex});document.getElementById('l-d').textContent=`${dm} m`;document.getElementById('l-e').textContent=ex.toFixed(2);
+document.getElementById('ck').innerHTML=`<div class="kpi"><b>${r.powerMw.toFixed(1)} MW</b><span>Power</span></div><div class="kpi good"><b>${r.effMassT.toFixed(0)} t</b><span>Single blade</span></div><div class="kpi"><b>${r.effTPerMw.toFixed(1)} t/MW</b><span>Your exponent</span></div><div class="kpi bad"><b>${r.naiveTPerMw.toFixed(1)} t/MW</b><span>Naive R³</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=120,sx=scale(0,Math.max(25,r.naiveTPerMw)*1.15,140,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+[['Your blade',r.effTPerMw,COL.teal],['Naive R³',r.naiveTPerMw,COL.terra]].forEach(([l,v,c],i)=>{const y=20+i*44;text(g,132,y+18,l,{'text-anchor':'end','font-size':12});svg('rect',{x:140,y:y+4,width:Math.max(3,sx(v)-140),height:22,rx:3,fill:c},g);text(g,sx(v)+6,y+19,`${v.toFixed(1)} t/MW`,{class:'lbl'});});}
+[rd,re].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

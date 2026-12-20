@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · 24 °C AC Saving</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Setpoint Calculator</div><h1>Compare baseline and target AC temperatures</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label for="sel-from">Baseline setpoint</label><select id="sel-from"><option value="18">18 °C</option><option value="20" selected>20 °C</option><option value="22">22 °C</option></select></div>
+<div class="ctl"><label>Target setpoint <span class="v" id="l-to"></span></label><input id="r-to" type="range" min="22" max="28" step="1" value="24"></div>
+<div class="ctl"><label>AC stock (M units) <span class="v" id="l-st"></span></label><input id="r-st" type="range" min="50" max="200" step="10" value="100"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Peak GW shaved across stock size</h3><div id="chart-x"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, fmt, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { acSavings } from './js/model.js';
+renderChrome({ brandMain: '24 °C AC Saving', brandSub: 'BEE Mandate', repo: 'https://github.com/sanh2o/open-calc-energy-grid', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span>' });
+const sel = document.getElementById('sel-from'), rto = document.getElementById('r-to'), rst = document.getElementById('r-st');
+function render() {
+  const fromC = +sel.value, toC = +rto.value, stockM = +rst.value;
+  document.getElementById('l-to').textContent = `${toC} °C`; document.getElementById('l-st').textContent = `${stockM}M`;
+  history.replaceState(null, '', `?${new URLSearchParams({ from: String(fromC), to: String(toC), st: String(stockM) })}`);
+  const r = acSavings({ fromC, toC, stockM });
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi good"><b>${r.peakGwShaved.toFixed(1)} GW</b><span>Peak shaved</span></div><div class="kpi"><b>${r.nationalTwhYr.toFixed(1)} TWh</b><span>Annual savings</span></div><div class="kpi warn"><b>${(r.saveFrac*100).toFixed(0)}%</b><span>Unit power cut</span></div><div class="kpi good"><b>₹${fmt.in(r.rsPerUnitYr)}</b><span>Saved / AC / yr</span></div>`;
+  const host = clear(document.getElementById('chart-x')), W = 540, H = 185, sx = scale(50, 200, 48, W-16), mx = Math.max(10, acSavings({ fromC, toC, stockM: 200 }).peakGwShaved*1.15), sy = scale(0, mx, H-30, 16);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = [50,80,100,130,160,200].map((st) => [st, acSavings({ fromC, toC, stockM: st }).peakGwShaved]);
+  svg('path', { d: pts.map(([x,y],i)=>`${i===0?'M':'L'}${sx(x)},${sy(y)}`).join(' '), fill:'none', stroke: COL.teal, 'stroke-width': 2.5 }, s);
+  svg('circle', { cx: sx(stockM), cy: sy(r.peakGwShaved), r: 5, fill: COL.ochre }, s);
+  [50,100,150,200].forEach((x) => text(s, sx(x), H-10, `${x}M`, {'text-anchor':'middle', class:'lbl'}));
+}
+[sel, rto, rst].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

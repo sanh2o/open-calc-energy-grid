@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Europe Negative-Price Solar Tax</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Cannibalization Lab</div><h1>Adjust negative-price hours &amp; BESS shifting</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Base capture ratio <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="0.4" max="0.95" step="0.05" value="0.65"></div>
+<div class="ctl"><label>Co-located BESS lift <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="0" max="0.30" step="0.02" value="0.12"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Capture price (€/MWh) vs. €75 baseload</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Negative-Price Solar Tax', brandSub: 'Capture Rate vs Baseload', repo: 'https://github.com/sanh2o/open-calc-energy-grid', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { captureMetrics } from './js/model.js';
+const rr=document.getElementById('r-r'),rs=document.getElementById('r-s');
+function render(){const cr=+rr.value,sl=+rs.value,r=captureMetrics({capture_ratio:cr},{baseEur:75,storageLift:sl});document.getElementById('l-r').textContent=`${Math.round(cr*100)}%`;document.getElementById('l-s').textContent=`+${Math.round(sl*100)} pp`;
+document.getElementById('ck').innerHTML=`<div class="kpi good"><b>€${r.captureEur.toFixed(1)}</b><span>Effective €/MWh</span></div><div class="kpi"><b>${(r.effRatio*100).toFixed(0)}%</b><span>Capture ratio</span></div><div class="kpi warn"><b>−${Math.max(0,r.revLossPct).toFixed(0)}%</b><span>vs baseload</span></div><div class="kpi"><b>+€${(sl*75).toFixed(1)}</b><span>BESS lift / MWh</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=120,sx=scale(0,85,140,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+[['Without BESS',cr*75,COL.terra],['With BESS',r.captureEur,COL.teal]].forEach(([l,v,c],i)=>{const y=20+i*44;text(g,132,y+18,l,{'text-anchor':'end','font-size':12});svg('rect',{x:140,y:y+4,width:Math.max(3,sx(v)-140),height:22,rx:3,fill:c},g);text(g,sx(v)+6,y+19,`€${v.toFixed(1)}`,{class:'lbl'});});}
+[rr,rs].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

@@ -1,0 +1,4 @@
+case,cap_yr,demand_yr,end_queue_4yr,lead_time_yrs
+flat,100,95,160,1.60
+surge,100,125,280,2.80
+expanded,135,125,140,1.04

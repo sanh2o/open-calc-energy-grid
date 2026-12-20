@@ -1,0 +1,5 @@
+tier,usd_kwh,mult_vs_grid,annual_usd
+grid,0.14,1.00,409
+solar_lfp,0.24,1.71,701
+inverter,0.34,2.43,993
+diesel,0.58,4.14,1694

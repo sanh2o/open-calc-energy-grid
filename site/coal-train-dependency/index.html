@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coal-Train Dependency</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #138 · Rail Cross-Subsidy</div><h1>What happens to Indian Railways if coal power shrinks?</h1><p class="thesis">Coal accounts for <strong>~48% of freight revenue (₹81,600 cr/yr)</strong>, helping cover a <strong>₹65,000 cr passenger deficit</strong>. Halving coal freight opens a <strong>₹40,800 cr revenue hole</strong> — equal to raising every passenger ticket by <strong>+56%</strong> if non-coal freight doesn’t replace it.</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Passenger fare hike required to offset coal freight loss (%)</h3><div id="chart-ct"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Coal-exit shock table (gross revenue basis)</h3><a class="small" href="calculator.html">Simulate coal exit &amp; fare hike →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, fmt, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { coalShock, shockTable } from './js/model.js';
+renderChrome({ brandMain: 'Coal-Train Dependency', brandSub: 'Indian Railways cross-subsidy', repo: 'https://github.com/sanh2o/open-calc-energy-grid', tabs: [['home','index.html','Overview'],['calc','calculator.html','Shock Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>FY24 benchmark rail ratios</span><span>MIT License</span>' });
+const data = await (await fetch('./data/rail.json')).json();
+const s50 = coalShock(data, { coalCutPct: 0.5 }), rows = shockTable(data);
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi warn"><b>₹${fmt.in(s50.coalRevCr)} cr</b><span>Annual coal freight rev</span></div><div class="kpi bad"><b>₹${fmt.in(s50.lostCoalRevCr)} cr</b><span>Gross loss at −50% coal</span></div><div class="kpi bad"><b>+${s50.equivPaxHikePct.toFixed(1)}%</b><span>Equiv. pax fare hike</span></div><div class="kpi"><b>₹${fmt.in(s50.paxDeficitCr)} cr</b><span>Current pax deficit</span></div>`;
+const W = 680, H = 205, sx = scale(0, 105, 110, W-65), s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-ct'));
+rows.forEach((r, i) => { const y = 18 + i*36; text(s, 102, y+17, `−${r.cutPct}% coal`, {'text-anchor':'end','font-size':11.5}); const b = svg('rect',{x:110,y:y+3,width:sx(r.equivPaxHikePct)-110,height:20,rx:3,fill:r.cutPct>=50?COL.terra:COL.indigo},s); text(s, sx(r.equivPaxHikePct)+6, y+17, `+${r.equivPaxHikePct.toFixed(1)}% pax hike`, {class:'lbl'}); hover(b, `<b>−${r.cutPct}% coal</b><br>Gross rev lost: ₹${fmt.in(r.lostCoalRevCr)} cr`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Coal Exit</th><th class="num">Mt Lost</th><th class="num">Rev Lost (₹ cr)</th><th class="num">Equiv. Pax Hike</th></tr></thead><tbody>` + rows.map((r) => `<tr><td>−${r.cutPct}%</td><td class="num">${Math.round(r.coalMtLost)} Mt</td><td class="num">₹${fmt.in(r.lostCoalRevCr)}</td><td class="num">+${r.equivPaxHikePct.toFixed(1)}%</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>South Africa Loadshedding Shadow Grid</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #221 · Grid Reliability · Derivative (ZA)</div><h1>How much did South Africa’s loadshedding diesel &amp; inverter boom actually cost?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Effective backup cost (USD / kWh) vs. Eskom grid</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Cost ladder</h3><a class="small" href="calculator.html">Slide daily backup kWh →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'SA Shadow Grid', brandSub: 'Diesel &amp; Inverter Backup Cost', repo: 'https://github.com/sanh2o/open-calc-energy-grid', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { backupCost } from './js/model.js';
+const data = await (await fetch('./data/saload.json')).json();
+const rows=data.tiers.map(t=>backupCost(t,{kwhDay:data.backup_kwh_day,gridUsd:data.eskom_usd_kwh}));
+document.getElementById('thesis').innerHTML = `Diesel backup costs <strong>$${rows[3].usd_kwh.toFixed(2)}/kWh (${rows[3].multVsGrid.toFixed(1)}× grid)</strong>. Solar + LFP cuts that to <strong>$${rows[1].usd_kwh.toFixed(2)}/kWh</strong> — beating battery-only inverters (<strong>$${rows[2].usd_kwh.toFixed(2)}/kWh</strong>).`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>$${rows[0].usd_kwh.toFixed(2)}</b><span>Eskom grid / kWh</span></div><div class="kpi good"><b>$${rows[1].usd_kwh.toFixed(2)}</b><span>Solar + LFP / kWh</span></div><div class="kpi warn"><b>$${rows[2].usd_kwh.toFixed(2)}</b><span>Inverter / kWh</span></div><div class="kpi bad"><b>$${rows[3].usd_kwh.toFixed(2)}</b><span>Diesel / kWh</span></div>`;
+const W=680,H=190,sx=scale(0,0.7,210,W-70),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=16+i*40;text(g,202,y+17,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:210,y:y+3,width:Math.max(3,sx(r.usd_kwh)-210),height:20,rx:3,fill:r.id==='diesel'?COL.terra:r.id==='inverter'?COL.ochre:COL.teal},g);text(g,sx(r.usd_kwh)+6,y+18,`$${r.usd_kwh.toFixed(2)} (${r.multVsGrid.toFixed(1)}×)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Source</th><th class="num">$/kWh</th><th class="num">vs Grid</th><th class="num">Annual (8 kWh/d)</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">$${r.usd_kwh.toFixed(2)}</td><td class="num">${r.multVsGrid.toFixed(2)}×</td><td class="num">$${Math.round(r.annualUsd).toLocaleString()}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

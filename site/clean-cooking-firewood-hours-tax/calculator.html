@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Firewood Collection Hours Tax</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Time-Cost Lab</div><h1>Adjust daily wood kg &amp; shadow wage</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Collection (hrs/day) <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="0.5" max="4.0" step="0.1" value="1.8"></div>
+<div class="ctl"><label>Shadow wage ($/hr) <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="0.3" max="2.0" step="0.1" value="0.7"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Time value vs. $132/yr LPG cylinder budget</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Firewood Hours Tax', brandSub: 'Unpaid Time vs Clean Fuel', repo: 'https://github.com/sanh2o/open-calc-energy-grid', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { timeTax } from './js/model.js';
+const rh=document.getElementById('r-h'),rw=document.getElementById('r-w');
+function render(){const hd=+rh.value,wg=+rw.value,r=timeTax({hrs_day:hd,wage_usd_hr:wg,lpg_mo_usd:11});document.getElementById('l-h').textContent=`${hd.toFixed(1)} h/d`;document.getElementById('l-w').textContent=`$${wg.toFixed(2)}/h`;
+document.getElementById('ck').innerHTML=`<div class="kpi bad"><b>${Math.round(r.hrsYr)} hrs</b><span>Per year</span></div><div class="kpi warn"><b>${(r.hrsYr/40).toFixed(1)} wks</b><span>40-hr workweeks</span></div><div class="kpi bad"><b>$${Math.round(r.shadowUsdYr)}</b><span>Time value / yr</span></div><div class="kpi"><b>${r.ratio.toFixed(1)}×</b><span>vs LPG / yr</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=120,sx=scale(0,Math.max(250,r.shadowUsdYr)*1.15,135,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+[['Firewood time',r.shadowUsdYr,COL.terra],['LPG cylinders',132,COL.teal]].forEach(([l,v,c],i)=>{const y=20+i*44;text(g,127,y+18,l,{'text-anchor':'end','font-size':12});svg('rect',{x:135,y:y+4,width:Math.max(3,sx(v)-135),height:22,rx:3,fill:c},g);text(g,sx(v)+6,y+19,`$${Math.round(v)}`,{class:'lbl'});});}
+[rh,rw].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

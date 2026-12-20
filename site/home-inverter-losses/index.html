@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home Inverter Battery Losses</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #130 · Hidden Standby Drain</div><h1>How much power do home inverter batteries waste?</h1><p class="thesis">Across <strong>35 million lead-acid inverters</strong>, keeping batteries on float charge 24×7 wastes <strong>~158 kWh/yr per home</strong>—<em>more than the outage cycling loss itself</em>—draining <strong>~9.1 TWh/yr</strong> nationwide.</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Annual loss per household: cycling vs. 24×7 float standby (kWh/yr)</h3><div id="chart-i"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Lead-acid vs. LFP comparison</h3><a class="small" href="calculator.html">Simulate outage duration &amp; stock →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, fmt, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { inverterAnnualLoss } from './js/model.js';
+renderChrome({ brandMain: 'Home Inverter Losses', brandSub: 'Lead-Acid vs LFP', repo: 'https://github.com/sanh2o/open-calc-energy-grid', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Round-trip efficiency + standby model</span><span>MIT License</span>' });
+const data = await (await fetch('./data/inverters.json')).json();
+const la = inverterAnnualLoss(data.chemistries[0]), lfp = inverterAnnualLoss(data.chemistries[1]);
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi bad"><b>${la.totalLossKwh.toFixed(0)} kWh/yr</b><span>Wasted per lead-acid home</span></div><div class="kpi warn"><b>${(la.standbyShare*100).toFixed(0)}%</b><span>From 24×7 standby float alone</span></div><div class="kpi bad"><b>${la.nationalTwh.toFixed(1)} TWh/yr</b><span>National loss (35M homes)</span></div><div class="kpi good"><b>${lfp.totalLossKwh.toFixed(0)} kWh/yr</b><span>Wasted with LFP upgrade</span></div>`;
+const W = 680, H = 150, sx = scale(0, 300, 170, W - 64), s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-i'));
+[[data.chemistries[0].name, la], [data.chemistries[1].name, lfp]].forEach(([nm, r], i) => {
+  const y = 26 + i*54; text(s, 162, y+18, nm, {'text-anchor':'end','font-size':11.5});
+  const b1 = svg('rect',{x:170,y:y+2,width:sx(r.standbyLossKwh)-170,height:24,rx:2,fill:COL.terra},s);
+  const b2 = svg('rect',{x:sx(r.standbyLossKwh),y:y+2,width:sx(r.cyclingLossKwh)-170,height:24,rx:2,fill:COL.ochre},s);
+  text(s, sx(r.totalLossKwh)+6, y+18, `${r.totalLossKwh.toFixed(0)} kWh`, {class:'lbl'});
+  hover(b1, `Standby: ${r.standbyLossKwh.toFixed(0)} kWh/yr`); hover(b2, `Cycling: ${r.cyclingLossKwh.toFixed(0)} kWh/yr`);
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Chemistry</th><th class="num">η RT</th><th class="num">Standby</th><th class="num">Cycling</th><th class="num">₹/home/yr</th><th class="num">35M TWh</th></tr></thead><tbody>` + [[data.chemistries[0], la],[data.chemistries[1], lfp]].map(([c,r]) => `<tr><td>${c.name}</td><td class="num">${(c.eta_rt*100).toFixed(0)}%</td><td class="num">${r.standbyLossKwh.toFixed(0)}</td><td class="num">${r.cyclingLossKwh.toFixed(0)}</td><td class="num">₹${fmt.in(r.homeCostRs)}</td><td class="num">${r.nationalTwh.toFixed(1)}</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

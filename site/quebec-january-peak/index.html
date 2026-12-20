@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Why Quebec’s Grid Peaks in January</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #136 · Hydro-Québec Winter Peak</div><h1>Why does Quebec’s power grid peak in January?</h1><p class="thesis">Electric resistance baseboards (<code>COP = 1.0</code>) add <strong>~0.62 GW per °C drop</strong>—doubling Quebec’s grid from <strong>20 GW to ~45 GW at −25 °C</strong>. Cold-climate heat pumps act as a virtual power plant.</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Grid peak load vs. outdoor temperature: baseboards vs. 50% heat pumps</h3><div id="chart-q"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Temperature ladder</h3><a class="small" href="calculator.html">Simulate heat-pump adoption →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { qcPeakAtTemp } from './js/model.js';
+renderChrome({ brandMain: 'Quebec January Peak', brandSub: 'Baseboards vs Heat Pumps', repo: 'https://github.com/sanh2o/open-calc-energy-grid', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Hydro-Québec winter slope model</span><span>MIT License</span>' });
+const data = await (await fetch('./data/qc.json')).json();
+const rows = data.temps.map((t) => qcPeakAtTemp(t, { hpAdoption: 0.5 }));
+const c25 = qcPeakAtTemp(-25, { hpAdoption: 0.5 });
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi bad"><b>${c25.baselineGw.toFixed(1)} GW</b><span>Peak at −25 °C (baseboards)</span></div><div class="kpi good"><b>−${c25.hpSavedGw.toFixed(1)} GW</b><span>Shaved by 50% heat pumps</span></div><div class="kpi"><b>0.62 GW/°C</b><span>Winter demand slope</span></div><div class="kpi warn"><b>COP ${c25.cop.toFixed(2)}</b><span>Heat-pump COP at −25 °C</span></div>`;
+const W = 680, H = 220, sx = scale(15, -30, 56, W-22), sy = scale(15, 50, H-30, 16);
+const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-q'));
+[20,30,40,50].forEach((v) => { svg('line',{x1:56,x2:W-22,y1:sy(v),y2:sy(v),stroke:COL.line,'stroke-dasharray':'2,2'},s); text(s,48,sy(v)+4,`${v}GW`,{'text-anchor':'end',class:'lbl'}); });
+svg('path', { d: rows.map((r,i)=>`${i===0?'M':'L'}${sx(r.tempC)},${sy(r.baselineGw)}`).join(' '), fill:'none', stroke: COL.terra, 'stroke-width': 2.5 }, s);
+svg('path', { d: rows.map((r,i)=>`${i===0?'M':'L'}${sx(r.tempC)},${sy(r.totalGw)}`).join(' '), fill:'none', stroke: COL.teal, 'stroke-width': 2.5 }, s);
+rows.forEach((r) => { const d = svg('circle',{cx:sx(r.tempC),cy:sy(r.baselineGw),r:3.5,fill:COL.terra},s); hover(d, `<b>${r.tempC}°C</b><br>Base: ${r.baselineGw.toFixed(1)} GW · 50% HP: ${r.totalGw.toFixed(1)} GW`); });
+[15,5,-5,-15,-25].forEach((t) => text(s, sx(t), H-10, `${t}°C`, {'text-anchor':'middle', class:'lbl'}));
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Temp</th><th class="num">Base GW</th><th class="num">HP COP</th><th class="num">50% HP Save</th><th class="num">New GW</th></tr></thead><tbody>` + rows.map((r) => `<tr><td>${r.tempC} °C</td><td class="num">${r.baselineGw.toFixed(1)}</td><td class="num">${r.cop.toFixed(2)}</td><td class="num">−${r.hpSavedGw.toFixed(1)} GW</td><td class="num">${r.totalGw.toFixed(1)}</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

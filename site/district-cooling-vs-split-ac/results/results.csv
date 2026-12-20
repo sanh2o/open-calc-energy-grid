@@ -1,0 +1,4 @@
+case,tr_per_m,elec_cut_pct,capex_per_tr,payback_yrs
+suburb,0.4,38.2,5100,36.1
+midrise,1.2,38.2,2100,14.9
+dense,3,38.2,1200,8.5

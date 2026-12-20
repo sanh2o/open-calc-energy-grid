@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wind Turbine Square-Cube Law</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #229 · Rotor Scaling · Original (EU/US/CN/IN)</div><h1>Why did offshore wind turbines grow past 15 MW—and where does physics stall?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Total 3-blade mass per MW: naive R³ cube law vs. R²·³⁵ carbon spars</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Rotor scaling table</h3><a class="small" href="calculator.html">Slide diameter &amp; mass exponent →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Wind Square-Cube Law', brandSub: 'R² Power vs R³ Blade Mass', repo: 'https://github.com/sanh2o/open-calc-energy-grid', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { rotorScale } from './js/model.js';
+const data = await (await fetch('./data/wind.json')).json();
+const rows=data.diameters_m.map(dm=>rotorScale(data,dm,{exp:data.real_exp})),r126=rows[1],r240=rows[4];
+document.getElementById('thesis').innerHTML = `Scaling <strong>126 → 240 m</strong> lifts power <strong>${(r240.powerMw/r126.powerMw).toFixed(2)}×</strong>. Naive R³ doubles blade mass/MW (<strong>${r126.naiveTPerMw.toFixed(1)} → ${r240.naiveTPerMw.toFixed(1)} t/MW</strong>); carbon spars bend it to <strong>${r240.effTPerMw.toFixed(1)} t/MW</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>${r240.powerMw.toFixed(1)} MW</b><span>Swept power @ 240 m</span></div><div class="kpi bad"><b>${r240.naiveTPerMw.toFixed(1)} t/MW</b><span>Naive R³ blade mass</span></div><div class="kpi good"><b>${r240.effTPerMw.toFixed(1)} t/MW</b><span>Carbon R²·³⁵ mass</span></div><div class="kpi"><b>${r126.naiveTPerMw.toFixed(1)} t/MW</b><span>126 m baseline</span></div>`;
+const W=680,H=200,sx=scale(90,290,55,W-40),sy=scale(0,26,H-32,16),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+svg('path',{d:rows.map((r,i)=>`${i===0?'M':'L'}${sx(r.diamM).toFixed(1)},${sy(r.naiveTPerMw).toFixed(1)}`).join(' '),fill:'none',stroke:COL.terra,'stroke-width':2.5},g);
+svg('path',{d:rows.map((r,i)=>`${i===0?'M':'L'}${sx(r.diamM).toFixed(1)},${sy(r.effTPerMw).toFixed(1)}`).join(' '),fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+rows.forEach(r=>{svg('circle',{cx:sx(r.diamM),cy:sy(r.naiveTPerMw),r:4,fill:COL.terra},g);svg('circle',{cx:sx(r.diamM),cy:sy(r.effTPerMw),r:4,fill:COL.teal},g);text(g,sx(r.diamM),H-12,`${r.diamM}m`,{'text-anchor':'middle','font-size':10});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Rotor</th><th class="num">Power MW</th><th class="num">Naive R³ t/MW</th><th class="num">Carbon R²·³⁵</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.diamM} m</td><td class="num">${r.powerMw.toFixed(1)}</td><td class="num">${r.naiveTPerMw.toFixed(1)}</td><td class="num">${r.effTPerMw.toFixed(1)}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

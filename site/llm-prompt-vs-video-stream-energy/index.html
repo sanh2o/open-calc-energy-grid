@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Prompts vs. HD Video Streaming</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #228 · Digital Energy · Original (GLOBAL)</div><h1>How many AI prompts equal one hour of HD video streaming?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>AI prompts equal to 1 hour of HD streaming on a 50-inch TV (~77 Wh)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Inference tier comparison</h3><a class="small" href="calculator.html">Slide Wh/query &amp; screen type →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'LLM vs Video Energy', brandSub: 'Wh per Query vs Streaming Hour', repo: 'https://github.com/sanh2o/open-calc-energy-grid', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { promptEquiv } from './js/model.js';
+const data = await (await fetch('./data/llmwh.json')).json();
+const rows=data.models.map(m=>({...m,...promptEquiv(data,m.wh)}));
+document.getElementById('thesis').innerHTML = `One hour of HD TV streaming (~77 Wh) equals <strong>${Math.round(rows[0].promptsPerVideoHr)} compact prompts</strong>, <strong>${Math.round(rows[1].promptsPerVideoHr)} typical prompts</strong>, or <strong>${Math.round(rows[2].promptsPerVideoHr)} heavy reasoning prompts</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${Math.round(rows[0].promptsPerVideoHr)}</b><span>Compact (0.25 Wh)</span></div><div class="kpi"><b>${Math.round(rows[1].promptsPerVideoHr)}</b><span>Typical (0.50 Wh)</span></div><div class="kpi warn"><b>${Math.round(rows[2].promptsPerVideoHr)}</b><span>Heavy (3.0 Wh)</span></div><div class="kpi"><b>77 Wh</b><span>1 hr HD TV stream</span></div>`;
+const W=680,H=165,sx=scale(0,360,205,W-70),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=18+i*44;text(g,196,y+18,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:205,y:y+4,width:Math.max(3,sx(r.promptsPerVideoHr)-205),height:22,rx:3,fill:i===0?COL.teal:i===1?COL.indigo:COL.terra},g);text(g,sx(r.promptsPerVideoHr)+6,y+19,`${Math.round(r.promptsPerVideoHr)} prompts`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Model Tier</th><th class="num">Wh / prompt</th><th class="num">= 1 hr TV</th><th class="num">= 1 toast slice</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.wh.toFixed(2)}</td><td class="num">${Math.round(r.promptsPerVideoHr)}</td><td class="num">${Math.round(r.promptsPerToast)}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

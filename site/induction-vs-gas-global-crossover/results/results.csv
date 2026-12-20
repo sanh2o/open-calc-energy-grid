@@ -1,0 +1,6 @@
+market,elec_usd_kwh,gas_usd_kwh,price_ratio,winner
+ca,0.11,0.05,2.20,gas
+us,0.16,0.055,2.91,gas
+eu,0.36,0.12,3.00,gas
+gb,0.31,0.08,3.88,gas
+in,0.09,0.085,1.06,induction

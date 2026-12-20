@@ -1,0 +1,557 @@
+{
+  "schema": "open-calc-theme-v1",
+  "repo": "sanh2o/open-calc-energy-grid",
+  "theme": "Energy & the grid",
+  "title": "Energy & Grid Studies (22)",
+  "count": 22,
+  "studies": [
+    {
+      "num": 129,
+      "slug": "diesel-genset-shadow-grid",
+      "chunk": 3,
+      "section": "C",
+      "section_name": "Energy & the grid",
+      "title": "India’s Diesel-Generator Shadow Grid",
+      "question": "How big is India’s hidden diesel generator grid?",
+      "hook": "~80 GW running at 2.9×–3.9× grid cost",
+      "key_stat": "~80 GW, 26.4 TWh/yr, ₹82,051 cr/yr, 21.9 Mt CO₂/yr; telecom hits ₹36.62/kWh (3.9× grid)",
+      "blurb": "Captive DG fleet across telecom, commercial, apartments & industry comparing specific fuel consumption against grid tariffs.",
+      "parent": "GridAtlas",
+      "places": [
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 130,
+      "slug": "home-inverter-losses",
+      "chunk": 3,
+      "section": "C",
+      "section_name": "Energy & the grid",
+      "title": "Home Inverter Battery Losses",
+      "question": "How much power do home inverter batteries waste?",
+      "hook": "Float standby wastes more than outages",
+      "key_stat": "Lead-acid: 261 kWh/yr/home (60% float standby) = 9.1 TWh/yr across 35M homes vs 3.3 TWh LFP",
+      "blurb": "Round-trip cycling efficiency plus 24/7 float standby draw comparing tubular lead-acid vs LiFePO4 inverters.",
+      "parent": "GridAtlas",
+      "places": [
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 131,
+      "slug": "ceiling-fan-bldc-swap",
+      "chunk": 3,
+      "section": "C",
+      "section_name": "Energy & the grid",
+      "title": "BLDC Ceiling Fan Swap",
+      "question": "What if every Indian ceiling fan went BLDC?",
+      "hook": "12.7 GW peak shaved (≈13 coal plants)",
+      "key_stat": "450M fans (75→28 W): 12.7 GW coincident peak shaved & 92.6 TWh/yr saved @ 12 h/d (15 mo payback)",
+      "blurb": "BEE star-rated induction vs BLDC wattage cut across 450M installed fans with payback and peak-demand simulator.",
+      "parent": "ManufacturingEnergy",
+      "places": [
+        "IN"
+      ],
+      "tone": "pine",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 132,
+      "slug": "datacentre-water-india",
+      "chunk": 3,
+      "section": "C",
+      "section_name": "Energy & the grid",
+      "title": "Data Centre Water Footprint (India)",
+      "question": "How much water do India’s planned data centres need?",
+      "hook": "125 MLD evap vs 13.9 MLD dry cooling",
+      "key_stat": "2,850 MW pipeline: 125.0 MLD evaporative (9.26 lakh people eq.) vs 13.9 MLD dry across 6 hubs",
+      "blurb": "Water Usage Effectiveness (WUE) across Mumbai, Chennai, Hyderabad, Delhi-NCR, Bengaluru & Pune tanker-stress basins.",
+      "parent": "GridAtlas",
+      "places": [
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 133,
+      "slug": "ac-24c-default-saving",
+      "chunk": 3,
+      "section": "C",
+      "section_name": "Energy & the grid",
+      "title": "AC 24 °C Default Setting Savings",
+      "question": "What does India’s 24 °C default AC setting save?",
+      "hook": "18→24 °C saves 25.1 GW & 47 TWh/yr",
+      "key_stat": "100M units (18→24 °C): 36% energy cut, 25.1 GW peak shaved, ₹3,758/yr per AC, 47.0 TWh/yr",
+      "blurb": "Thermostat setpoint elasticity (~6% per °C) comparing 20–28 °C defaults against evening cooling peaks.",
+      "parent": "GridAtlas",
+      "places": [
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 134,
+      "slug": "solar-dust-washing",
+      "chunk": 3,
+      "section": "C",
+      "section_name": "Energy & the grid",
+      "title": "Solar Panel Dust & Water Trade-Off",
+      "question": "Does washing Indian solar panels pay, and what does it cost in water?",
+      "hook": "Bhadla washes every 8 d: 235 ML/GW/yr",
+      "key_stat": "Bhadla (0.65%/d soiling): optimal wash every 7.8 d (47/yr) using 235 ML/GW/yr in Thar desert",
+      "blurb": "EOQ-style optimal cleaning interval balancing lost solar yield against desert water and labour across 5 parks.",
+      "parent": "ManufacturingEnergy",
+      "places": [
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "bronze",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 135,
+      "slug": "atc-loss-per-household",
+      "chunk": 3,
+      "section": "C",
+      "section_name": "Energy & the grid",
+      "title": "AT&C Power Loss Tax per Household",
+      "question": "What does your state’s power theft and loss cost each household?",
+      "hook": "42% AT&C compounds to +72.4% markup",
+      "key_stat": "At 200 kWh/mo: J&K (42% loss) = ₹1,159/mo hidden surcharge vs Kerala/Delhi (8%) = ₹129–₹143/mo",
+      "blurb": "Non-linear 1/(1−L)−1 loss compounding across 12 Indian state utility profiles showing the hidden tariff line.",
+      "parent": "GridAtlas",
+      "places": [
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 136,
+      "slug": "quebec-january-peak",
+      "chunk": 3,
+      "section": "C",
+      "section_name": "Energy & the grid",
+      "title": "Quebec’s January Electric Peak",
+      "question": "Why does Quebec’s grid peak in January?",
+      "hook": "50% heat pumps shave 3.7–3.9 GW peak",
+      "key_stat": "Baseboard load hits 44.8 GW at −25 °C; 50% cold-climate heat pumps shave 3.7 GW (3.9 GW at −20 °C)",
+      "blurb": "Temperature-dependent resistance baseboard demand vs cold-climate heat-pump COP curves across 10 winter bins.",
+      "parent": "TeraCanada",
+      "places": [
+        "CA-QC"
+      ],
+      "tone": "indigo",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 137,
+      "slug": "land-per-twh",
+      "chunk": 4,
+      "section": "C",
+      "section_name": "Energy & the grid",
+      "title": "Land per TWh",
+      "question": "How much land per TWh: Kudankulam, Bhadla or a coal mine?",
+      "hook": "Measured only at the plant fence, coal looks tiny (0",
+      "key_stat": "Measured only at the plant fence, coal looks tiny (0.57 km²/TWh). Add 30 years of open-cast mining (~105 km²) and coal surges to 9.8 km²/TWh — approaching Bhadla Solar Park (13.1 km²/TWh), while Kudankulam nuclear sits at 0.77 km²/TWh.",
+      "blurb": "Site footprint (incl. mine) ÷ annual output · Sources: OSM site polygons, CEA generation data.",
+      "parent": "ManufacturingEnergy",
+      "places": [
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 138,
+      "slug": "coal-train-dependency",
+      "chunk": 4,
+      "section": "C",
+      "section_name": "Energy & the grid",
+      "title": "Coal-Train Dependency",
+      "question": "What happens to Indian Railways' freight income if coal power shrinks?",
+      "hook": "Coal supplies ~48% of IR freight revenue (~₹81,600 cr/yr), cross-subsidizing a ₹65,000 cr passen",
+      "key_stat": "Coal supplies ~48% of IR freight revenue (~₹81,600 cr/yr), cross-subsidizing a ₹65,000 cr passenger deficit. A 50% coal exit creates a ₹40,800 cr revenue hole — equivalent to a +55.9% average passenger fare hike unless non-coal freight fills the gap.",
+      "blurb": "Coal share of freight tonnage and revenue · Sources: IR annual statistical statement.",
+      "parent": "MumbaiRailSim",
+      "places": [
+        "IN"
+      ],
+      "tone": "bronze",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 139,
+      "slug": "led-streetlight-claims",
+      "chunk": 3,
+      "section": "C",
+      "section_name": "Energy & the grid",
+      "title": "LED Streetlight Claim Audit",
+      "question": "Did the LED streetlight programme save what it claims?",
+      "hook": "8.8 TWh claim needs 186 W avg cut/lamp",
+      "key_stat": "13.1M lamps (11 h, 90% uptime): 8.8 TWh claim requires 186 W cut; 150 W HPSV swap achieves 70%",
+      "blurb": "First-principles check of India’s SLNP headline kWh savings against realistic pre-swap lamp wattage mixes.",
+      "parent": "GridAtlas",
+      "places": [
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 140,
+      "slug": "lpg-vs-induction-meal",
+      "chunk": 3,
+      "section": "C",
+      "section_name": "Energy & the grid",
+      "title": "LPG vs. Induction Cost per Meal",
+      "question": "Is cooking on induction now cheaper than LPG?",
+      "hook": "Crossover: ₹6.55/kWh @ ₹803 LPG",
+      "key_stat": "Break-even ₹6.55/kWh (₹803 cylinder) or ₹8.99/kWh (₹1,103); induction wins in 5/10 states @ ₹803",
+      "blurb": "Burner-efficiency-adjusted ₹/meal comparison across 10 Indian state tariff slabs and LPG refill prices.",
+      "parent": "GridAtlas",
+      "places": [
+        "IN"
+      ],
+      "tone": "pine",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 221,
+      "slug": "south-africa-loadshedding-shadow-grid",
+      "chunk": 13,
+      "section": "C",
+      "section_name": "Energy & the grid",
+      "title": "South Africa Loadshedding Shadow Grid",
+      "question": "How much did South Africa's loadshedding diesel & inverter boom actually cost?",
+      "hook": "Covering 8 kWh/day of backup demand on portable diesel costs $0",
+      "key_stat": "Covering 8 kWh/day of backup demand on portable diesel costs $0.58/kWh (4.1× Eskom’s $0.14/kWh grid) — $1,694/yr per site. Amortized rooftop solar + LFP drops to $0.24/kWh (1.71× grid), outperforming battery-only inverters ($0.34/kWh).",
+      "blurb": "[Derivative] Stage hours × diesel/kWh + rooftop PV/battery capex ÷ Eskom tariff across residential & commercial tiers · Sources: Eskom published loadshedding stage totals, SARB/Stats SA.",
+      "parent": "GridAtlas",
+      "places": [
+        "ZA"
+      ],
+      "tone": "ochre",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 222,
+      "slug": "norway-ev-home-charging-peak",
+      "chunk": 13,
+      "section": "C",
+      "section_name": "Energy & the grid",
+      "title": "Norway EV 6 PM Charging Peak",
+      "question": "What happens when 80% of Norway's cars plug in at 6 PM in January?",
+      "hook": "Same 80 EVs, totally different grid bills: with 15% smart overnight coincidence, the neighborhoo",
+      "key_stat": "Same 80 EVs, totally different grid bills: with 15% smart overnight coincidence, the neighborhood transformer runs at 80.8% (509 / 630 kW). At 55%–80% unmanaged 6 PM coincidence, peak load jumps to 746–894 kW (118%–142% overload).",
+      "blurb": "[Derivative] Fleet share × 7–11 kW charger coincidence factor vs residential transformer headroom & smart-delay savings · Sources: NVE/Elhub load summaries, StatBank EV stock.",
+      "parent": "GridAtlas",
+      "places": [
+        "NO"
+      ],
+      "tone": "plum",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 223,
+      "slug": "nigeria-telecom-tower-diesel-to-solar",
+      "chunk": 13,
+      "section": "C",
+      "section_name": "Energy & the grid",
+      "title": "African Cell-Tower Solar Payback",
+      "question": "How fast does solar + LFP pay back at an off-grid African cell tower?",
+      "hook": "Replacing 75% of diesel on a 3",
+      "key_stat": "Replacing 75% of diesel on a 3.5 kW off-grid tower (~11,038 L/yr) with a $38k solar + LFP retrofit pays back in 2.87 years at remote $1.60/L haulage prices — versus 3.99 yrs at $1.15/L and 5.40 yrs at $0.85/L.",
+      "blurb": "[Derivative] Continuous tower kW × diesel L/kWh × haulage fuel price vs solar+battery capex & theft/degradation bands · Sources: GSMA green-power briefs, World Bank diesel benchmarks.",
+      "parent": "GridAtlas",
+      "places": [
+        "NG",
+        "KE",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 224,
+      "slug": "europe-negative-price-hours-tax",
+      "chunk": 13,
+      "section": "C",
+      "section_name": "Energy & the grid",
+      "title": "Europe Negative-Price Solar Tax",
+      "question": "How much do negative electricity prices actually cut a solar farm's revenue?",
+      "hook": "High midday solar output drives capture-rate cannibalization: versus a €75/MWh baseload, merchan",
+      "key_stat": "High midday solar output drives capture-rate cannibalization: versus a €75/MWh baseload, merchant solar earns €51/MWh in Germany (−32%), €47/MWh in Netherlands (−37%), and €42/MWh in Spain (−44%) — versus 94% capture in 2019.",
+      "blurb": "[Derivative] Cannibalization factor (capture price ÷ baseload price) vs hours ≤€0 across DE/NL/ES · Sources: ENTSO-E day-ahead price summaries, Fraunhofer ISE.",
+      "parent": "GridAtlas",
+      "places": [
+        "DE",
+        "NL",
+        "ES",
+        "EU"
+      ],
+      "tone": "bronze",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 225,
+      "slug": "induction-vs-gas-global-crossover",
+      "chunk": 13,
+      "section": "C",
+      "section_name": "Energy & the grid",
+      "title": "Global Induction vs. Gas Crossover",
+      "question": "At what electricity-to-gas price ratio does induction beat gas globally?",
+      "hook": "Because induction transfers 82% of energy to the pot versus 40% for gas, electricity can cost up",
+      "key_stat": "Because induction transfers 82% of energy to the pot versus 40% for gas, electricity can cost up to 2.05× gas per kWh and still tie. India (1.06×) easily favors induction, Canada (2.20×) sits near parity, while US (2.91×), EU (3.00×), and UK (3.88×) still tilt toward gas.",
+      "blurb": "[Derivative] Burner thermal efficiency (gas 38–42%, induction 80–85%) × retail energy prices across EU, US, GB, CA, IN · Sources: Eurostat, EIA, Ofgem, StatCan, PPAC tariffs.",
+      "parent": "GridAtlas",
+      "places": [
+        "EU",
+        "US",
+        "GB",
+        "CA",
+        "IN"
+      ],
+      "tone": "pine",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 226,
+      "slug": "clean-cooking-firewood-hours-tax",
+      "chunk": 13,
+      "section": "C",
+      "section_name": "Energy & the grid",
+      "title": "Firewood Collection Hours Tax",
+      "question": "How many hours a year does collecting firewood cost a rural household?",
+      "hook": "“Free” firewood costs 548–876 unpaid hours/year (roughly 14–22 full 40-hour workweeks)",
+      "key_stat": "“Free” firewood costs 548–876 unpaid hours/year (roughly 14–22 full 40-hour workweeks). Even valued at local minimum shadow wages, that time is worth 2.8×–3.6× the full annual cost of LPG cylinders — before counting indoor smoke health burdens.",
+      "blurb": "[Original] Daily fuelwood kg ÷ headload speed × trips/yr → hrs/yr & implied shadow wage vs LPG/electric stove · Sources: DHS/NFHS clean-cooking shares, WHO household energy data.",
+      "parent": "GridAtlas",
+      "places": [
+        "IN",
+        "KE",
+        "NG",
+        "NP"
+      ],
+      "tone": "terra",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 227,
+      "slug": "district-cooling-vs-split-ac",
+      "chunk": 13,
+      "section": "C",
+      "section_name": "Energy & the grid",
+      "title": "District Cooling vs. Split ACs",
+      "question": "When does piped district cooling beat a thousand window/split ACs?",
+      "hook": "Central chillers cut cooling electricity 38",
+      "key_stat": "Central chillers cut cooling electricity 38.2% even after pumping losses — yet trenching density decides viability: high-rise CBD (3.0 TR/m) pays back in 8.5 years, mid-rise (1.2 TR/m) in 14.9 years, and low-rise suburbs (0.4 TR/m) stall past 36.1 years.",
+      "blurb": "[Original] Central chiller COP (5.5–6.5) minus pump loss vs split AC COP (3.0–3.5) vs trenching capex per cooling-ton · Sources: ASHRAE/IEA district-cooling benchmarks, Gulf/SG data.",
+      "parent": "GridAtlas",
+      "places": [
+        "AE",
+        "SG",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 228,
+      "slug": "llm-prompt-vs-video-stream-energy",
+      "chunk": 13,
+      "section": "C",
+      "section_name": "Energy & the grid",
+      "title": "AI Prompts vs. HD Video Streaming",
+      "question": "How many AI prompts equal one hour of HD video streaming?",
+      "hook": "Against one hour of HD streaming on a 50-inch TV (~77 Wh incl",
+      "key_stat": "Against one hour of HD streaming on a 50-inch TV (~77 Wh incl. network/datacentre), compact chat queries (0.25 Wh) take 308 prompts, typical queries (0.50 Wh) take 154 prompts, and heavy reasoning queries (3.0 Wh) take 26 prompts — a useful sanity check on headline energy claims.",
+      "blurb": "[Original] Wh per inference query (0.1–3 Wh band) vs device+network+datacentre Wh per HD video hour · Sources: Published ML inference benchmarks, IEA streaming estimates.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 229,
+      "slug": "wind-turbine-size-cube-vs-square",
+      "chunk": 13,
+      "section": "C",
+      "section_name": "Energy & the grid",
+      "title": "Wind Turbine Square-Cube Law",
+      "question": "Why did offshore wind turbines grow past 15 MW—and where does the physics stall?",
+      "hook": "Scaling from 126 m (5 MW) to 240 m (18",
+      "key_stat": "Scaling from 126 m (5 MW) to 240 m (18.1 MW) multiplies swept-area power by 3.63×. Under a naive R³ cube law, blade mass/MW nearly doubles (10.8 → 20.6 t/MW). Carbon spars bend the exponent down to ~2.35 (13.5 t/MW) — buying offshore scale before stiffness hits limits.",
+      "blurb": "[Original] Swept-area power ($\\propto R^2$) vs blade/tower mass ($\\propto R^3$) square-cube law & tip-speed limits · Sources: NREL 5/10/15 MW reference turbine specs.",
+      "parent": "ManufacturingEnergy",
+      "places": [
+        "EU",
+        "US",
+        "CN",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 230,
+      "slug": "grid-transformer-lead-time-queue",
+      "chunk": 13,
+      "section": "C",
+      "section_name": "Energy & the grid",
+      "title": "Power Transformer Lead-Time Queue",
+      "question": "Why does a large power transformer now take 3–4 years to arrive?",
+      "hook": "With factory bays capped at 100 units/yr and a 180-unit starting backlog, a jump to 125 orders/y",
+      "key_stat": "With factory bays capped at 100 units/yr and a 180-unit starting backlog, a jump to 125 orders/yr pushes lead time from 1.8 yrs → 2.80 years inside 4 years (280 units waiting). Expanding bay capacity +35% flips net flow negative and drags lead times down to 1.04 years.",
+      "blurb": "[Original] Factory winding/CRGO bay throughput vs annual replacement + renewable/AI demand growth (M/M/c backlog) · Sources: US DOE/NREL transformer briefs, CEA/EU grid queues.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    }
+  ]
+}

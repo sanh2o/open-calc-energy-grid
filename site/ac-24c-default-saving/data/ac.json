@@ -1,0 +1,1 @@
+{"schema":"ac-24c-default-saving-v1","sources":{"bee":"BEE 2020 notification (24 C default AC setpoint); ~6% compressor savings per +1 C setpoint increase"},"setpoints":[18,20,22,24,26,28],"stock_m":100,"unit_kw":1.45,"coincidence":0.48,"hrs_season":900,"tariff_rs":8.0}

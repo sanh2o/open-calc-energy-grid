@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · South Africa Loadshedding Shadow Grid</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Backup Power Lab</div><h1>Adjust outage stage hours &amp; backup mix</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Backup demand (kWh/day) <span class="v" id="l-k"></span></label><input id="r-k" type="range" min="2" max="40" step="2" value="8"></div>
+<div class="ctl"><label>Grid tariff ($/kWh) <span class="v" id="l-g"></span></label><input id="r-g" type="range" min="0.08" max="0.30" step="0.02" value="0.14"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Annual backup spend (USD / year)</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'SA Shadow Grid', brandSub: 'Diesel &amp; Inverter Backup Cost', repo: 'https://github.com/sanh2o/open-calc-energy-grid', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { backupCost } from './js/model.js';
+const data = await (await fetch('./data/saload.json')).json();
+const rk=document.getElementById('r-k'),rg=document.getElementById('r-g');
+function render(){const k=+rk.value,gt=+rg.value;document.getElementById('l-k').textContent=`${k} kWh/d`;document.getElementById('l-g').textContent=`$${gt.toFixed(2)}`;
+const d=backupCost(data.tiers[3],{kwhDay:k,gridUsd:gt}),s=backupCost(data.tiers[1],{kwhDay:k,gridUsd:gt});
+document.getElementById('ck').innerHTML=`<div class="kpi bad"><b>$${Math.round(d.annualUsd).toLocaleString()}</b><span>Diesel / yr</span></div><div class="kpi good"><b>$${Math.round(s.annualUsd).toLocaleString()}</b><span>Solar+LFP / yr</span></div><div class="kpi good"><b>$${Math.round(d.annualUsd-s.annualUsd).toLocaleString()}</b><span>Saved / yr</span></div><div class="kpi"><b>${d.multVsGrid.toFixed(1)}×</b><span>Diesel / grid</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=120,sx=scale(0,Math.max(500,d.annualUsd)*1.15,135,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+[['Diesel',d.annualUsd,COL.terra],['Solar+LFP',s.annualUsd,COL.teal]].forEach(([l,v,c],i)=>{const y=20+i*44;text(g,127,y+18,l,{'text-anchor':'end','font-size':12});svg('rect',{x:135,y:y+4,width:Math.max(3,sx(v)-135),height:22,rx:3,fill:c},g);text(g,sx(v)+6,y+19,`$${Math.round(v).toLocaleString()}`,{class:'lbl'});});}
+[rk,rg].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Home Inverter Losses</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Standby &amp; Cycling Calculator</div><h1>Test outage depth, battery chemistry, and household stock</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label for="sel-ch">Chemistry</label><select id="sel-ch"><option value="lead_acid">Lead-Acid Tubular (68% η, 18 W)</option><option value="lfp">LiFePO4 LFP (90% η, 8 W)</option></select></div>
+<div class="ctl"><label>Daily backup (kWh) <span class="v" id="l-b"></span></label><input id="r-b" type="range" min="0.1" max="3.0" step="0.1" value="0.6"></div>
+<div class="ctl"><label>Indian homes (M) <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="15" max="60" step="5" value="35"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Annual loss split per household (kWh)</h3><div id="chart-x"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, fmt, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { inverterAnnualLoss } from './js/model.js';
+renderChrome({ brandMain: 'Home Inverter Losses', brandSub: 'Lead-Acid vs LFP', repo: 'https://github.com/sanh2o/open-calc-energy-grid', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span>' });
+const data = await (await fetch('./data/inverters.json')).json();
+const sel = document.getElementById('sel-ch'), rb = document.getElementById('r-b'), rh = document.getElementById('r-h');
+function render() {
+  const c = data.chemistries.find((x) => x.id === sel.value) || data.chemistries[0];
+  const b = +rb.value, h = +rh.value;
+  document.getElementById('l-b').textContent = `${b.toFixed(1)} kWh/d`; document.getElementById('l-h').textContent = `${h}M`;
+  history.replaceState(null, '', `?${new URLSearchParams({ c: c.id, b: String(b), h: String(h) })}`);
+  const r = inverterAnnualLoss(c, { dailyBackupKwh: b, householdsM: h, tariffRs: data.tariff_rs });
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi bad"><b>${r.totalLossKwh.toFixed(0)} kWh</b><span>Wasted / home / yr</span></div><div class="kpi warn"><b>${(r.standbyShare*100).toFixed(0)}%</b><span>Standby share</span></div><div class="kpi"><b>${r.nationalTwh.toFixed(1)} TWh</b><span>National waste</span></div><div class="kpi good"><b>₹${fmt.in(r.homeCostRs)}</b><span>Hidden bill / yr</span></div>`;
+  const host = clear(document.getElementById('chart-x')), W = 540, H = 115, sx = scale(0, Math.max(200, r.totalLossKwh)*1.15, 130, W-60);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  [['Standby float', r.standbyLossKwh, COL.terra], ['Cycling loss', r.cyclingLossKwh, COL.ochre]].forEach(([l, v, col], i) => { const y = 18+i*42; text(s, 122, y+18, l, {'text-anchor':'end','font-size':11.5}); svg('rect',{x:130,y:y+4,width:Math.max(3,sx(v)-130),height:22,rx:3,fill:col},s); text(s, sx(v)+6, y+19, `${v.toFixed(0)} kWh`, {class:'lbl'}); });
+}
+[sel, rb, rh].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

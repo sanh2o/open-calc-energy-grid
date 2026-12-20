@@ -1,0 +1,1 @@
+{"schema":"quebec-january-peak-v1","sources":{"hq":"Hydro-Quebec winter peak (~43 GW at -25 C vs ~20 GW mild baseline); ~0.65 GW/C slope; cold-climate heat-pump COP curve"},"temps":[15,10,5,0,-5,-10,-15,-20,-25,-30],"base_gw":20.0,"slope_gw_per_c":0.62,"baseboard_share":0.72}

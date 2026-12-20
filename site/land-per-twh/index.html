@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Land per TWh</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #137 · Energy Power Density</div><h1>How much land per TWh: nuclear, solar, or a coal mine?</h1><p class="thesis">Inside the plant gate, coal looks compact (<strong>0.57 km²/TWh</strong>). Count <strong>30 years of open-cast coal mining</strong> and its footprint jumps <strong>17×</strong> to rival <strong>Bhadla Solar Park</strong> — while <strong>Kudankulam nuclear delivers 14.9 TWh/yr on ~0.8 km²/TWh</strong>.</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Total land required per TWh/yr of electricity (km²)</h3><div id="chart-l"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Site footprint &amp; surface power density</h3><a class="small" href="calculator.html">Adjust mine horizon (10–50 yrs) →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { summarizeSites } from './js/model.js';
+renderChrome({ brandMain: 'Land per TWh', brandSub: 'Nuclear · Solar · Coal · Wind', repo: 'https://github.com/sanh2o/open-calc-energy-grid', tabs: [['home','index.html','Overview'],['calc','calculator.html','Mine Horizon'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Published site footprint benchmarks</span><span>MIT License</span>' });
+const data = await (await fetch('./data/sites.json')).json();
+const rows = summarizeSites(data.sites, { mineYears: 30 });
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi good"><b>${rows[0].km2PerTwhYr.toFixed(2)} km²</b><span>Kudankulam nuclear / TWh</span></div><div class="kpi warn"><b>${rows[2].km2PerTwhYr.toFixed(2)} km²</b><span>Coal incl. 30-yr mine</span></div><div class="kpi bad"><b>${rows[3].km2PerTwhYr.toFixed(1)} km²</b><span>Bhadla solar / TWh</span></div><div class="kpi"><b>${rows[0].powerDensityWm2.toFixed(0)} W/m²</b><span>Nuclear power density</span></div>`;
+const W = 680, H = 220, sx = scale(0, 90, 210, W-60), s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-l'));
+rows.forEach((r, i) => { const y = 18 + i*38; text(s, 200, y+18, r.name, {'text-anchor':'end','font-size':11.5}); const b = svg('rect',{x:210,y:y+4,width:Math.max(4,sx(r.km2PerTwhYr)-210),height:22,rx:3,fill:r.kind==='Nuclear'?COL.sage:(r.kind==='Coal'?COL.terra:COL.indigo)},s); text(s, sx(r.km2PerTwhYr)+6, y+19, `${r.km2PerTwhYr.toFixed(2)} km²/TWh`, {class:'lbl'}); hover(b, `<b>${r.name}</b><br>${r.annualTwh.toFixed(2)} TWh/yr on ${r.totalKm2.toFixed(1)} km²`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Site</th><th class="num">Annual TWh</th><th class="num">Total km²</th><th class="num">km²/TWh-yr</th><th class="num">W/m²</th></tr></thead><tbody>` + rows.map((r) => `<tr><td>${r.name}</td><td class="num">${r.annualTwh.toFixed(2)}</td><td class="num">${r.totalKm2.toFixed(1)}</td><td class="num">${r.km2PerTwhYr.toFixed(2)}</td><td class="num">${r.powerDensityWm2.toFixed(1)}</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

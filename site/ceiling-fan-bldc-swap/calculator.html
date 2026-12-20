@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · BLDC Fan Swap</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive BLDC Payback &amp; Peak Calculator</div><h1>Check payback months and coal plants avoided</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label for="sel-old">Existing fan</label><select id="sel-old"><option value="75">Legacy induction (75 W)</option><option value="55">1-star induction (55 W)</option><option value="45">3-star efficient (45 W)</option></select></div>
+<div class="ctl"><label>Hours / day <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="4" max="20" step="1" value="12"></div>
+<div class="ctl"><label>Electricity tariff <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="3" max="12" step="0.5" value="7"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Household payback (months) vs. tariff</h3><div id="chart-p"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { fanSwap } from './js/model.js';
+renderChrome({ brandMain: 'BLDC Fan Swap', brandSub: '450M Fans', repo: 'https://github.com/sanh2o/open-calc-energy-grid', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span>' });
+const sel = document.getElementById('sel-old'), rh = document.getElementById('r-h'), rt = document.getElementById('r-t');
+function render() {
+  const oldW = +sel.value, h = +rh.value, t = +rt.value;
+  document.getElementById('l-h').textContent = `${h} h/d`; document.getElementById('l-t').textContent = `₹${t.toFixed(1)}/kWh`;
+  history.replaceState(null, '', `?${new URLSearchParams({ old: String(oldW), h: String(h), t: String(t) })}`);
+  const r = fanSwap({ oldW, hrsDay: h, tariffRs: t });
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi good"><b>${r.peakGwShaved.toFixed(1)} GW</b><span>Peak shaved (450M fans)</span></div><div class="kpi"><b>${r.annualTwhSaved.toFixed(1)} TWh</b><span>Annual savings</span></div><div class="kpi warn"><b>${r.paybackMonths.toFixed(1)} mo</b><span>Payback (₹1,800 delta)</span></div><div class="kpi good"><b>₹${r.rsSavedPerFanYr.toFixed(0)}/yr</b><span>Saved per fan</span></div>`;
+  const host = clear(document.getElementById('chart-p')), pts = [];
+  for (let tr = 3; tr <= 12; tr += 1) pts.push([tr, Math.min(60, fanSwap({ oldW, hrsDay: h, tariffRs: tr }).paybackMonths)]);
+  const W = 560, H = 200, sx = scale(3, 12, 48, W-16), sy = scale(0, 60, H-30, 16);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('path', { d: pts.map(([x, y], i) => `${i===0?'M':'L'}${sx(x)},${sy(y)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, s);
+  svg('circle', { cx: sx(t), cy: sy(Math.min(60, r.paybackMonths)), r: 5, fill: COL.ochre }, s);
+  [3,6,9,12].forEach((x) => text(s, sx(x), H-10, `₹${x}`, {'text-anchor':'middle', class:'lbl'}));
+}
+[sel, rh, rt].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

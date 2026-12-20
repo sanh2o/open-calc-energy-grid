@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>24 °C AC Default Saving · India</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #133 · Peak-Demand Physics</div><h1>What does India’s 24 °C default AC setting actually save?</h1><p class="thesis">Every <strong>+1 °C setpoint</strong> cuts AC draw by <strong>~6%</strong>. Moving 100M room ACs from <strong>20 °C → 24 °C</strong> shaves <strong>~16.7 GW of evening peak load</strong>—comparable to India’s entire summer evening shortfall.</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Coincident peak GW shaved vs. 18 °C baseline</h3><div id="chart-ac"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Setpoint ladder</h3><a class="small" href="calculator.html">Test your setpoint &amp; stock →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, fmt, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { acSavings } from './js/model.js';
+renderChrome({ brandMain: '24 °C AC Saving', brandSub: 'BEE Mandate', repo: 'https://github.com/sanh2o/open-calc-energy-grid', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>BEE ~6%/°C sensitivity · 100M AC stock</span><span>MIT License</span>' });
+const r24 = acSavings({ fromC: 20, toC: 24 });
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi good"><b>${r24.peakGwShaved.toFixed(1)} GW</b><span>Peak shaved (20→24 °C)</span></div><div class="kpi good"><b>${r24.nationalTwhYr.toFixed(1)} TWh/yr</b><span>Annual energy saved</span></div><div class="kpi warn"><b>₹${fmt.in(r24.rsPerUnitYr)}/yr</b><span>Saved per AC unit</span></div><div class="kpi"><b>24%</b><span>Draw cut (6%/°C × 4 °C)</span></div>`;
+const rows = [20, 22, 24, 26, 28].map((t) => ({ t, r: acSavings({ fromC: 18, toC: t }) }));
+const W = 680, H = 200, sx = scale(0, 48, 130, W - 64), s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-ac'));
+rows.forEach(({ t, r }, i) => { const y = 14+i*36; text(s, 122, y+18, `18 → ${t} °C`, {'text-anchor':'end','font-size':11.5}); const b = svg('rect',{x:130,y:y+4,width:sx(r.peakGwShaved)-130,height:22,rx:3,fill:t===24?COL.teal:COL.indigo},s); text(s, sx(r.peakGwShaved)+6, y+19, `${r.peakGwShaved.toFixed(1)} GW`, {class:'lbl'}); hover(b, `<b>18→${t} °C</b><br>${r.nationalTwhYr.toFixed(1)} TWh/yr`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Shift</th><th class="num">Cut %</th><th class="num">Peak GW</th><th class="num">₹/unit/yr</th><th class="num">TWh/yr</th></tr></thead><tbody>` + rows.map(({t,r}) => `<tr><td>18→${t} °C</td><td class="num">${(r.saveFrac*100).toFixed(0)}%</td><td class="num">${r.peakGwShaved.toFixed(1)}</td><td class="num">₹${fmt.in(r.rsPerUnitYr)}</td><td class="num">${r.nationalTwhYr.toFixed(1)}</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

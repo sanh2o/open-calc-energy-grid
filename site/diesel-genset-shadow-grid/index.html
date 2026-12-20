@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diesel Genset Shadow Grid</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #129 · India’s Shadow Power Grid</div><h1>How big is India’s hidden diesel generator grid?</h1><p class="thesis">An illustrative <strong>~80 GW fleet</strong> behind malls, towers, apartments, and factories runs at <strong>₹28–₹37/kWh (3×–4× the utility grid)</strong>, burning tens of thousands of crores in diesel every year.</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Cost per kWh: diesel gensets vs. utility grid (₹/kWh)</h3><div id="chart-g"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Segment breakdown</h3><a class="small" href="calculator.html">Simulate diesel price &amp; load factor →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, fmt, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { fleetSummary } from './js/model.js';
+renderChrome({ brandMain: 'Diesel Shadow Grid', brandSub: 'India · ~80 GW', repo: 'https://github.com/sanh2o/open-calc-energy-grid', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative captive DG fleet model</span><span>MIT License</span>' });
+const data = await (await fetch('./data/gensets.json')).json();
+const f = fleetSummary(data.segments, { dieselRs: data.diesel_rs_per_l, gridRs: data.grid_tariff_rs });
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi"><b>${f.totalGw} GW</b><span>Shadow genset capacity</span></div><div class="kpi bad"><b>₹${f.rows[0].costKwh.toFixed(0)}–${f.rows[3].costKwh.toFixed(0)}/kWh</b><span>3×–4× grid electricity</span></div><div class="kpi warn"><b>₹${fmt.in(f.totalCostCr)} cr</b><span>Annual fuel + O&amp;M bill</span></div><div class="kpi bad"><b>${f.totalCo2Mt.toFixed(1)} Mt</b><span>Annual CO₂ emitted</span></div>`;
+const W = 680, H = 200, sx = scale(0, 42, 165, W - 60), s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-g'));
+svg('line', { x1: sx(9.5), x2: sx(9.5), y1: 8, y2: H-14, stroke: COL.sage, 'stroke-dasharray': '4,3', 'stroke-width': 2 }, s);
+text(s, sx(9.5)+4, 20, 'Grid ₹9.50', { class: 'lbl', fill: COL.sage });
+f.rows.forEach((r, i) => { const y = 32 + i*38; text(s, 157, y+18, r.name, {'text-anchor':'end','font-size':11.5}); const b = svg('rect',{x:165,y:y+4,width:sx(r.costKwh)-165,height:22,rx:3,fill:COL.terra},s); text(s, sx(r.costKwh)+6, y+19, `₹${r.costKwh.toFixed(2)} (${r.multipleVsGrid.toFixed(1)}×)`, {class:'lbl'}); hover(b, `<b>${r.name}</b><br>${r.annualTwh.toFixed(1)} TWh/yr · ${r.co2Mt.toFixed(1)} Mt CO₂`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Segment</th><th class="num">GW</th><th class="num">₹/kWh</th><th class="num">TWh/yr</th><th class="num">₹ cr/yr</th><th class="num">CO₂ Mt</th></tr></thead><tbody>` + f.rows.map((r) => `<tr><td>${r.name}</td><td class="num">${r.gw}</td><td class="num">₹${r.costKwh.toFixed(2)}</td><td class="num">${r.annualTwh.toFixed(1)}</td><td class="num">₹${fmt.in(r.annualCostCr)}</td><td class="num">${r.co2Mt.toFixed(1)}</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

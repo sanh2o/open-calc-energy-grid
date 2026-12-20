@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Europe Negative-Price Solar Tax</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #224 · Solar Economics · Derivative (DE/NL/ES/EU)</div><h1>How much do negative electricity prices actually cut a solar farm’s revenue?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Solar capture ratio (% of €75/MWh baseload revenue earned)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Market comparison</h3><a class="small" href="calculator.html">Simulate battery shifting lift →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Negative-Price Solar Tax', brandSub: 'Capture Rate vs Baseload', repo: 'https://github.com/sanh2o/open-calc-energy-grid', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { captureMetrics } from './js/model.js';
+const data = await (await fetch('./data/negprice.json')).json();
+const rows=data.markets.map(m=>captureMetrics(m,{baseEur:data.base_eur_mwh}));
+document.getElementById('thesis').innerHTML = `Versus €75/MWh baseload, merchant solar captures <strong>${(rows[1].effRatio*100).toFixed(0)}% in Germany</strong>, <strong>${(rows[2].effRatio*100).toFixed(0)}% in Netherlands</strong>, and <strong>${(rows[3].effRatio*100).toFixed(0)}% in Spain</strong> — down from <strong>94%</strong> in 2019.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>94%</b><span>2019 ref capture</span></div><div class="kpi warn"><b>68%</b><span>Germany capture</span></div><div class="kpi bad"><b>63%</b><span>Netherlands capture</span></div><div class="kpi bad"><b>56%</b><span>Spain capture</span></div>`;
+const W=680,H=190,sx=scale(0,110,205,W-70),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=16+i*40;text(g,196,y+17,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:205,y:y+3,width:Math.max(3,sx(r.effRatio*100)-205),height:20,rx:3,fill:r.effRatio<0.65?COL.terra:r.effRatio<0.8?COL.ochre:COL.teal},g);text(g,sx(r.effRatio*100)+6,y+18,`${(r.effRatio*100).toFixed(0)}% (€${r.captureEur.toFixed(0)}/MWh)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Market</th><th class="num">Neg. hrs</th><th class="num">Capture %</th><th class="num">€/MWh</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.neg_hrs}</td><td class="num">${(r.effRatio*100).toFixed(0)}%</td><td class="num">€${r.captureEur.toFixed(0)}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

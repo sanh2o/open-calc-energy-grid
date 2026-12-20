@@ -1,0 +1,1 @@
+{"schema":"wind-square-cube-v1","sources":{"basis":"Ref 126 m (5 MW, 18 t/blade) vs empirical blade mass exponent (~2.35 carbon-optimized vs 3.0 naive cube law)"},"ref_diam_m":126,"ref_mw":5.0,"ref_blade_t":18.0,"naive_exp":3.0,"real_exp":2.35,"diameters_m":[100,126,164,220,240,280]}

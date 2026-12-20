@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · SLNP Audit</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive SLNP Audit Calculator</div><h1>Adjust average wattage cut, burn hours, and uptime</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label for="sel-b">Pre-swap lamp</label><select id="sel-b"><option value="40">70 W tube/CFL (40 W cut)</option><option value="130" selected>150 W HPSV (130 W cut)</option><option value="208">250 W HPSV (208 W cut)</option></select></div>
+<div class="ctl"><label>Hours / night <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="8" max="13" step="0.5" value="11"></div>
+<div class="ctl"><label>Uptime % <span class="v" id="l-u"></span></label><input id="r-u" type="range" min="60" max="100" step="5" value="90"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Annual TWh vs. claimed 8.8 TWh</h3><div id="chart-x"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { slnpPhysics } from './js/model.js';
+renderChrome({ brandMain: 'LED Streetlight Audit', brandSub: 'SLNP Physics', repo: 'https://github.com/sanh2o/open-calc-energy-grid', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span>' });
+const sel = document.getElementById('sel-b'), rh = document.getElementById('r-h'), ru = document.getElementById('r-u');
+function render() {
+  const dw = +sel.value, h = +rh.value, u = +ru.value/100;
+  document.getElementById('l-h').textContent = `${h.toFixed(1)} h`; document.getElementById('l-u').textContent = `${ru.value}%`;
+  history.replaceState(null, '', `?${new URLSearchParams({ dw: String(dw), h: String(h), u: ru.value })}`);
+  const r = slnpPhysics({ deltaW: dw, hrsNight: h, uptime: u });
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi ${r.annualTwh>=8.8?'good':'bad'}"><b>${r.annualTwh.toFixed(2)} TWh</b><span>Computed saving</span></div><div class="kpi"><b>${(r.annualTwh/8.8*100).toFixed(0)}%</b><span>Of claimed 8.8 TWh</span></div><div class="kpi warn"><b>${r.peakMw.toFixed(0)} MW</b><span>Avoided peak</span></div><div class="kpi"><b>${dw} W</b><span>Cut per lamp</span></div>`;
+  const host = clear(document.getElementById('chart-x')), W = 540, H = 120, sx = scale(0, 12, 145, W-54), s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  [['Computed', r.annualTwh, r.annualTwh>=8.8?COL.sage:COL.terra], ['Claimed SLNP', 8.8, COL.slate]].forEach(([l,v,c],i) => { const y=20+i*44; text(s,137,y+18,l,{'text-anchor':'end','font-size':11.5}); svg('rect',{x:145,y:y+4,width:Math.max(3,sx(v)-145),height:22,rx:3,fill:c},s); text(s,sx(v)+6,y+19,`${v.toFixed(2)} TWh`,{class:'lbl'}); });
+}
+[sel, rh, ru].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

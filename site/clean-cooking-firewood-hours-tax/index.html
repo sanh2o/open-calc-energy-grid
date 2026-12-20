@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Firewood Collection Hours Tax</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #226 · Energy Poverty · Original (IN/KE/NG/NP)</div><h1>How many hours a year does collecting firewood cost a rural household?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Annual shadow value of wood-gathering time vs. LPG cylinder bill (USD/yr)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Regional breakdown</h3><a class="small" href="calculator.html">Slide collection hours &amp; wage →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Firewood Hours Tax', brandSub: 'Unpaid Time vs Clean Fuel', repo: 'https://github.com/sanh2o/open-calc-energy-grid', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { timeTax } from './js/model.js';
+const data = await (await fetch('./data/firewood.json')).json();
+const rows=data.regions.map(r=>timeTax(r));
+document.getElementById('thesis').innerHTML = `Collecting “free” firewood consumes <strong>${Math.round(rows[2].hrsYr)}–${Math.round(rows[0].hrsYr)} hrs/yr</strong> — worth <strong>${rows[2].ratio.toFixed(1)}×–${rows[0].ratio.toFixed(1)}×</strong> an entire year of LPG even at minimum wages.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${Math.round(rows[0].hrsYr)} h/yr</b><span>Nepal Hills</span></div><div class="kpi warn"><b>${Math.round(rows[3].hrsYr)} h/yr</b><span>N. Nigeria</span></div><div class="kpi warn"><b>${Math.round(rows[1].hrsYr)} h/yr</b><span>Rural Kenya</span></div><div class="kpi"><b>${Math.round(rows[2].hrsYr)} h/yr</b><span>Rural India</span></div>`;
+const W=680,H=190,sx=scale(0,700,175,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=14+i*42;text(g,166,y+18,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:175,y:y+2,width:Math.max(3,sx(r.shadowUsdYr)-175),height:12,rx:2,fill:COL.terra},g);svg('rect',{x:175,y:y+16,width:Math.max(3,sx(r.lpgUsdYr)-175),height:12,rx:2,fill:COL.teal},g);text(g,sx(r.shadowUsdYr)+6,y+13,`$${Math.round(r.shadowUsdYr)} (${r.ratio.toFixed(1)}× LPG)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Region</th><th class="num">Hrs / yr</th><th class="num">Time Value</th><th class="num">LPG / yr</th><th class="num">Ratio</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${Math.round(r.hrsYr)}</td><td class="num">$${Math.round(r.shadowUsdYr)}</td><td class="num">$${Math.round(r.lpgUsdYr)}</td><td class="num">${r.ratio.toFixed(1)}×</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

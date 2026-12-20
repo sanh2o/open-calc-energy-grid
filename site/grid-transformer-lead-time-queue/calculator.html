@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Power Transformer Lead-Time Queue</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Backlog Clock Lab</div><h1>Adjust annual demand &amp; factory bay output</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Order rate (units/yr) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="80" max="160" step="5" value="125"></div>
+<div class="ctl"><label>Factory capacity mult. <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="0.8" max="1.8" step="0.05" value="1.0"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Lead time after 4 years</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Transformer Queue', brandSub: 'Demand Surge vs Winding Bays', repo: 'https://github.com/sanh2o/open-calc-energy-grid', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { queueProjection } from './js/model.js';
+const data = await (await fetch('./data/txqueue.json')).json();
+const rd=document.getElementById('r-d'),rc=document.getElementById('r-c');
+function render(){const dm=+rd.value,cm=+rc.value,r=queueProjection(data,dm,{capMult:cm});document.getElementById('l-d').textContent=`${dm}/yr`;document.getElementById('l-c').textContent=`${cm.toFixed(2)}×`;
+document.getElementById('ck').innerHTML=`<div class="kpi ${r.leadTimeYrs>2?'bad':'good'}"><b>${r.leadTimeYrs.toFixed(2)} yrs</b><span>4-yr lead time</span></div><div class="kpi"><b>${Math.round(r.endQueue)}</b><span>Units queued</span></div><div class="kpi ${r.netYr>0?'bad':'good'}"><b>${r.netYr>0?'+':''}${r.netYr.toFixed(0)}/yr</b><span>Net queue flow</span></div><div class="kpi"><b>${r.capYr.toFixed(0)}/yr</b><span>Factory output</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=90,sx=scale(0,Math.max(4,r.leadTimeYrs)*1.15,130,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+text(g,122,48,'Lead time',{'text-anchor':'end','font-size':12});svg('rect',{x:130,y:32,width:Math.max(3,sx(r.leadTimeYrs)-130),height:24,rx:3,fill:r.netYr>0?COL.terra:COL.teal},g);text(g,sx(r.leadTimeYrs)+6,49,`${r.leadTimeYrs.toFixed(2)} yrs`,{class:'lbl'});}
+[rd,rc].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

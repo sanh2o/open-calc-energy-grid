@@ -1,0 +1,5 @@
+case,coinc,ev_kw,total_kw,util_pct,overload_kw
+smart,0.15,89,509,80.8,0
+mixed,0.35,207,627,99.6,0
+rush,0.55,326,746,118.3,116
+cold,0.8,474,894,141.8,264
