@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "num": 510,
+    "slug": "hurricane-heat-engine-nuke-energy-myth",
+    "title": "Why You Can't Nuke a Hurricane",
+    "question": "How many 1-megaton nukes would it take just to match ONE minute of a hurricane's latent heat engine?",
+    "parent": "GlobalFloodBench",
+    "section": "AE",
+    "section_name": "Weird thermodynamics, fire, ice & weather physics",
+    "places": [
+      "US",
+      "IN",
+      "JP",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "mt_j": 4184000000000000.0,
+  "benchmarks": [
+    {
+      "label": "Large power plant (1 GW)",
+      "watts": 1000000000.0
+    },
+    {
+      "label": "Wind KE of hurricane",
+      "watts": 1500000000000.0
+    },
+    {
+      "label": "World avg electric load",
+      "watts": 3000000000000.0
+    },
+    {
+      "label": "1 Mt blast / 20 min avg",
+      "watts": 3490000000000.0
+    },
+    {
+      "label": "Hurricane latent heat",
+      "watts": 600000000000000.0
+    }
+  ]
+}

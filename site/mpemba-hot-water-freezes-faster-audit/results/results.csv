@@ -1,0 +1,6 @@
+label,temp_c,evap_frac
+"Cold tap (10 °C)",10,0
+"Room water (20 °C)",20,0.01
+"Warm (50 °C, 3% evap)",50,0.03
+"Hot (80 °C, sealed 0%)",80,0
+"Hot (80 °C, 12% evap)",80,0.12

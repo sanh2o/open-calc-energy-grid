@@ -1,0 +1,77 @@
+{
+  "meta": {
+    "num": 726,
+    "slug": "human-color-gamut-srgb-vs-p3-cie-area",
+    "title": "Screen Color Gamuts: Why sRGB Misses 66% of Human Vision",
+    "question": "How much of the rainbow your eyes can actually see fits inside an ordinary monitor, an iPhone Display P3 screen, or Rec.2020?",
+    "parent": "StudioVisual",
+    "section": "BA",
+    "section_name": "Cameras, Lenses, Lasers, Mirrors & Optical Weirdness",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "spaces": [
+    {
+      "name": "sRGB (BT.709)",
+      "r": [
+        0.64,
+        0.33
+      ],
+      "g": [
+        0.3,
+        0.6
+      ],
+      "b": [
+        0.15,
+        0.06
+      ]
+    },
+    {
+      "name": "Adobe RGB",
+      "r": [
+        0.64,
+        0.33
+      ],
+      "g": [
+        0.21,
+        0.71
+      ],
+      "b": [
+        0.15,
+        0.06
+      ]
+    },
+    {
+      "name": "Display P3",
+      "r": [
+        0.68,
+        0.32
+      ],
+      "g": [
+        0.265,
+        0.69
+      ],
+      "b": [
+        0.15,
+        0.06
+      ]
+    },
+    {
+      "name": "Rec.2020",
+      "r": [
+        0.708,
+        0.292
+      ],
+      "g": [
+        0.17,
+        0.797
+      ],
+      "b": [
+        0.131,
+        0.046
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 509,
+    "slug": "ceiling-fan-cools-people-not-rooms",
+    "title": "Ceiling Fan Myth: Warms Rooms, Cools Skin",
+    "question": "If you leave a ceiling fan spinning inside an empty closed room all day, does the room get cooler or warmer?",
+    "parent": "FacilityAtlas",
+    "section": "AE",
+    "section_name": "Weird thermodynamics, fire, ice & weather physics",
+    "places": [
+      "IN",
+      "US",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "hours": 8,
+  "devices": [
+    {
+      "label": "BLDC ceiling fan",
+      "watts": 28,
+      "duty": 1.0,
+      "cools_room": false
+    },
+    {
+      "label": "Standard induction fan",
+      "watts": 70,
+      "duty": 1.0,
+      "cools_room": false
+    },
+    {
+      "label": "Box / tower fan",
+      "watts": 55,
+      "duty": 1.0,
+      "cools_room": false
+    },
+    {
+      "label": "Split AC (1.5 ton avg)",
+      "watts": 1200,
+      "duty": 0.6,
+      "cools_room": true
+    }
+  ]
+}

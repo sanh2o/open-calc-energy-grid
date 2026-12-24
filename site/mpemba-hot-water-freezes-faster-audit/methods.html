@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Mpemba Effect: Hot vs Cold Water Freeze</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #501</div>
+  <h1>How Mpemba Effect: Hot vs Cold Water Freeze is computed</h1>
+  <p class="thesis">Enthalpy balance comparing sealed sensible+latent heat H = m·(c·T + L_f) vs evaporated mass fraction f reducing remaining mass to m·(1−f).</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">H_freeze(T, f) = (1 − f) · (4.186·T + 334)  [kJ per initial kg]<br>Sealed crossover possible only if evaporation f_hot shrinks remaining mass enough</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Mpemba, E. B. &amp; Osborne, D. G. (1969), Cool? (Physics Education 4):</strong> Classic observation of hot mix freezing ahead of cool mix.</li><li><strong>Burridge, H. C. &amp; Linden, P. F. (2016), Questioning the Mpemba effect (Sci. Rep. 6):</strong> Found zero repeatable effect in tightly controlled sealed cooling trials.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Excludes supercooling nucleation bias, dissolved gas convection, and frost-melt tray coupling.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "ΔE = cΔT + Lf", "brandSub": "Mpemba Energy Audit", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

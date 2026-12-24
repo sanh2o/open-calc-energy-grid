@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "num": 508,
+    "slug": "car-cabin-greenhouse-sun-oven-clock",
+    "title": "Parked Car Greenhouse Oven Clock",
+    "question": "How fast does a parked car in 30 °C sunshine turn into a 50 °C oven — and does cracking the window save it?",
+    "parent": "FacilityAtlas",
+    "section": "AE",
+    "section_name": "Weird thermodynamics, fire, ice & weather physics",
+    "places": [
+      "US",
+      "IN",
+      "AU",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "tau_min": 21,
+  "dt_max_c": 26,
+  "times_min": [
+    0,
+    5,
+    10,
+    20,
+    30,
+    45,
+    60
+  ]
+}

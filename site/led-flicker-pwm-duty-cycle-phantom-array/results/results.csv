@@ -1,0 +1,9 @@
+index,study_num,slug,param,value
+1,729,led-flicker-pwm-duty-cycle-phantom-array,freqs,60
+2,729,led-flicker-pwm-duty-cycle-phantom-array,freqs,100
+3,729,led-flicker-pwm-duty-cycle-phantom-array,freqs,120
+4,729,led-flicker-pwm-duty-cycle-phantom-array,freqs,240
+5,729,led-flicker-pwm-duty-cycle-phantom-array,freqs,400
+6,729,led-flicker-pwm-duty-cycle-phantom-array,freqs,1000
+7,729,led-flicker-pwm-duty-cycle-phantom-array,freqs,2000
+8,729,led-flicker-pwm-duty-cycle-phantom-array,freqs,4000

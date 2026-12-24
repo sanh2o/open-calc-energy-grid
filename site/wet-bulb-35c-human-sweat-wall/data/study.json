@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 502,
+    "slug": "wet-bulb-35c-human-sweat-wall",
+    "title": "Wet-Bulb 35 °C Human Sweat Wall",
+    "question": "Why can 48 °C desert air be survivable in shade while 38 °C humid monsoon air shuts down sweating?",
+    "parent": "DroughtInterpLab",
+    "section": "AE",
+    "section_name": "Weird thermodynamics, fire, ice & weather physics",
+    "places": [
+      "IN",
+      "US",
+      "AE",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "regimes": [
+    {
+      "label": "Phoenix dry (45 °C, 15%)",
+      "t": 45,
+      "rh": 15
+    },
+    {
+      "label": "Desert oven (48 °C, 20%)",
+      "t": 48,
+      "rh": 20
+    },
+    {
+      "label": "Delhi monsoon (38 °C, 65%)",
+      "t": 38,
+      "rh": 65
+    },
+    {
+      "label": "Extreme coast (38 °C, 80%)",
+      "t": 38,
+      "rh": 80
+    },
+    {
+      "label": "Steam room (36 °C, 95%)",
+      "t": 36,
+      "rh": 95
+    }
+  ]
+}

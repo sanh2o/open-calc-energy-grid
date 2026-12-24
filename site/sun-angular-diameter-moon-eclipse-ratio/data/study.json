@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "num": 728,
+    "slug": "sun-angular-diameter-moon-eclipse-ratio",
+    "title": "Eclipse Coincidence: Why Moon & Sun Match in the Sky",
+    "question": "The Sun is 400× wider than the Moon — so how exact is the cosmic accident that makes total solar eclipses fit like a coin?",
+    "parent": "ScienceLedger",
+    "section": "BA",
+    "section_name": "Cameras, Lenses, Lasers, Mirrors & Optical Weirdness",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "states": [
+    {
+      "name": "Moon apogee (min)",
+      "d_km": 405500,
+      "diam_km": 3474.8
+    },
+    {
+      "name": "Moon mean",
+      "d_km": 384400,
+      "diam_km": 3474.8
+    },
+    {
+      "name": "Moon perigee (max)",
+      "d_km": 363300,
+      "diam_km": 3474.8
+    },
+    {
+      "name": "Sun aphelion (min)",
+      "d_km": 152100000,
+      "diam_km": 1392700
+    },
+    {
+      "name": "Sun mean",
+      "d_km": 149597870,
+      "diam_km": 1392700
+    },
+    {
+      "name": "Sun perihelion (max)",
+      "d_km": 147100000,
+      "diam_km": 1392700
+    }
+  ]
+}

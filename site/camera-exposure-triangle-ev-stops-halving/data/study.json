@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 722,
+    "slug": "camera-exposure-triangle-ev-stops-halving",
+    "title": "Exposure Triangle: The Exact EV₁₀₀ Log₂ Ladder",
+    "question": "Sunny 16 works from deserts to glaciers — how does one exact log₂ equation trade aperture, shutter speed, and ISO perfectly?",
+    "parent": "StudioVisual",
+    "section": "BA",
+    "section_name": "Cameras, Lenses, Lasers, Mirrors & Optical Weirdness",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenes": [
+    {
+      "name": "Milky Way night",
+      "ev": -6
+    },
+    {
+      "name": "Moonlit field",
+      "ev": -2
+    },
+    {
+      "name": "City night street",
+      "ev": 4
+    },
+    {
+      "name": "Bright living room",
+      "ev": 7
+    },
+    {
+      "name": "Overcast daylight",
+      "ev": 12
+    },
+    {
+      "name": "Sunny 16 noon",
+      "ev": 15
+    },
+    {
+      "name": "Snow / glacier sun",
+      "ev": 16
+    }
+  ]
+}

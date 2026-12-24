@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "sanh2o/open-calc-energy-grid",
   "theme": "Energy & the grid",
-  "title": "Energy & Grid Studies (22)",
-  "count": 22,
+  "title": "Energy & Grid Studies (42)",
+  "count": 42,
   "studies": [
     {
       "num": 129,
@@ -547,6 +547,502 @@
       "tone": "teal",
       "status": "staged",
       "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 501,
+      "slug": "mpemba-hot-water-freezes-faster-audit",
+      "chunk": 41,
+      "section": "AE",
+      "section_name": "Weird thermodynamics, fire, ice & weather physics",
+      "title": "Mpemba Effect: Hot vs Cold Water Freeze",
+      "question": "Under pure Newton cooling, can hot water REALLY beat cold water to ice — or does evaporation cheat?",
+      "hook": "Cooling 80 °C water to 0 °C sheds 335 kJ/kg BEFORE freezing (plus 334 kJ/kg latent heat = 669 kJ/kg",
+      "key_stat": "Cooling 80 °C water to 0 °C sheds 335 kJ/kg BEFORE freezing (plus 334 kJ/kg latent heat = 669 kJ/kg total), vs 418 kJ/kg from 20 °C — 60% more heat! Only ~11–18% evaporation loss flips the race.",
+      "blurb": "Compares sensible + latent enthalpy budget cΔT + L_f against evaporation mass loss m_evap · L_v showing when the Mpemba crossover occurs.",
+      "parent": "HilbertsKitchen",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "rust",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 502,
+      "slug": "wet-bulb-35c-human-sweat-wall",
+      "chunk": 41,
+      "section": "AE",
+      "section_name": "Weird thermodynamics, fire, ice & weather physics",
+      "title": "Wet-Bulb 35 °C Human Sweat Wall",
+      "question": "Why can 48 °C desert air be survivable in shade while 38 °C humid monsoon air shuts down sweating?",
+      "hook": "Using Stull’s empirical wet-bulb formula, 48 °C at 20% RH sits at just 27.6 °C wet-bulb — while 38",
+      "key_stat": "Using Stull’s empirical wet-bulb formula, 48 °C at 20% RH sits at just 27.6 °C wet-bulb — while 38 °C at 80% RH hits 34.7 °C, brushing straight against the 35 °C theoretical human cooling wall!",
+      "blurb": "Stull (2011) wet-bulb equation mapping dry-bulb temperature and relative humidity into human sweat-cooling margin below 35 °C.",
+      "parent": "DroughtInterpLab",
+      "places": [
+        "IN",
+        "US",
+        "AE",
+        "GLOBAL"
+      ],
+      "tone": "rust",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 503,
+      "slug": "wind-chill-convective-skin-loss-math",
+      "chunk": 41,
+      "section": "AE",
+      "section_name": "Weird thermodynamics, fire, ice & weather physics",
+      "title": "Wind Chill & Convective Skin-Loss Cliff",
+      "question": "Why does a −15 °C breeze feel like −27 °C on your cheeks — yet never freeze a glass of water below −15 °C?",
+      "hook": "Under the official Environment Canada / NWS formula, a 40 km/h gust drops −15 °C air to −27.4 °C",
+      "key_stat": "Under the official Environment Canada / NWS formula, a 40 km/h gust drops −15 °C air to −27.4 °C wind chill — stripping the warm boundary layer off skin 2× faster without ever lowering air temperature!",
+      "blurb": "Official JAG/TI North American wind-chill equation T_wc = 13.12 + 0.6215T − 11.37v^0.16 + 0.3965Tv^0.16 across calm to gale winds.",
+      "parent": "TeraCanada",
+      "places": [
+        "CA",
+        "US",
+        "EU"
+      ],
+      "tone": "rust",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 504,
+      "slug": "ice-cube-melting-air-vs-water-density",
+      "chunk": 41,
+      "section": "AE",
+      "section_name": "Weird thermodynamics, fire, ice & weather physics",
+      "title": "Melting Ice: Fresh vs Sea Level Myth",
+      "question": "If an ice cube melts in freshwater it changes nothing — so why does melting sea ice STILL nudge sea level up?",
+      "hook": "An ice cube (917 kg/m³) floats with 91.7% submerged in freshwater (exact 0 mm rise!), yet in salty",
+      "key_stat": "An ice cube (917 kg/m³) floats with 91.7% submerged in freshwater (exact 0 mm rise!), yet in salty seawater (1,025 kg/m³) fresh meltwater expands to 102.5% of displaced volume — a tiny +2.6% freshwater buoyancy bonus!",
+      "blurb": "Exact Archimedes displacement ratio (ρ_sea / ρ_fresh − 1) explaining why sea ice adds ~2.6% while grounded land ice adds 100%.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "rust",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 505,
+      "slug": "campfire-radiant-heat-inverse-square-step",
+      "chunk": 41,
+      "section": "AE",
+      "section_name": "Weird thermodynamics, fire, ice & weather physics",
+      "title": "Campfire Inverse-Square Comfort Step",
+      "question": "Why does sliding your chair 1 foot closer to a campfire roast your shins while 1 foot back freezes your knees?",
+      "hook": "Radiant heat falls as 1/r²: stepping from 2.0 m to 1.0 m multiplies a 20 kW campfire’s flux 4×",
+      "key_stat": "Radiant heat falls as 1/r²: stepping from 2.0 m to 1.0 m multiplies a 20 kW campfire’s flux 4× (from 398 W/m² to 1,592 W/m² — hotter than the noon desert Sun!)",
+      "blurb": "Isotropic radiative flux I = η·P / (4πr²) showing the razor-narrow comfort band between chilly and blistered around campfires and patio heaters.",
+      "parent": "FacilityAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "rust",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 506,
+      "slug": "igloo-snow-thermal-body-heat-calc",
+      "chunk": 41,
+      "section": "AE",
+      "section_name": "Weird thermodynamics, fire, ice & weather physics",
+      "title": "How an Igloo Hits 0 °C Using Body Heat",
+      "question": "How can a shelter built purely out of −30 °C snow keep sleepers cozy near freezing with zero furnace?",
+      "hook": "Compacted wind-packed snow traps air at k ≈ 0.15 W/(m·K) — 15× more insulating than solid ice! Just",
+      "key_stat": "Compacted wind-packed snow traps air at k ≈ 0.15 W/(m·K) — 15× more insulating than solid ice! Just 3 sleepers (300 W) inside a 30 cm dome maintain a ~+24 °C delta above −30 °C wind outside!",
+      "blurb": "Steady-state hemisphere conduction ΔT = Q · t / (k · A) comparing wind-packed snow, wet snow, and solid ice walls.",
+      "parent": "TeraCanada",
+      "places": [
+        "CA",
+        "GLOBAL"
+      ],
+      "tone": "rust",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 507,
+      "slug": "cloud-weight-cumulus-elephant-math",
+      "chunk": 41,
+      "section": "AE",
+      "section_name": "Weird thermodynamics, fire, ice & weather physics",
+      "title": "How Much Does a Fluffy Cloud Weigh?",
+      "question": "If a puffy white cumulus cloud weighs 500 metric tonnes, why doesn't it smash into your head?",
+      "hook": "A 1 km³ cumulus cloud holds ~0.5 g/m³ liquid water = 500,000 kg (~100 elephants!) — suspended",
+      "key_stat": "A 1 km³ cumulus cloud holds ~0.5 g/m³ liquid water = 500,000 kg (~100 elephants!) — suspended across 10²³ air droplets falling slower than gentle updrafts (~1 cm/s)!",
+      "blurb": "Liquid-water-content (LWC) cloud mass calculator comparing fair-weather cumulus, monsoon cumulonimbus, and city fog against elephant-equivalent mass.",
+      "parent": "DroughtInterpLab",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US"
+      ],
+      "tone": "rust",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 508,
+      "slug": "car-cabin-greenhouse-sun-oven-clock",
+      "chunk": 41,
+      "section": "AE",
+      "section_name": "Weird thermodynamics, fire, ice & weather physics",
+      "title": "Parked Car Greenhouse Oven Clock",
+      "question": "How fast does a parked car in 30 °C sunshine turn into a 50 °C oven — and does cracking the window save it?",
+      "hook": "Empirical studies show closed parked cabins climb +11 °C in 10 min, +16 °C in 20 min, and +24 °C in",
+      "key_stat": "Empirical studies show closed parked cabins climb +11 °C in 10 min, +16 °C in 20 min, and +24 °C in 60 min — hitting 54 °C from a mild 30 °C day! Cracking windows only trims ~2 °C.",
+      "blurb": "Exponential thermal-approach curve T(t) = T_amb + ΔT_max·(1 − e^(−t/τ)) calibrated to McLaren et al. (2005) parked-vehicle heat data.",
+      "parent": "FacilityAtlas",
+      "places": [
+        "US",
+        "IN",
+        "AU",
+        "GLOBAL"
+      ],
+      "tone": "rust",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 509,
+      "slug": "ceiling-fan-cools-people-not-rooms",
+      "chunk": 41,
+      "section": "AE",
+      "section_name": "Weird thermodynamics, fire, ice & weather physics",
+      "title": "Ceiling Fan Myth: Warms Rooms, Cools Skin",
+      "question": "If you leave a ceiling fan spinning inside an empty closed room all day, does the room get cooler or warmer?",
+      "hook": "A 60 W fan left running inside a sealed 40 m³ bedroom dumps 0.48 kWh of motor heat in 8 hours —",
+      "key_stat": "A 60 W fan left running inside a sealed 40 m³ bedroom dumps 0.48 kWh of motor heat in 8 hours — slightly WARMING the air — yet drops *human feels-like* by ~3–4 °C when you're in the breeze!",
+      "blurb": "Compares motor waste-heat warming inside a sealed room against human convective cooling and electricity savings vs running a 1.2 kW split AC.",
+      "parent": "FacilityAtlas",
+      "places": [
+        "IN",
+        "US",
+        "GLOBAL"
+      ],
+      "tone": "rust",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 510,
+      "slug": "hurricane-heat-engine-nuke-energy-myth",
+      "chunk": 41,
+      "section": "AE",
+      "section_name": "Weird thermodynamics, fire, ice & weather physics",
+      "title": "Why You Can't Nuke a Hurricane",
+      "question": "How many 1-megaton nukes would it take just to match ONE minute of a hurricane's latent heat engine?",
+      "hook": "NOAA estimates an average mature hurricane releases ~6 × 10¹⁴ W of latent heat (mostly",
+      "key_stat": "NOAA estimates an average mature hurricane releases ~6 × 10¹⁴ W of latent heat (mostly condensation) — equivalent to ~10 megatons every 20 minutes, or 200× global electrical capacity!",
+      "blurb": "Compares hurricane latent condensation power (~600 TW) and wind kinetic power (~1.5 TW) against global electricity and 1-Mt nuclear bombs (4.184 PJ).",
+      "parent": "GlobalFloodBench",
+      "places": [
+        "US",
+        "IN",
+        "JP",
+        "GLOBAL"
+      ],
+      "tone": "rust",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 721,
+      "slug": "camera-bokeh-depth-of-field-hyperfocal-math",
+      "chunk": 63,
+      "section": "BA",
+      "section_name": "Cameras, Lenses, Lasers, Mirrors & Optical Weirdness",
+      "title": "Camera Bokeh Math: Hyperfocal Distance & DoF",
+      "question": "Why does a smartphone keep EVERYTHING from your nose to the mountains razor sharp while a 50 mm f/1.4 DSLR melts the background into cream?",
+      "hook": "Hyperfocal distance scales as f² / (N · c)! A tiny 6 mm phone lens at f/1.8 (CoC = 0.005 mm) locks",
+      "key_stat": "Hyperfocal distance scales as f² / (N · c)! A tiny 6 mm phone lens at f/1.8 (CoC = 0.005 mm) locks sharp from 2.0 m → ∞ — whereas a full-frame 50 mm f/1.4 (CoC = 0.030 mm) pushes H all the way out to 59.6 meters!",
+      "blurb": "Exact thin-lens hyperfocal distance and near/far depth-of-field calculator across focal length, aperture, focus distance, and sensor CoC.",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 722,
+      "slug": "camera-exposure-triangle-ev-stops-halving",
+      "chunk": 63,
+      "section": "BA",
+      "section_name": "Cameras, Lenses, Lasers, Mirrors & Optical Weirdness",
+      "title": "Exposure Triangle: The Exact EV₁₀₀ Log₂ Ladder",
+      "question": "Sunny 16 works from deserts to glaciers — how does one exact log₂ equation trade aperture, shutter speed, and ISO perfectly?",
+      "hook": "Every +1 EV step cuts light strictly in half! Bright daylight sits near EV₁₀₀ = 15 (f/16, 1/125 s",
+      "key_stat": "Every +1 EV step cuts light strictly in half! Bright daylight sits near EV₁₀₀ = 15 (f/16, 1/125 s, ISO 100), a cozy living room near EV 6, and a dark Milky Way sky near EV −6 — a mind-bending 2²¹ = 2,097,152× dynamic range!",
+      "blurb": "Exact APEX exposure-value formula EV₁₀₀ = log₂(N² / t) − log₂(ISO / 100) mapping scenes from starlight (−6) to snow glare (16).",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 723,
+      "slug": "snell-window-underwater-97-degree-fish-sky",
+      "chunk": 63,
+      "section": "BA",
+      "section_name": "Cameras, Lenses, Lasers, Mirrors & Optical Weirdness",
+      "title": "Snell’s Window: Why Fish See the Whole Sky in 97°",
+      "question": "Swim underwater and glance straight up — why does the entire 180° sky compress inside a glowing round skylight surrounded by mirror?",
+      "hook": "Refraction through water (n = 1.333) bends ALL grazing sky rays inward past θ_c = arcsin(1 / 1.333)",
+      "key_stat": "Refraction through water (n = 1.333) bends ALL grazing sky rays inward past θ_c = arcsin(1 / 1.333) = 48.6° — cramming the entire horizon-to-horizon sky inside a exact 97.2° circle! Outside 48.6° lies 100% Total Internal Reflection!",
+      "blurb": "Exact Snell critical-angle & skylight-window radius calculator comparing water, ice, glass, and diamond.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 724,
+      "slug": "rayleigh-scattering-lambda-fourth-blue-sky",
+      "chunk": 63,
+      "section": "BA",
+      "section_name": "Cameras, Lenses, Lasers, Mirrors & Optical Weirdness",
+      "title": "Why Skies Are Blue & Sunsets Red: Rayleigh λ⁻⁴",
+      "question": "White sunlight holds every rainbow color equally — so why does the sky scatter sapphire blue overhead and blaze scarlet at dusk?",
+      "hook": "Air molecules scatter light as 1 / λ⁴! Blue (450 nm) scatters 5.22× harder than red (680 nm) across",
+      "key_stat": "Air molecules scatter light as 1 / λ⁴! Blue (450 nm) scatters 5.22× harder than red (680 nm) across the sky — then at sunset (airmass ≈ 10×), atmospheric attenuation exp(−τ·m) strips blue away, leaving crimson!",
+      "blurb": "Exact Rayleigh λ⁻⁴ scattering ratio and Beer–Lambert atmospheric transmission curve across solar airmass m = 1 (noon) to m = 15 (horizon).",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 725,
+      "slug": "polaroid-malus-law-three-polarizer-paradox",
+      "chunk": 63,
+      "section": "BA",
+      "section_name": "Cameras, Lenses, Lasers, Mirrors & Optical Weirdness",
+      "title": "Three-Polarizer Paradox: Adding a Filter Lets Light Through!",
+      "question": "Cross two polarized sunglass lenses at 90° and they turn pitch black — how can slipping a THIRD lens in between magically turn the light BACK ON?",
+      "hook": "Two crossed polarizers block 100.0% of light! Slip a 3rd lens at 45° between them and Malus’s law",
+      "key_stat": "Two crossed polarizers block 100.0% of light! Slip a 3rd lens at 45° between them and Malus’s law rotates the polarization vector TWICE — letting 12.5% of unpolarized light (25% of polarized!) stream straight through! Stack 20 gentle steps and 89.2% escapes!",
+      "blurb": "Exact Malus law transmission calculator for a 3-polarizer sandwich plus the N-filter staircase cos^(2N)(π / 2N) → 100%.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 726,
+      "slug": "human-color-gamut-srgb-vs-p3-cie-area",
+      "chunk": 63,
+      "section": "BA",
+      "section_name": "Cameras, Lenses, Lasers, Mirrors & Optical Weirdness",
+      "title": "Screen Color Gamuts: Why sRGB Misses 66% of Human Vision",
+      "question": "How much of the rainbow your eyes can actually see fits inside an ordinary monitor, an iPhone Display P3 screen, or Rec.2020?",
+      "hook": "Using exact CIE 1931 xy shoelace area: sRGB covers just 0.1121 (~33.5% of the ~0.335 human",
+      "key_stat": "Using exact CIE 1931 xy shoelace area: sRGB covers just 0.1121 (~33.5% of the ~0.335 human horseshoe!), Display P3 widens it +36% to 0.1520 (~45%), and ultra-wide Rec.2020 reaches 0.2119 (~63%)!",
+      "blurb": "Exact CIE 1931 chromaticity shoelace triangle area comparing sRGB, AdobeRGB, Display P3, ProPhoto, and Rec.2020.",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 727,
+      "slug": "diffraction-airy-disk-why-f22-gets-blurry",
+      "chunk": 63,
+      "section": "BA",
+      "section_name": "Cameras, Lenses, Lasers, Mirrors & Optical Weirdness",
+      "title": "Why f/22 Gets Blurry: The Airy Diffraction Wall",
+      "question": "Every landscape book says 'use f/22 for max sharpness' — so why do sharp high-MP cameras turn noticeably soft past f/11?",
+      "hook": "Light squeezing through a tiny iris diffracts into an Airy disk of diameter d = 2.44 · λ · N! At",
+      "key_stat": "Light squeezing through a tiny iris diffracts into an Airy disk of diameter d = 2.44 · λ · N! At green light (550 nm), f/22 swells to 29.5 µm — smearing across 6.8 pixels wide on a 45 MP full-frame sensor (4.35 µm pitch)!",
+      "blurb": "Exact Airy disk diameter d = 2.44 · λ · N (µm) compared against real digital-camera pixel pitch from phones (1.0 µm) to medium format.",
+      "parent": "StudioVisual",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 728,
+      "slug": "sun-angular-diameter-moon-eclipse-ratio",
+      "chunk": 63,
+      "section": "BA",
+      "section_name": "Cameras, Lenses, Lasers, Mirrors & Optical Weirdness",
+      "title": "Eclipse Coincidence: Why Moon & Sun Match in the Sky",
+      "question": "The Sun is 400× wider than the Moon — so how exact is the cosmic accident that makes total solar eclipses fit like a coin?",
+      "hook": "Sun diameter (1.393M km) ÷ Earth distance (~149.6M km) = 0.533°. Moon diameter (3,474 km) ÷ Moon",
+      "key_stat": "Sun diameter (1.393M km) ÷ Earth distance (~149.6M km) = 0.533°. Moon diameter (3,474 km) ÷ Moon distance = 0.490° (apogee) → 0.558° (perigee)! Ratio swings 0.92 → 1.05, flipping total vs annular 'ring of fire' eclipses!",
+      "blurb": "Exact angular-diameter geometry comparing Sun (perihelion/aphelion) and Moon (perigee/apogee) plus drift ~3.8 cm/yr into Earth’s future.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 729,
+      "slug": "led-flicker-pwm-duty-cycle-phantom-array",
+      "chunk": 63,
+      "section": "BA",
+      "section_name": "Cameras, Lenses, Lasers, Mirrors & Optical Weirdness",
+      "title": "LED PWM Flicker: Why Car Taillights Paint Dotted Arcs",
+      "question": "Ever flick your eyes across an LED brake light at night and suddenly see a dashed chain of red floating dots?",
+      "hook": "Cheap LED dimmers chop power on/off via PWM (100–400 Hz). During a fast 300°/s eye saccade, a 120",
+      "key_stat": "Cheap LED dimmers chop power on/off via PWM (100–400 Hz). During a fast 300°/s eye saccade, a 120 Hz taillight snaps 2.5° apart per flash — painting crisp floating dots! Push past 2,000 Hz (Δθ = 0.15°) and the phantom vanishes!",
+      "blurb": "Exact saccadic phantom-array spacing Δθ = ω_eye / f_pwm (degrees) and modulation depth across LED dimming frequencies.",
+      "parent": "FacilityAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 730,
+      "slug": "thin-film-soap-bubble-interference-colors-nm",
+      "chunk": 63,
+      "section": "BA",
+      "section_name": "Cameras, Lenses, Lasers, Mirrors & Optical Weirdness",
+      "title": "Soap Bubble Rainbows: Reading Nanometers With Your Eyes",
+      "question": "A soap bubble has ZERO dye inside it — so how can it flash shimmering turquoise, gold, and violet right before popping black?",
+      "hook": "Front and back bubble walls sit nanometers apart (n = 1.33): constructive interference lights up",
+      "key_stat": "Front and back bubble walls sit nanometers apart (n = 1.33): constructive interference lights up wavelength λ = 2·n·d / (m + 0.5)! A 100 nm film glows bright white-blue; drain below ~40 nm and destructive phase turns it 'Newton black' — seconds before POP!",
+      "blurb": "Normal-incidence thin-film constructive-interference calculator converting soap-bubble thickness (nm) to dominant reflected color.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-24",
       "tab_labels": [
         "Overview",
         "Calculator",

@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 729,
+    "slug": "led-flicker-pwm-duty-cycle-phantom-array",
+    "title": "LED PWM Flicker: Why Car Taillights Paint Dotted Arcs",
+    "question": "Ever flick your eyes across an LED brake light at night and suddenly see a dashed chain of red floating dots?",
+    "parent": "FacilityAtlas",
+    "section": "BA",
+    "section_name": "Cameras, Lenses, Lasers, Mirrors & Optical Weirdness",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "freqs": [
+    60,
+    100,
+    120,
+    240,
+    400,
+    1000,
+    2000,
+    4000
+  ]
+}

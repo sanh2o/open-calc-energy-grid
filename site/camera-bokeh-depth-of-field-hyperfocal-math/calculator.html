@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Camera Bokeh Math: Hyperfocal Distance &amp; DoF</title>
+<meta name="description" content="Dial focal length (mm), aperture (f-stop), and focus distance (m)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #721 · Cameras, Lenses, Lasers, Mirrors &amp; Optical Weirdness</div>
+  <h1>Dial focal length (mm), aperture (f-stop), and focus distance (m)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Focal length (mm) <span class="v" id="l-f"></span></label><input id="r-f" type="range" min="16" max="135" step="1" value="50"></div>
+<div class="ctl"><label>Aperture f/N <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="1.4" max="16" step="0.2" value="2.8"></div>
+<div class="ctl"><label>Subject distance (m) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="0.8" max="15" step="0.2" value="3"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Sharp depth-of-field span vs focus distance</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { dofBoundsM } from './js/model.js';
+renderChrome({"brandMain": "H = f² / (N·c) + f", "brandSub": "Hyperfocal DoF", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rf = document.getElementById('r-f'), rn = document.getElementById('r-n'), rd = document.getElementById('r-d');
+function render() {
+  const f = +rf.value, n = +rn.value, d = +rd.value, b = dofBoundsM(d, f, n, 0.03);
+  document.getElementById('l-f').textContent = `${f} mm`;
+  document.getElementById('l-n').textContent = `f/${n.toFixed(1)}`;
+  document.getElementById('l-d').textContent = `${d.toFixed(1)} m`;
+  const farTxt = b.far < 0 ? '∞' : `${fmt.n(b.far, 2)} m`;
+  const span = b.far < 0 ? '∞' : `${fmt.n(b.far - b.near, 2)} m`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.n(b.near, 2)} m</b><span>Near sharp</span></div><div class="kpi good"><b>${farTxt}</b><span>Far sharp</span></div><div class="kpi warn"><b>${span}</b><span>Total DoF</span></div><div class="kpi"><b>${fmt.n(b.H, 1)} m</b><span>Hyperfocal H</span></div>`;
+  document.getElementById('cc-note').textContent = b.far < 0 ? `Focus past hyperfocal H — background stays sharp all the way to infinity!` : `Thin-lens bokeh zone: ${fmt.n((b.far - b.near) * 100, 0)} cm sharp around subject.`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 135, maxD = b.far < 0 ? d * 2.5 : Math.min(30, b.far * 1.25), sx = scale(0, Math.max(4, maxD), 40, W - 24);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const farX = b.far < 0 ? W - 24 : sx(Math.min(maxD, b.far));
+  svg('rect', { x: sx(b.near), y: 45, width: Math.max(4, farX - sx(b.near)), height: 36, rx: 4, fill: COL.sage }, g);
+  svg('line', { x1: sx(d), y1: 28, x2: sx(d), y2: 96, stroke: COL.terra, 'stroke-width': 3 }, g);
+}
+[rf, rn, rd].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

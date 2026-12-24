@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "num": 504,
+    "slug": "ice-cube-melting-air-vs-water-density",
+    "title": "Melting Ice: Fresh vs Sea Level Myth",
+    "question": "If an ice cube melts in freshwater it changes nothing — so why does melting sea ice STILL nudge sea level up?",
+    "parent": "HydroAuditSeries",
+    "section": "AE",
+    "section_name": "Weird thermodynamics, fire, ice & weather physics",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "rho_ice": 917,
+  "fluids": [
+    {
+      "label": "Freshwater (1,000)",
+      "rho": 1000
+    },
+    {
+      "label": "Brackish estuary (1,012)",
+      "rho": 1012
+    },
+    {
+      "label": "Ocean seawater (1,025)",
+      "rho": 1025
+    },
+    {
+      "label": "Hyper-saline (1,240)",
+      "rho": 1240
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "num": 721,
+    "slug": "camera-bokeh-depth-of-field-hyperfocal-math",
+    "title": "Camera Bokeh Math: Hyperfocal Distance & DoF",
+    "question": "Why does a smartphone keep EVERYTHING from your nose to the mountains razor sharp while a 50 mm f/1.4 DSLR melts the background into cream?",
+    "parent": "StudioVisual",
+    "section": "BA",
+    "section_name": "Cameras, Lenses, Lasers, Mirrors & Optical Weirdness",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "setups": [
+    {
+      "name": "Phone 6mm f/1.8",
+      "f_mm": 6,
+      "n": 1.8,
+      "c_mm": 0.005
+    },
+    {
+      "name": "FF 24mm f/8",
+      "f_mm": 24,
+      "n": 8.0,
+      "c_mm": 0.03
+    },
+    {
+      "name": "FF 35mm f/4",
+      "f_mm": 35,
+      "n": 4.0,
+      "c_mm": 0.03
+    },
+    {
+      "name": "APS-C 50mm f/1.8",
+      "f_mm": 50,
+      "n": 1.8,
+      "c_mm": 0.02
+    },
+    {
+      "name": "FF 50mm f/1.4",
+      "f_mm": 50,
+      "n": 1.4,
+      "c_mm": 0.03
+    },
+    {
+      "name": "FF 85mm f/1.4",
+      "f_mm": 85,
+      "n": 1.4,
+      "c_mm": 0.03
+    }
+  ]
+}

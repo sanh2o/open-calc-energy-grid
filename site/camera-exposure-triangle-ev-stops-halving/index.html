@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Exposure Triangle: The Exact EV₁₀₀ Log₂ Ladder</title>
+<meta name="description" content="Sunny 16 works from deserts to glaciers — how does one exact log₂ equation trade aperture, shutter speed, and ISO perfectly?">
+<meta property="og:title" content="Exposure Triangle: The Exact EV₁₀₀ Log₂ Ladder">
+<meta property="og:description" content="Sunny 16 works from deserts to glaciers — how does one exact log₂ equation trade aperture, shutter speed, and ISO perfectly?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #722 · Cameras, Lenses, Lasers, Mirrors &amp; Optical Weirdness · StudioVisual · GLOBAL</div>
+  <h1>Sunny 16 works from deserts to glaciers — how does one exact log₂ equation trade aperture, shutter speed, and ISO perfectly?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Scene luminance across the EV₁₀₀ exposure ladder (−6 → +16)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard ISO 100 logarithmic exposure scale (APEX system).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Classic photography scenes, EV₁₀₀ &amp; relative light factor</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Camera stops are pure powers of 2: opening from f/2.8 → f/2.0, slowing 1/250 → 1/125 s, or bumping ISO 100 → 200 all inject the exact same +1 stop (2× photons!).</p><p>That&#x27;s why the human eye + brain effortlessly juggle indoor lamps (EV 6) and sunny beaches (EV 15) — a 512× brightness jump!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Memorize &#x27;Sunny 16&#x27;: on a bright sunny day, f/16 with shutter = 1/ISO gives crisp textbook exposure (EV 15).</li><li>To keep exposure identical when doubling ISO (100 → 200), tighten shutter 2× faster or close aperture 1 stop.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { ev100 } from './js/model.js';
+renderChrome({"brandMain": "EV = log₂(N²/t)", "brandSub": "Exposure Stops", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.scenes.map(s => ({ ...s, rel: Math.pow(2, s.ev - 7) }));
+document.getElementById('thesis').innerHTML = `From <strong>Milky Way (EV −6)</strong> to <strong>glacier sun (EV 16)</strong> spans <strong>22 full stops</strong> — a staggering <strong>${Math.pow(2, 22).toLocaleString()}×</strong> leap in brightness!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>EV −6</b><span>Milky Way</span></div><div class="kpi warn"><b>EV 7</b><span>Living room</span></div><div class="kpi good"><b>EV 15</b><span>Sunny 16 noon</span></div><div class="kpi"><b>4.2M×</b><span>Full light span</span></div>`;
+const W = 680, H = 225, sx = scale(-8, 18, 130, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 18 + i * 29;
+  text(g, 122, y + 14, r.name, { 'text-anchor': 'end', 'font-size': 10.2 });
+  svg('rect', { x: sx(Math.min(0, r.ev)), y, width: Math.max(4, Math.abs(sx(r.ev) - sx(0))), height: 19, rx: 3, fill: r.ev < 0 ? COL.slate : r.ev < 10 ? COL.ochre : COL.sage }, g);
+  text(g, sx(Math.max(0, r.ev)) + 6, y + 14, `EV ${r.ev}`, { 'font-size': 9.4, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Scene</th><th class="n">EV₁₀₀</th><th class="n">vs Living Room (EV 7)</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${r.ev}</td><td class="n">${r.rel < 0.01 ? r.rel.toExponential(1) : fmt.n(r.rel, 1)}×</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

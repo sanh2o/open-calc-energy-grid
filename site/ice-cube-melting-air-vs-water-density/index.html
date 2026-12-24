@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Melting Ice: Fresh vs Sea Level Myth</title>
+<meta name="description" content="If an ice cube melts in freshwater it changes nothing — so why does melting sea ice STILL nudge sea level up?">
+<meta property="og:title" content="Melting Ice: Fresh vs Sea Level Myth">
+<meta property="og:description" content="If an ice cube melts in freshwater it changes nothing — so why does melting sea ice STILL nudge sea level up?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #504 · Weird thermodynamics, fire, ice &amp; weather physics · HydroAuditSeries · GLOBAL</div>
+  <h1>If an ice cube melts in freshwater it changes nothing — so why does melting sea ice STILL nudge sea level up?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Meltwater volume vs displaced volume (%) by water type</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard densities: pure ice 917 kg/m³, freshwater 1,000 kg/m³, seawater 1,025 kg/m³.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Submerged fraction &amp; sea-level excess upon melting</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every school quiz says melting floating ice never raises water level. True for your glass of freshwater — subtly false for Earth&#x27;s salty ocean!</p><p>Because fresh meltwater is 2.5% less dense than seawater, it takes up ~2.6% MORE room than the brine it displaced (Noerdlinger &amp; Brower 2007). Still tiny next to grounded Greenland and Antarctic ice sheets!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Sea-level alarm rightly focuses on LAND ice (glaciers, Greenland, Antarctica) + thermal expansion — not floating Arctic ice.</li><li>Remember the ocean-density footnote whenever someone quotes the cocktail-glass analogy.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { submergedFrac, meltExcessPct } from './js/model.js';
+renderChrome({"brandMain": "Δh / h = 2.6%", "brandSub": "Ice Melt Audit", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.fluids.map(f => ({ ...f, sub: submergedFrac(f.rho, data.rho_ice), ex: meltExcessPct(f.rho) }));
+document.getElementById('thesis').innerHTML = `In a freshwater glass, melting ice shifts the rim by <strong>0.0%</strong>. Drop that same iceberg into salty ocean brine (1,025 kg/m³) and fresh meltwater expands to <strong>+${fmt.n(rows[2].ex, 1)}%</strong> more volume than displaced!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>91.7%</b><span>Submerged (fresh)</span></div><div class="kpi"><b>0.0%</b><span>Fresh level rise</span></div><div class="kpi warn"><b>+${fmt.n(rows[2].ex, 1)}%</b><span>Seawater excess</span></div><div class="kpi bad"><b>+${fmt.n(rows[3].ex, 0)}%</b><span>Hyper-saline excess</span></div>`;
+const W = 680, H = 200, sx = scale(0, 26, 175, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 26 + i * 40;
+  text(g, 168, y + 16, r.label, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 175, y, width: Math.max(4, sx(r.ex) - 175), height: 24, rx: 3, fill: r.ex === 0 ? COL.sage : r.ex > 5 ? COL.terra : COL.ochre }, g);
+  text(g, sx(r.ex) + 6, y + 16, `+${fmt.n(r.ex, 1)}%`, { 'font-size': 10, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Water Type</th><th class="n">Density (kg/m³)</th><th class="n">Submerged</th><th class="n">Melt Excess</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.label}</td><td class="n">${r.rho}</td><td class="n">${fmt.pct(r.sub, 1)}</td><td class="n">+${fmt.n(r.ex, 1)}%</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

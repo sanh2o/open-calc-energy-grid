@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 505,
+    "slug": "campfire-radiant-heat-inverse-square-step",
+    "title": "Campfire Inverse-Square Comfort Step",
+    "question": "Why does sliding your chair 1 foot closer to a campfire roast your shins while 1 foot back freezes your knees?",
+    "parent": "FacilityAtlas",
+    "section": "AE",
+    "section_name": "Weird thermodynamics, fire, ice & weather physics",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "fire_kw": 20,
+  "rad_frac": 0.3,
+  "distances": [
+    0.7,
+    1.0,
+    1.5,
+    2.0,
+    3.0,
+    4.0
+  ]
+}

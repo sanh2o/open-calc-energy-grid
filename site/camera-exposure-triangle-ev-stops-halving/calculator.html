@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Exposure Triangle: The Exact EV₁₀₀ Log₂ Ladder</title>
+<meta name="description" content="Dial scene EV₁₀₀, aperture f/N, and ISO">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #722 · Cameras, Lenses, Lasers, Mirrors &amp; Optical Weirdness</div>
+  <h1>Dial scene EV₁₀₀, aperture f/N, and ISO</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Scene EV₁₀₀ <span class="v" id="l-e"></span></label><input id="r-e" type="range" min="-6" max="16" step="1" value="12"></div>
+<div class="ctl"><label>Aperture f/N <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="1.4" max="16" step="0.2" value="5.6"></div>
+<div class="ctl"><label>ISO speed <span class="v" id="l-i"></span></label><input id="r-i" type="range" min="100" max="6400" step="100" value="400"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Required shutter speed across apertures (f/1.4 → f/16)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { equivShutterS } from './js/model.js';
+renderChrome({"brandMain": "EV = log₂(N²/t)", "brandSub": "Exposure Stops", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const re = document.getElementById('r-e'), rn = document.getElementById('r-n'), ri = document.getElementById('r-i');
+const fmtT = t => t >= 1 ? `${t.toFixed(1)} s` : `1/${Math.round(1 / t)} s`;
+function render() {
+  const ev = +re.value, n = +rn.value, iso = +ri.value, t = equivShutterS(ev, n, iso);
+  document.getElementById('l-e').textContent = `EV ${ev}`;
+  document.getElementById('l-n').textContent = `f/${n.toFixed(1)}`;
+  document.getElementById('l-i').textContent = `ISO ${iso}`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmtT(t)}</b><span>Shutter speed</span></div><div class="kpi"><b>f/${n.toFixed(1)}</b><span>Aperture</span></div><div class="kpi warn"><b>ISO ${iso}</b><span>Gain</span></div><div class="kpi"><b>${t < 1 / 60 ? 'Handheld OK' : 'Tripod!'}</b><span>Shake check</span></div>`;
+  document.getElementById('cc-note').textContent = `Every doubling of ISO halves required shutter time identically!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 165, stops = [1.4, 2, 2.8, 4, 5.6, 8, 11, 16], sx = scale(0, 7, 48, W - 24), sy = scale(-12, 4, 140, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  stops.forEach((ap, i) => {
+    const lt = Math.log2(equivShutterS(ev, ap, iso));
+    svg('rect', { x: sx(i) - 16, y: Math.min(sy(lt), sy(-12)), width: 32, height: Math.max(4, Math.abs(sy(-12) - sy(Math.max(-12, Math.min(4, lt))))), rx: 3, fill: Math.abs(ap - n) < 0.8 ? COL.terra : COL.teal }, g);
+  });
+}
+[re, rn, ri].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

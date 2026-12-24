@@ -1,0 +1,7 @@
+index,study_num,slug,param,value
+1,503,wind-chill-convective-skin-loss-math,winds,5
+2,503,wind-chill-convective-skin-loss-math,winds,10
+3,503,wind-chill-convective-skin-loss-math,winds,20
+4,503,wind-chill-convective-skin-loss-math,winds,40
+5,503,wind-chill-convective-skin-loss-math,winds,60
+6,503,wind-chill-convective-skin-loss-math,winds,80

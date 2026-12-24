@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Mpemba Effect: Hot vs Cold Water Freeze</title>
+<meta name="description" content="Compare hot starting temperature and evaporation loss">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #501 · Weird thermodynamics, fire, ice &amp; weather physics</div>
+  <h1>Compare hot starting temperature and evaporation loss</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Hot water temp (°C) <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="30" max="95" step="5" value="80"></div>
+<div class="ctl"><label>Cold water temp (°C) <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="5" max="30" step="5" value="20"></div>
+<div class="ctl"><label>Hot evap loss (%) <span class="v" id="l-e"></span></label><input id="r-e" type="range" min="0" max="45" step="1" value="10"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Remaining freeze energy: hot (with evap) vs cold</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { heatToFreezeKj, breakEvenEvap } from './js/model.js';
+renderChrome({"brandMain": "ΔE = cΔT + Lf", "brandSub": "Mpemba Energy Audit", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rh = document.getElementById('r-h'), rc = document.getElementById('r-c'), re = document.getElementById('r-e');
+function render() {
+  const h = +rh.value, c = +rc.value, e = +re.value / 100;
+  const qh = heatToFreezeKj(h, e), qc = heatToFreezeKj(c, 0), be = breakEvenEvap(h, c);
+  document.getElementById('l-h').textContent = `${h} °C`;
+  document.getElementById('l-c').textContent = `${c} °C`;
+  document.getElementById('l-e').textContent = `${re.value}%`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${qh < qc ? 'good' : 'bad'}"><b>${fmt.n(qh, 0)} kJ</b><span>Hot net freeze heat</span></div><div class="kpi"><b>${fmt.n(qc, 0)} kJ</b><span>Cold freeze heat</span></div><div class="kpi warn"><b>${fmt.pct(be, 1)}</b><span>Break-even evap</span></div><div class="kpi"><b>${qh < qc ? 'Hot wins' : 'Cold wins'}</b><span>Enthalpy verdict</span></div>`;
+  document.getElementById('cc-note').textContent = qh < qc ? 'Mass lost to evaporation flipped total remaining heat below the cold cup!' : 'Cold water still needs less total energy removal to freeze solid.';
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(0, 760, 120, W - 45);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  [['Cold sealed', qc, COL.teal], ['Hot w/ evap', qh, qh < qc ? COL.sage : COL.terra], ['Hot sealed', heatToFreezeKj(h, 0), COL.ochre]].forEach(([lbl, v, col], i) => {
+    const y = 28 + i * 42;
+    text(g, 112, y + 17, lbl, { 'text-anchor': 'end', 'font-size': 10.5 });
+    svg('rect', { x: 120, y, width: Math.max(4, sx(v) - 120), height: 24, rx: 3, fill: col }, g);
+    text(g, sx(v) + 6, y + 17, `${fmt.n(v, 0)} kJ/kg`, { 'font-size': 10, fill: COL.ink });
+  });
+}
+[rh, rc, re].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

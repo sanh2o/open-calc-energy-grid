@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "num": 724,
+    "slug": "rayleigh-scattering-lambda-fourth-blue-sky",
+    "title": "Why Skies Are Blue & Sunsets Red: Rayleigh λ⁻⁴",
+    "question": "White sunlight holds every rainbow color equally — so why does the sky scatter sapphire blue overhead and blaze scarlet at dusk?",
+    "parent": "ScienceLedger",
+    "section": "BA",
+    "section_name": "Cameras, Lenses, Lasers, Mirrors & Optical Weirdness",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "bands": [
+    {
+      "name": "Violet",
+      "nm": 410
+    },
+    {
+      "name": "Blue",
+      "nm": 450
+    },
+    {
+      "name": "Cyan",
+      "nm": 490
+    },
+    {
+      "name": "Green",
+      "nm": 550
+    },
+    {
+      "name": "Amber",
+      "nm": 590
+    },
+    {
+      "name": "Red",
+      "nm": 680
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 501,
+    "slug": "mpemba-hot-water-freezes-faster-audit",
+    "title": "Mpemba Effect: Hot vs Cold Water Freeze",
+    "question": "Under pure Newton cooling, can hot water REALLY beat cold water to ice — or does evaporation cheat?",
+    "parent": "HilbertsKitchen",
+    "section": "AE",
+    "section_name": "Weird thermodynamics, fire, ice & weather physics",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "c_water": 4.186,
+  "lf_ice": 334.0,
+  "presets": [
+    {
+      "label": "Cold tap (10 °C)",
+      "temp_c": 10,
+      "evap_frac": 0.0
+    },
+    {
+      "label": "Room water (20 °C)",
+      "temp_c": 20,
+      "evap_frac": 0.01
+    },
+    {
+      "label": "Warm (50 °C, 3% evap)",
+      "temp_c": 50,
+      "evap_frac": 0.03
+    },
+    {
+      "label": "Hot (80 °C, sealed 0%)",
+      "temp_c": 80,
+      "evap_frac": 0.0
+    },
+    {
+      "label": "Hot (80 °C, 12% evap)",
+      "temp_c": 80,
+      "evap_frac": 0.12
+    }
+  ]
+}

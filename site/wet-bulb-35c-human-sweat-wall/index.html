@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Wet-Bulb 35 °C Human Sweat Wall</title>
+<meta name="description" content="Why can 48 °C desert air be survivable in shade while 38 °C humid monsoon air shuts down sweating?">
+<meta property="og:title" content="Wet-Bulb 35 °C Human Sweat Wall">
+<meta property="og:description" content="Why can 48 °C desert air be survivable in shade while 38 °C humid monsoon air shuts down sweating?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #502 · Weird thermodynamics, fire, ice &amp; weather physics · DroughtInterpLab · IN · US · AE · GLOBAL</div>
+  <h1>Why can 48 °C desert air be survivable in shade while 38 °C humid monsoon air shuts down sweating?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Wet-bulb temperature (°C) vs relative humidity at 40 °C</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Empirical lab trials (Vecellio et al. 2022) report practical danger starts near 30–31 °C wet-bulb for sustained outdoor work.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Famous dry vs humid heat regimes (Stull wet-bulb)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Humans survive brutal heat not by resisting temperature, but by evaporating sweat into air drier than skin (~35 °C). Once wet-bulb hits 35 °C, thermodynamics locks the exit door — even a healthy person in shade heats upward.</p><p>That&#x27;s why coastal humid heatwaves kill far more silently than dry desert highs with scarier thermometer headlines.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Track wet-bulb (or dew point) instead of dry-bulb alone during monsoon and Gulf summers.</li><li>Below 31 °C wet-bulb, shade + fans + hydration work; above ~31 °C, active cooling (AC / cool immersion) matters.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { wetBulbC, heatMarginC } from './js/model.js';
+renderChrome({"brandMain": "T_w ≤ 35 °C", "brandSub": "Evaporative Limit", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.regimes.map(r => ({ ...r, tw: wetBulbC(r.t, r.rh), m: heatMarginC(r.t, r.rh) }));
+document.getElementById('thesis').innerHTML = `Dry <strong>48 °C desert heat</strong> (20% RH) yields a survivable <strong>${fmt.n(rows[1].tw, 1)} °C wet-bulb</strong> — while humid <strong>38 °C coast heat</strong> (80% RH) hits <strong>${fmt.n(rows[3].tw, 1)} °C</strong>, scraping right up against the 35 °C human sweat wall!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[0].tw, 1)} °C</b><span>Phoenix 45°/15%</span></div><div class="kpi warn"><b>${fmt.n(rows[2].tw, 1)} °C</b><span>Delhi 38°/65%</span></div><div class="kpi bad"><b>${fmt.n(rows[3].tw, 1)} °C</b><span>Coast 38°/80%</span></div><div class="kpi bad"><b>35.0 °C</b><span>Theoretical wall</span></div>`;
+const W = 680, H = 220, sx = scale(10, 95, 56, W - 26), sy = scale(18, 42, 184, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 56, x2: W - 26, y1: sy(35), y2: sy(35), stroke: COL.terra, 'stroke-dasharray': '4,3', 'stroke-width': 1.5 }, g);
+text(g, W - 30, sy(35) - 5, '35 °C sweat wall', { 'text-anchor': 'end', fill: COL.terra, 'font-size': 9.8 });
+const pts = []; for (let rh = 10; rh <= 95; rh += 5) pts.push(`${rh === 10 ? 'M' : 'L'}${sx(rh)},${sy(wetBulbC(40, rh))}`);
+svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+[20, 40, 60, 80].forEach(rh => text(g, sx(rh), 204, `${rh}% RH`, { 'text-anchor': 'middle', 'font-size': 10 }));
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Regime</th><th class="n">Dry (°C)</th><th class="n">RH %</th><th class="n">Wet-Bulb</th><th class="n">Margin to 35 °C</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.label}</td><td class="n">${r.t}</td><td class="n">${r.rh}%</td><td class="n">${fmt.n(r.tw, 1)} °C</td><td class="n">${fmt.n(r.m, 1)} °C</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

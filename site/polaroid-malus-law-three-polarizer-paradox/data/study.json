@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 725,
+    "slug": "polaroid-malus-law-three-polarizer-paradox",
+    "title": "Three-Polarizer Paradox: Adding a Filter Lets Light Through!",
+    "question": "Cross two polarized sunglass lenses at 90° and they turn pitch black — how can slipping a THIRD lens in between magically turn the light BACK ON?",
+    "parent": "ScienceLedger",
+    "section": "BA",
+    "section_name": "Cameras, Lenses, Lasers, Mirrors & Optical Weirdness",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "ns": [
+    1,
+    2,
+    3,
+    5,
+    10,
+    20,
+    50
+  ]
+}

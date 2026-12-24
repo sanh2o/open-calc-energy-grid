@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Screen Color Gamuts: Why sRGB Misses 66% of Human Vision</title>
+<meta name="description" content="How much of the rainbow your eyes can actually see fits inside an ordinary monitor, an iPhone Display P3 screen, or Rec.2020?">
+<meta property="og:title" content="Screen Color Gamuts: Why sRGB Misses 66% of Human Vision">
+<meta property="og:description" content="How much of the rainbow your eyes can actually see fits inside an ordinary monitor, an iPhone Display P3 screen, or Rec.2020?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #726 · Cameras, Lenses, Lasers, Mirrors &amp; Optical Weirdness · StudioVisual · GLOBAL</div>
+  <h1>How much of the rainbow your eyes can actually see fits inside an ordinary monitor, an iPhone Display P3 screen, or Rec.2020?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Share of total CIE 1931 human chromaticity area (0.335) covered by each display space</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard primary xy coordinates (ITU-R BT.709, SMPTE RP 431-2, Adobe RGB 1998, ITU-R BT.2020).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Exact CIE 1931 xy shoelace area &amp; % of human vision</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>No physical RGB triangle can EVER cover 100% of human vision because the spectral locus is curved — you&#x27;d need impossible negative light!</p><p>Notice Display P3 matches AdobeRGB&#x27;s total area (~0.151) yet pushes deeper into crimson/orange while AdobeRGB reaches deeper into cyan/emerald.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Compare screens by gamut area in CIE 1931 xy (or perceptual CIE u′v′), not vague &#x27;125% sRGB volume&#x27; labels.</li><li>Always export web assets in sRGB unless delivering explicit P3 color-managed photos!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { triArea, visionShare } from './js/model.js';
+renderChrome({"brandMain": "A = ½|x₁(y₂−y₃)+…|", "brandSub": "CIE Gamut Area", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.spaces.map(s => { const a = triArea(s.r, s.g, s.b); return { ...s, a, sh: visionShare(a) }; });
+const base = rows[0].a;
+document.getElementById('thesis').innerHTML = `Standard <strong>sRGB</strong> paints only <strong>${fmt.pct(rows[0].sh, 1)}</strong> of the CIE 1931 human horseshoe! <strong>Display P3</strong> expands +<strong>${fmt.n((rows[2].a / base - 1) * 100, 0)}%</strong> to <strong>${fmt.pct(rows[2].sh, 1)}</strong> — even <strong>Rec.2020</strong> leaves 37% unseen!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${fmt.pct(rows[0].sh, 1)}</b><span>sRGB vision</span></div><div class="kpi warn"><b>${fmt.pct(rows[2].sh, 1)}</b><span>Display P3</span></div><div class="kpi warn"><b>${fmt.pct(rows[1].sh, 1)}</b><span>Adobe RGB</span></div><div class="kpi good"><b>${fmt.pct(rows[3].sh, 1)}</b><span>Rec.2020</span></div>`;
+const W = 680, H = 195, sx = scale(0, 0.72, 115, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 24 + i * 38;
+  text(g, 108, y + 17, r.name, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 115, y, width: sx(r.sh) - 115, height: 24, rx: 3, fill: i === 0 ? COL.terra : i === 3 ? COL.sage : COL.teal }, g);
+  text(g, sx(r.sh) + 6, y + 17, `${fmt.pct(r.sh, 1)} (${r.a.toFixed(3)})`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Space</th><th class="n">CIE Area</th><th class="n">vs sRGB</th><th class="n">% Human</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${r.a.toFixed(4)}</td><td class="n">${fmt.n(r.a / base, 2)}×</td><td class="n">${fmt.pct(r.sh, 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

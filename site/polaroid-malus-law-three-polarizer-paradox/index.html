@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Three-Polarizer Paradox: Adding a Filter Lets Light Through!</title>
+<meta name="description" content="Cross two polarized sunglass lenses at 90° and they turn pitch black — how can slipping a THIRD lens in between magically turn the light BACK ON?">
+<meta property="og:title" content="Three-Polarizer Paradox: Adding a Filter Lets Light Through!">
+<meta property="og:description" content="Cross two polarized sunglass lenses at 90° and they turn pitch black — how can slipping a THIRD lens in between magically turn the light BACK ON?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #725 · Cameras, Lenses, Lasers, Mirrors &amp; Optical Weirdness · ScienceLedger · GLOBAL</div>
+  <h1>Cross two polarized sunglass lenses at 90° and they turn pitch black — how can slipping a THIRD lens in between magically turn the light BACK ON?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Transmission of polarized light (%) through N evenly rotated filters spanning 90°</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Quantum Zeno analogue: gentle successive measurements twist polarization cleanly from 0° → 90° with vanishing loss.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">N-polarizer staircase across 90° (starting with linearly polarized light)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Classical sunglasses aren&#x27;t just &#x27;darker screens&#x27; — each lens projects every photon onto a brand-new basis vector, erasing its previous angle memory!</p><p>That identical projection math is the literal Quantum Zeno effect: watch a spinning quantum state often enough and you can steer it anywhere without absorption!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Camera CPL (circular polarizer) filters cut water glare up to ~95% by blocking horizontally polarized reflections.</li><li>LCD displays sandwich liquid crystals between crossed polarizers — twisting voltage twists pixels bright or dark.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { nFilterStair } from './js/model.js';
+renderChrome({"brandMain": "T = ½·cos²θ·sin²θ", "brandSub": "Malus Paradox", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.ns.map(n => ({ n, t: nFilterStair(n), step: 90 / n }));
+document.getElementById('thesis').innerHTML = `Two crossed filters pass <strong>0.0%</strong> — drop ONE 45° middle lens (N=2) and <strong>${fmt.pct(rows[1].t, 1)}</strong> flashes back! Stack <strong>50 gentle steps (1.8° each)</strong> and <strong>${fmt.pct(rows[6].t, 1)}</strong> sneaks straight through!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>0.0%</b><span>Crossed (N=1)</span></div><div class="kpi warn"><b>25.0%</b><span>3-filter (45°)</span></div><div class="kpi good"><b>${fmt.pct(rows[4].t, 1)}</b><span>10 steps (9°)</span></div><div class="kpi good"><b>${fmt.pct(rows[6].t, 1)}</b><span>50 steps (1.8°)</span></div>`;
+const W = 680, H = 205, sx = scale(0, 7, 56, W - 26), sy = scale(0, 1.08, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => svg('rect', { x: sx(i) - 18, y: sy(r.t), width: 36, height: Math.max(3, 175 - sy(r.t)), rx: 3, fill: i === 0 ? COL.terra : i < 3 ? COL.ochre : COL.sage }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Steps N (total N+1 lenses)</th><th class="n">Angle / Step</th><th class="n">Transmitted</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.n}</td><td class="n">${fmt.n(r.step, 1)}°</td><td class="n">${fmt.pct(r.t, 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

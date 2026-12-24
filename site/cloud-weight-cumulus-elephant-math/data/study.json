@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "num": 507,
+    "slug": "cloud-weight-cumulus-elephant-math",
+    "title": "How Much Does a Fluffy Cloud Weigh?",
+    "question": "If a puffy white cumulus cloud weighs 500 metric tonnes, why doesn't it smash into your head?",
+    "parent": "DroughtInterpLab",
+    "section": "AE",
+    "section_name": "Weird thermodynamics, fire, ice & weather physics",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "types": [
+    {
+      "label": "Light morning fog",
+      "lwc": 0.1
+    },
+    {
+      "label": "Fair cumulus",
+      "lwc": 0.5
+    },
+    {
+      "label": "Dense stratocumulus",
+      "lwc": 0.8
+    },
+    {
+      "label": "Rain nimbostratus",
+      "lwc": 1.2
+    },
+    {
+      "label": "Storm cumulonimbus",
+      "lwc": 2.5
+    }
+  ]
+}

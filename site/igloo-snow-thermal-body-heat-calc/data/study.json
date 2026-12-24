@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "num": 506,
+    "slug": "igloo-snow-thermal-body-heat-calc",
+    "title": "How an Igloo Hits 0 °C Using Body Heat",
+    "question": "How can a shelter built purely out of −30 °C snow keep sleepers cozy near freezing with zero furnace?",
+    "parent": "TeraCanada",
+    "section": "AE",
+    "section_name": "Weird thermodynamics, fire, ice & weather physics",
+    "places": [
+      "CA",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "radius_m": 1.6,
+  "thickness_m": 0.3,
+  "heat_w": 300,
+  "materials": [
+    {
+      "label": "Dry wind-packed snow",
+      "k": 0.15
+    },
+    {
+      "label": "Dense firn snow",
+      "k": 0.3
+    },
+    {
+      "label": "Wet slushy snow",
+      "k": 0.6
+    },
+    {
+      "label": "Solid lake ice",
+      "k": 2.2
+    }
+  ]
+}

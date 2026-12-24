@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Wind Chill &amp; Convective Skin-Loss Cliff</title>
+<meta name="description" content="Why does a −15 °C breeze feel like −27 °C on your cheeks — yet never freeze a glass of water below −15 °C?">
+<meta property="og:title" content="Wind Chill &amp; Convective Skin-Loss Cliff">
+<meta property="og:description" content="Why does a −15 °C breeze feel like −27 °C on your cheeks — yet never freeze a glass of water below −15 °C?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #503 · Weird thermodynamics, fire, ice &amp; weather physics · TeraCanada · CA · US · EU</div>
+  <h1>Why does a −15 °C breeze feel like −27 °C on your cheeks — yet never freeze a glass of water below −15 °C?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Wind-chill index (°C) across wind speeds (0–80 km/h) at −15 °C</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Formula defined for T ≤ 10 °C and wind v ≥ 4.8 km/h; objects never cool below actual ambient T.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Wind chill at −15 °C ambient air</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Wind doesn&#x27;t make pipes colder than the thermometer says — it just steals your body&#x27;s cozy 2-millimeter boundary blanket of warm air, speeding up heat loss to match a much colder calm day.</p><p>Because wind enters as v^0.16, the first 15 km/h of breeze hurts FAR more than going from 45 → 60 km/h.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>A thin windproof shell blocks convective stripping dramatically better than adding bulky permeable fleece alone.</li><li>Exposed skin frostbite risk accelerates sharply past −28 °C to −35 °C wind chill.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { windChillC, windPenaltyC } from './js/model.js';
+renderChrome({"brandMain": "T_wc (v^0.16)", "brandSub": "Frostbite Audit", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.winds.map(v => ({ v, wc: windChillC(data.base_t, v), pen: windPenaltyC(data.base_t, v) }));
+document.getElementById('thesis').innerHTML = `At <strong>−15 °C</strong>, a <strong>40 km/h breeze</strong> feels like <strong>${fmt.n(rows[3].wc, 1)} °C</strong> (a <strong>${fmt.n(rows[3].pen, 1)} °C penalty</strong>) — and because wind enters as <em>v^0.16</em>, the first 15 km/h of gust hurts far more than the last!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>−15.0 °C</b><span>Ambient air</span></div><div class="kpi warn"><b>${fmt.n(rows[2].wc, 1)} °C</b><span>At 20 km/h</span></div><div class="kpi bad"><b>${fmt.n(rows[3].wc, 1)} °C</b><span>At 40 km/h</span></div><div class="kpi bad"><b>${fmt.n(rows[5].wc, 1)} °C</b><span>At 80 km/h</span></div>`;
+const W = 680, H = 220, sx = scale(0, 82, 56, W - 26), sy = scale(-34, -12, 184, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 56, x2: W - 26, y1: sy(-15), y2: sy(-15), stroke: COL.sage, 'stroke-dasharray': '4,3', 'stroke-width': 1.5 }, g);
+const pts = []; for (let v = 5; v <= 80; v += 3) pts.push(`${v === 5 ? 'M' : 'L'}${sx(v)},${sy(windChillC(-15, v))}`);
+svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.v), cy: sy(r.wc), r: 4.5, fill: COL.terra }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Wind (km/h)</th><th class="n">Ambient (°C)</th><th class="n">Wind Chill</th><th class="n">Extra Bite</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.v} km/h</td><td class="n">−15.0</td><td class="n">${fmt.n(r.wc, 1)} °C</td><td class="n">−${fmt.n(r.pen, 1)} °C</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

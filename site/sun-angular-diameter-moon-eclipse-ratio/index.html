@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Eclipse Coincidence: Why Moon &amp; Sun Match in the Sky</title>
+<meta name="description" content="The Sun is 400× wider than the Moon — so how exact is the cosmic accident that makes total solar eclipses fit like a coin?">
+<meta property="og:title" content="Eclipse Coincidence: Why Moon &amp; Sun Match in the Sky">
+<meta property="og:description" content="The Sun is 400× wider than the Moon — so how exact is the cosmic accident that makes total solar eclipses fit like a coin?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #728 · Cameras, Lenses, Lasers, Mirrors &amp; Optical Weirdness · ScienceLedger · GLOBAL</div>
+  <h1>The Sun is 400× wider than the Moon — so how exact is the cosmic accident that makes total solar eclipses fit like a coin?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Angular diameter (degrees) across Earth–Moon &amp; Earth–Sun orbit extremes</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Because tidal drag pushes the Moon +3.8 cm/yr away, total solar eclipses will permanently end in ~620 million years!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Solar vs lunar angular size &amp; eclipse type</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>No other planet in our Solar System enjoys snug 1:1 solar eclipses! Call it cosmic luck — AND temporary luck: catch them while you can over the next ~600 million years!</p><p>That exact ratio swing (0.92–1.05) decides whether viewers witness a haunting black corona (total) or a blazing golden halo (annular).</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Even a tiny 5% difference in Moon distance turns a 7-minute total eclipse into a 0-second annular ring!</li><li>Rule of thumb: hold your pinky nail at arm&#x27;s length (~1°) — it covers nearly TWO full Moons side by side.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { angularDeg, eclipseRatio } from './js/model.js';
+renderChrome({"brandMain": "θ = 2·atan(D/2d)", "brandSub": "Eclipse Ratio", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.states.map(s => ({ ...s, deg: angularDeg(s.diam_km, s.d_km), am: angularDeg(s.diam_km, s.d_km) * 60 }));
+document.getElementById('thesis').innerHTML = `At mean distance, the Moon spans <strong>${fmt.n(rows[1].deg, 3)}°</strong> vs the Sun’s <strong>${fmt.n(rows[4].deg, 3)}°</strong> — swing Moon perigee↔apogee and ratio flips <strong>${fmt.n(eclipseRatio(363300), 2)} (Total) ↔ ${fmt.n(eclipseRatio(405500), 2)} (Annular)</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${fmt.n(rows[0].deg, 3)}°</b><span>Moon min (apogee)</span></div><div class="kpi good"><b>${fmt.n(rows[2].deg, 3)}°</b><span>Moon max (perigee)</span></div><div class="kpi warn"><b>${fmt.n(rows[4].deg, 3)}°</b><span>Sun mean</span></div><div class="kpi"><b>~620 Myr</b><span>Until totality ends</span></div>`;
+const W = 680, H = 225, sx = scale(0.46, 0.57, 145, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 20 + i * 32;
+  text(g, 138, y + 15, r.name, { 'text-anchor': 'end', 'font-size': 10 });
+  svg('rect', { x: 145, y, width: sx(r.deg) - 145, height: 22, rx: 3, fill: i < 3 ? COL.teal : COL.ochre }, g);
+  text(g, sx(r.deg) + 6, y + 15, `${fmt.n(r.deg, 3)}° (${fmt.n(r.am, 1)}′)`, { 'font-size': 9.4, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Orbital State</th><th class="n">Distance (km)</th><th class="n">Angular °</th><th class="n">Arcmin ′</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${r.d_km.toLocaleString()}</td><td class="n">${fmt.n(r.deg, 3)}°</td><td class="n">${fmt.n(r.am, 1)}′</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

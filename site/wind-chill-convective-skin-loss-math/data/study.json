@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "num": 503,
+    "slug": "wind-chill-convective-skin-loss-math",
+    "title": "Wind Chill & Convective Skin-Loss Cliff",
+    "question": "Why does a −15 °C breeze feel like −27 °C on your cheeks — yet never freeze a glass of water below −15 °C?",
+    "parent": "TeraCanada",
+    "section": "AE",
+    "section_name": "Weird thermodynamics, fire, ice & weather physics",
+    "places": [
+      "CA",
+      "US",
+      "EU"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "base_t": -15,
+  "winds": [
+    5,
+    10,
+    20,
+    40,
+    60,
+    80
+  ]
+}

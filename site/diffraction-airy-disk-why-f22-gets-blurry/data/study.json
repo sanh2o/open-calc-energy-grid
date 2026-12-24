@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "num": 727,
+    "slug": "diffraction-airy-disk-why-f22-gets-blurry",
+    "title": "Why f/22 Gets Blurry: The Airy Diffraction Wall",
+    "question": "Every landscape book says 'use f/22 for max sharpness' — so why do sharp high-MP cameras turn noticeably soft past f/11?",
+    "parent": "StudioVisual",
+    "section": "BA",
+    "section_name": "Cameras, Lenses, Lasers, Mirrors & Optical Weirdness",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "stops": [
+    1.4,
+    2.0,
+    2.8,
+    4.0,
+    5.6,
+    8.0,
+    11.0,
+    16.0,
+    22.0
+  ]
+}

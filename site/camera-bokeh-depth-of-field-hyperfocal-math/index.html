@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Camera Bokeh Math: Hyperfocal Distance &amp; DoF</title>
+<meta name="description" content="Why does a smartphone keep EVERYTHING from your nose to the mountains razor sharp while a 50 mm f/1.4 DSLR melts the background into cream?">
+<meta property="og:title" content="Camera Bokeh Math: Hyperfocal Distance &amp; DoF">
+<meta property="og:description" content="Why does a smartphone keep EVERYTHING from your nose to the mountains razor sharp while a 50 mm f/1.4 DSLR melts the background into cream?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #721 · Cameras, Lenses, Lasers, Mirrors &amp; Optical Weirdness · StudioVisual · GLOBAL</div>
+  <h1>Why does a smartphone keep EVERYTHING from your nose to the mountains razor sharp while a 50 mm f/1.4 DSLR melts the background into cream?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Hyperfocal distance (m) comparing phone, APS-C, and full-frame lenses</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard circle of confusion c ≈ diagonal / 1500: full-frame 0.030 mm, APS-C 0.020 mm, smartphone ~0.005 mm.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Hyperfocal distance &amp; near sharp limit at common focal lengths</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Crop-sensor phones don&#x27;t actually have magical depth of field — their physical focal lengths are tiny (4–7 mm), shrinking f² by ~60× compared to full-frame glass!</p><p>That&#x27;s why &#x27;Portrait Mode&#x27; fakes bokeh in software using dual-camera depth maps.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Landscape photographers: focus AT the hyperfocal distance H to make everything from H/2 straight to infinity tack-sharp!</li><li>For creamier portraits, moving 1 m closer to your subject shrinks DoF faster than upgrading from f/2.0 to f/1.4.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { hyperfocalM } from './js/model.js';
+renderChrome({"brandMain": "H = f² / (N·c) + f", "brandSub": "Hyperfocal DoF", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.setups.map(s => ({ ...s, H: hyperfocalM(s.f_mm, s.n, s.c_mm) }));
+document.getElementById('thesis').innerHTML = `A <strong>24 mm f/8 landscape lens</strong> hits hyperfocal at <strong>${fmt.n(rows[1].H, 1)} m</strong> (sharp from 1.2 m → ∞!) — swap to <strong>85 mm f/1.4</strong> and hyperfocal rockets to <strong>${fmt.n(rows[5].H, 0)} m</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[0].H, 1)} m</b><span>Phone 6mm f/1.8</span></div><div class="kpi good"><b>${fmt.n(rows[1].H, 1)} m</b><span>FF 24mm f/8</span></div><div class="kpi warn"><b>${fmt.n(rows[4].H, 1)} m</b><span>FF 50mm f/1.4</span></div><div class="kpi bad"><b>${fmt.n(rows[5].H, 0)} m</b><span>FF 85mm f/1.4</span></div>`;
+const W = 680, H = 225, sx = scale(0, 190, 130, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 20 + i * 32;
+  text(g, 122, y + 15, r.name, { 'text-anchor': 'end', 'font-size': 10.2 });
+  svg('rect', { x: 130, y, width: Math.max(6, sx(r.H) - 130), height: 22, rx: 3, fill: r.H < 10 ? COL.sage : r.H < 80 ? COL.ochre : COL.terra }, g);
+  text(g, sx(r.H) + 6, y + 15, `${fmt.n(r.H, 1)} m`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Setup</th><th class="n">Hyperfocal H</th><th class="n">Sharp From (H/2)</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${fmt.n(r.H, 1)} m</td><td class="n">${fmt.n(r.H / 2, 2)} m</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>
