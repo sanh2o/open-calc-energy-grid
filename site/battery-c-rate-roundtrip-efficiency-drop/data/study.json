@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 928,
+    "slug": "battery-c-rate-roundtrip-efficiency-drop",
+    "title": "Battery Round-Trip Efficiency: Why Fast Charging Heats Up",
+    "question": "If a lithium battery holds 96% round-trip efficiency at slow 0.2C, why does slamming it at 2C burn far more power as heat?",
+    "parent": "GridAtlas",
+    "section": "BU",
+    "section_name": "Thermodynamics, Power Electronics, Storage & Grid Engineering",
+    "places": [
+      "GLOBAL",
+      "US",
+      "CN",
+      "IN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "rates": [
+    {
+      "name": "Slow grid (0.2C)",
+      "c": 0.2
+    },
+    {
+      "name": "4-hr BESS (0.25C)",
+      "c": 0.25
+    },
+    {
+      "name": "2-hr BESS (0.5C)",
+      "c": 0.5
+    },
+    {
+      "name": "Standard (1C)",
+      "c": 1.0
+    },
+    {
+      "name": "Fast charge (2C)",
+      "c": 2.0
+    },
+    {
+      "name": "Hyper-charge (3C)",
+      "c": 3.0
+    }
+  ]
+}

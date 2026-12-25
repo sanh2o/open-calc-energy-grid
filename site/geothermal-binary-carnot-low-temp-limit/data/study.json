@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 926,
+    "slug": "geothermal-binary-carnot-low-temp-limit",
+    "title": "Binary Geothermal: Why Warm 100 °C Brine Barely Hits 9%",
+    "question": "If Earth’s crust stores endless 100 °C hot water, why do geothermal power plants chase 250 °C+ reservoirs instead?",
+    "parent": "GridAtlas",
+    "section": "BU",
+    "section_name": "Thermodynamics, Power Electronics, Storage & Grid Engineering",
+    "places": [
+      "GLOBAL",
+      "IS",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "sites": [
+    {
+      "name": "Warm aquifer (85 °C)",
+      "tHot": 85
+    },
+    {
+      "name": "Low-temp binary (110 °C)",
+      "tHot": 110
+    },
+    {
+      "name": "Typical ORC (150 °C)",
+      "tHot": 150
+    },
+    {
+      "name": "EGS target (200 °C)",
+      "tHot": 200
+    },
+    {
+      "name": "Flash steam (250 °C)",
+      "tHot": 250
+    },
+    {
+      "name": "Superhot rock (350 °C)",
+      "tHot": 350
+    }
+  ]
+}

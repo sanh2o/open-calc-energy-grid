@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Combined-Cycle Power: How Cascading Two Engines Hits 63%</title>
+<meta name="description" content="Why does a simple gas turbine waste ~60% of its fuel heat, while bolting a steam plant to its exhaust jumps past 60% efficiency?">
+<meta property="og:title" content="Combined-Cycle Power: How Cascading Two Engines Hits 63%">
+<meta property="og:description" content="Why does a simple gas turbine waste ~60% of its fuel heat, while bolting a steam plant to its exhaust jumps past 60% efficiency?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #921 · Thermodynamics, Power Electronics, Storage &amp; Grid Engineering · GridAtlas · GLOBAL · US · EU · IN</div>
+  <h1>Why does a simple gas turbine waste ~60% of its fuel heat, while bolting a steam plant to its exhaust jumps past 60% efficiency?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Net thermal efficiency (%) across single vs. combined-cycle plants</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Adding a bottoming steam cycle recovers exhaust heat that OCGT throws into the sky.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Cascade efficiency and heat rate (BTU/kWh)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every degree you push turbine inlet metallurgy hotter pays DOUBLE: more work in the gas turbine AND hotter exhaust steam behind it!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Series cascade: <strong>η = η₁ + η₂(1 − η₁)</strong>.</li><li>Modern CCGTs surpass <strong>62% efficiency</strong> — far above single-cycle plants.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { combinedEfficiency, carnotLimit, heatRateBtu } from './js/model.js';
+renderChrome({"brandMain": "η = η₁ + η₂(1−η₁)", "brandSub": "Combined Cycle", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const eOC = combinedEfficiency(0.36, 0), eCC = combinedEfficiency(0.42, 0.36);
+document.getElementById('thesis').innerHTML = `Stacking a <strong>36% steam plant</strong> behind a <strong>42% gas turbine</strong> lifts total fuel conversion to <strong>${fmt.pct(eCC,1)}</strong> — slashing gas burned per MWh by <strong>${fmt.pct(1 - eOC/eCC, 0)}</strong> vs. a single-cycle peaker!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${fmt.pct(eOC,0)}</b><span>OCGT peaker</span></div><div class="kpi warn"><b>${fmt.pct(0.45,0)}</b><span>Best coal</span></div><div class="kpi good"><b>${fmt.pct(eCC,1)}</b><span>H-class CCGT</span></div><div class="kpi good"><b>${fmt.pct(carnotLimit(1400,25),1)}</b><span>Carnot @ 1,400 °C</span></div>`;
+const W = 680, H = 220, sy = scale(0, 0.72, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.plants.forEach((p, i) => {
+  const e = combinedEfficiency(p.n1, p.n2), x = 52 + i * 102;
+  svg('rect', { x, y: sy(e), width: 46, height: Math.max(2, 180 - sy(e)), rx: 3, fill: p.n2 > 0 ? COL.teal : COL.terra }, g);
+  text(g, x + 23, 198, p.name.split(' ')[0], { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 23, sy(e) - 5, fmt.pct(e, 1), { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Plant</th><th class="n">Top η₁</th><th class="n">Bottom η₂</th><th class="n">Total η</th><th class="n">BTU/kWh</th></tr></thead><tbody>` + data.plants.map(p => {
+  const e = combinedEfficiency(p.n1, p.n2);
+  return `<tr><td>${p.name}</td><td class="n">${(p.n1*100).toFixed(0)}%</td><td class="n">${(p.n2*100).toFixed(0)}%</td><td class="n">${(e*100).toFixed(1)}%</td><td class="n">${Math.round(heatRateBtu(e)).toLocaleString()}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

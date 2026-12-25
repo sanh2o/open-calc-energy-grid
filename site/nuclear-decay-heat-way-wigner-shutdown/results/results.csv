@@ -1,0 +1,7 @@
+name,sec
+"1 second",1
+"1 minute",60
+"10 minutes",600
+"1 hour",3600
+"1 day",86400
+"30 days",2592000

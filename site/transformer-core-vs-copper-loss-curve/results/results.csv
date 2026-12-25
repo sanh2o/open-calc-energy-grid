@@ -1,0 +1,7 @@
+name,kva,p0,psc
+"25 kVA pole (old)",25,0.11,0.45
+"100 kVA distr.",100,0.25,1.35
+"500 kVA commercial",500,0.7,5.5
+"1 MVA industrial",1000,1.2,9.8
+"10 MVA substation",10000,8,60
+"100 MVA grid auto",100000,42,280

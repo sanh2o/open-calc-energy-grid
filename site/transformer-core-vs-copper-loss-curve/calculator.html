@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Transformer Efficiency Peak: Core Iron vs. Copper Load Losses</title>
+<meta name="description" content="Slide load fraction x and core/copper loss ratio for a 500 kVA unit">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #922 · Thermodynamics, Power Electronics, Storage &amp; Grid Engineering</div>
+  <h1>Slide load fraction x and core/copper loss ratio for a 500 kVA unit</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Load fraction x (%) <span class="v" id="l-x"></span></label><input id="r-x" type="range" min="5" max="120" step="1" value="50"></div>
+<div class="ctl"><label>No-load core loss P₀ (kW) <span class="v" id="l-0"></span></label><input id="r-0" type="range" min="0.2" max="2.5" step="0.1" value="0.7"></div>
+<div class="ctl"><label>Full-load copper P_sc (kW) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="2" max="10" step="0.5" value="5.5"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Efficiency curve η(x) across 5% → 120% load</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { transformerEff, optimalLoadFrac } from './js/model.js';
+renderChrome({"brandMain": "P_cu = P_core", "brandSub": "Transformer Loss", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rx=document.getElementById('r-x'), r0=document.getElementById('r-0'), rs=document.getElementById('r-s');
+function render() {
+  const x=+rx.value/100, p0=+r0.value, psc=+rs.value;
+  const ef=transformerEff(x,500,p0,psc), xo=optimalLoadFrac(p0,psc), loss=p0+x*x*psc;
+  document.getElementById('l-x').textContent=`${+rx.value}%`; document.getElementById('l-0').textContent=`${p0.toFixed(1)} kW`; document.getElementById('l-s').textContent=`${psc.toFixed(1)} kW`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${(ef*100).toFixed(2)}%</b><span>Efficiency</span></div><div class="kpi warn"><b>${(xo*100).toFixed(1)}%</b><span>Optimal load x*</span></div><div class="kpi"><b>${loss.toFixed(2)} kW</b><span>Total heat loss</span></div><div class="kpi"><b>${(p0/(loss)*100).toFixed(0)}%</b><span>Iron loss share</span></div>`;
+  document.getElementById('cc-note').textContent = `Amorphous-core transformers slash P₀ by ~70% — saving massive 24/7 energy on lightly loaded rural lines!`;
+  const host=clear(document.getElementById('cc')), W=560, H=180, sx=scale(0.05,1.2,48,W-20), sy=scale(0.95,1.0,145,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let d=''; for(let lx=0.05;lx<=1.2;lx+=0.03) d+=`${lx===0.05?'M':'L'}${sx(lx)},${sy(Math.max(0.95,transformerEff(lx,500,p0,psc)))}`;
+  svg('path',{d,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(x),cy:sy(Math.max(0.95,ef)),r:5.5,fill:COL.terra},g);
+  text(g,W/2,165,'Load fraction x (5% → 120%)',{'text-anchor':'middle','font-size':10});
+}
+[rx,r0,rs].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

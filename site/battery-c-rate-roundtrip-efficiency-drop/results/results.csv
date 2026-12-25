@@ -1,0 +1,7 @@
+name,c
+"Slow grid (0.2C)",0.2
+"4-hr BESS (0.25C)",0.25
+"2-hr BESS (0.5C)",0.5
+"Standard (1C)",1
+"Fast charge (2C)",2
+"Hyper-charge (3C)",3

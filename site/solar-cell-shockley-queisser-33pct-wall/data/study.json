@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 923,
+    "slug": "solar-cell-shockley-queisser-33pct-wall",
+    "title": "The Shockley–Queisser Wall: Why Silicon Stops Near 33%",
+    "question": "Why can’t ANY single-junction silicon solar panel ever catch 100% of sunlight — even if built in a flawless lab?",
+    "parent": "GridAtlas",
+    "section": "BU",
+    "section_name": "Thermodynamics, Power Electronics, Storage & Grid Engineering",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "CN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "materials": [
+    {
+      "name": "Germanium (Ge)",
+      "eg": 0.66
+    },
+    {
+      "name": "Silicon (Si)",
+      "eg": 1.12
+    },
+    {
+      "name": "Cadmium telluride",
+      "eg": 1.44
+    },
+    {
+      "name": "GaAs (record single)",
+      "eg": 1.42
+    },
+    {
+      "name": "Perovskite (typical)",
+      "eg": 1.55
+    },
+    {
+      "name": "Wide-gap GaN",
+      "eg": 3.4
+    }
+  ]
+}

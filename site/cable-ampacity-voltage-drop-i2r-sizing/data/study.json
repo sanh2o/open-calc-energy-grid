@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 925,
+    "slug": "cable-ampacity-voltage-drop-i2r-sizing",
+    "title": "Why Grid Lines Use 400,000 Volts: The I²R Copper Tax",
+    "question": "If you double a transmission line’s voltage, how much thinner — or less wasteful — can the copper cable be?",
+    "parent": "GridAtlas",
+    "section": "BU",
+    "section_name": "Thermodynamics, Power Electronics, Storage & Grid Engineering",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "levels": [
+    {
+      "name": "12 V DC (solar)",
+      "v": 12
+    },
+    {
+      "name": "48 V DC (microgrid)",
+      "v": 48
+    },
+    {
+      "name": "120 V AC (US home)",
+      "v": 120
+    },
+    {
+      "name": "230 V AC (EU/IN home)",
+      "v": 230
+    },
+    {
+      "name": "11 kV (city feeder)",
+      "v": 11000
+    },
+    {
+      "name": "400 kV (HV grid)",
+      "v": 400000
+    }
+  ]
+}

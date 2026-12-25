@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "num": 927,
+    "slug": "thermal-mass-phase-change-latent-buffer",
+    "title": "Latent vs. Sensible Heat: Why Melting Ice Crushes Heating Rocks",
+    "question": "How many degrees must you heat concrete or water just to match the energy hidden inside melting ice?",
+    "parent": "FacilityAtlas",
+    "section": "BU",
+    "section_name": "Thermodynamics, Power Electronics, Storage & Grid Engineering",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "media": [
+    {
+      "name": "Concrete (ΔT=20 °C)",
+      "mode": "sensible",
+      "cp": 0.88,
+      "dt": 20,
+      "latent": 0
+    },
+    {
+      "name": "Brick wall (ΔT=20 °C)",
+      "mode": "sensible",
+      "cp": 0.84,
+      "dt": 20,
+      "latent": 0
+    },
+    {
+      "name": "Water tank (ΔT=40 °C)",
+      "mode": "sensible",
+      "cp": 4.186,
+      "dt": 40,
+      "latent": 0
+    },
+    {
+      "name": "Paraffin PCM (melt)",
+      "mode": "latent",
+      "cp": 0,
+      "dt": 0,
+      "latent": 200
+    },
+    {
+      "name": "Ice-water PCM (melt)",
+      "mode": "latent",
+      "cp": 0,
+      "dt": 0,
+      "latent": 334
+    },
+    {
+      "name": "Hot rock (ΔT=400 °C)",
+      "mode": "sensible",
+      "cp": 0.85,
+      "dt": 400,
+      "latent": 0
+    }
+  ]
+}

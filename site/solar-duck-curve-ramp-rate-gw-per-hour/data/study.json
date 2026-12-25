@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 930,
+    "slug": "solar-duck-curve-ramp-rate-gw-per-hour",
+    "title": "The Solar Duck Curve: Sizing the Sunset Ramp Cliff",
+    "question": "What happens to the evening power grid when 20 GW of rooftop solar sinks below the horizon in 3 hours?",
+    "parent": "GridAtlas",
+    "section": "BU",
+    "section_name": "Thermodynamics, Power Electronics, Storage & Grid Engineering",
+    "places": [
+      "GLOBAL",
+      "US",
+      "AU",
+      "IN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "penetrations": [
+    {
+      "name": "0 GW solar (baseline)",
+      "solarGW": 0
+    },
+    {
+      "name": "5 GW solar",
+      "solarGW": 5
+    },
+    {
+      "name": "10 GW solar",
+      "solarGW": 10
+    },
+    {
+      "name": "15 GW solar",
+      "solarGW": 15
+    },
+    {
+      "name": "20 GW solar",
+      "solarGW": 20
+    },
+    {
+      "name": "25 GW solar (deep duck)",
+      "solarGW": 25
+    }
+  ]
+}

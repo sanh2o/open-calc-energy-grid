@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-energy-grid",
   "theme": "Energy & the grid",
-  "title": "Energy & Grid Studies (52)",
-  "count": 52,
+  "title": "Energy & Grid Studies (62)",
+  "count": 62,
   "studies": [
     {
       "num": 129,
@@ -1308,6 +1308,274 @@
         "GLOBAL"
       ],
       "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 921,
+      "slug": "rankine-vs-brayton-combined-cycle-60pct",
+      "chunk": 83,
+      "section": "BU",
+      "section_name": "Thermodynamics, Power Electronics, Storage & Grid Engineering",
+      "title": "Combined-Cycle Power: How Cascading Two Engines Hits 63%",
+      "question": "Why does a simple gas turbine waste ~60% of its fuel heat, while bolting a steam plant to its exhaust jumps past 60% efficiency?",
+      "hook": "Series cascade efficiency follows η = η₁ + η₂(1 − η₁)! A 40% Brayton gas turbine dumps 60% hot",
+      "key_stat": "Series cascade efficiency follows η = η₁ + η₂(1 − η₁)! A 40% Brayton gas turbine dumps 60% hot exhaust into a 36% Rankine steam turbine, harvesting +21.6 pp more → 61.6% total (and slashing CO₂ per kWh by 35%!)",
+      "blurb": "Exact thermodynamic cascade calculator comparing single-cycle gas, coal Rankine, and combined-cycle CCGT heat-rate and CO₂ efficiency.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 922,
+      "slug": "transformer-core-vs-copper-loss-curve",
+      "chunk": 83,
+      "section": "BU",
+      "section_name": "Thermodynamics, Power Electronics, Storage & Grid Engineering",
+      "title": "Transformer Efficiency Peak: Core Iron vs. Copper Load Losses",
+      "question": "Why does a giant power transformer hit its highest efficiency around 50% load instead of 100%?",
+      "hook": "Core magnetization loss P₀ stays flat 24/7 while winding copper loss scales as x²·P_sc!",
+      "key_stat": "Core magnetization loss P₀ stays flat 24/7 while winding copper loss scales as x²·P_sc! Efficiency peaks cleanly at exact load fraction x* = √(P₀ / P_sc) — typically 40–60% load, reaching >99.2% efficiency!",
+      "blurb": "Exact no-load core vs. quadratic I²R copper transformer loss model deriving optimal efficiency load fraction x* = √(P₀ / P_sc).",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 923,
+      "slug": "solar-cell-shockley-queisser-33pct-wall",
+      "chunk": 83,
+      "section": "BU",
+      "section_name": "Thermodynamics, Power Electronics, Storage & Grid Engineering",
+      "title": "The Shockley–Queisser Wall: Why Silicon Stops Near 33%",
+      "question": "Why can’t ANY single-junction silicon solar panel ever catch 100% of sunlight — even if built in a flawless lab?",
+      "hook": "Two opposite quantum losses crush every single-bandgap cell! Photons below bandgap Eg pass",
+      "key_stat": "Two opposite quantum losses crush every single-bandgap cell! Photons below bandgap Eg pass straight through wasted; photons far above Eg shed their excess energy as heat! The exact trade-off peaks near 1.1–1.4 eV (silicon = 1.12 eV, ~29–33% detailed-balance ceiling)!",
+      "blurb": "Planck-spectrum Shockley–Queisser single-junction efficiency approximation computing below-bandgap transmission and thermalization losses.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "CN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 924,
+      "slug": "electrolyzer-overpotential-green-h2-kwh",
+      "chunk": 83,
+      "section": "BU",
+      "section_name": "Thermodynamics, Power Electronics, Storage & Grid Engineering",
+      "title": "Green Hydrogen Floor: Why You Can’t Beat 39.4 kWh/kg",
+      "question": "If green hydrogen holds 33.3 kWh/kg of usable heat, why do real electrolyzers swallow 50–55 kWh/kg of electricity?",
+      "hook": "Thermodynamics sets a hard floor at 39.4 kWh/kg (HHV, 1.48 V thermoneutral voltage)! Real",
+      "key_stat": "Thermodynamics sets a hard floor at 39.4 kWh/kg (HHV, 1.48 V thermoneutral voltage)! Real stacks run at 1.85–2.05 V (overpotential losses), lifting draw to 50–55 kWh/kg — so round-trip H₂ → power loses ~60–70% of your electrons!",
+      "blurb": "Faraday-law water electrolysis calculator linking cell voltage, overpotential losses, kWh/kg H₂, and electricity cost per kg.",
+      "parent": "ManufacturingEnergy",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "AU",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 925,
+      "slug": "cable-ampacity-voltage-drop-i2r-sizing",
+      "chunk": 83,
+      "section": "BU",
+      "section_name": "Thermodynamics, Power Electronics, Storage & Grid Engineering",
+      "title": "Why Grid Lines Use 400,000 Volts: The I²R Copper Tax",
+      "question": "If you double a transmission line’s voltage, how much thinner — or less wasteful — can the copper cable be?",
+      "hook": "Sending constant power P = V·I means current drops as 1/V, so Joule heating I²R plunges as",
+      "key_stat": "Sending constant power P = V·I means current drops as 1/V, so Joule heating I²R plunges as 1/V²! Stepping a feeder from 120 V → 240 V slashes waste 4×; stepping 11 kV → 400 kV cuts losses by 1,322×!",
+      "blurb": "Exact Ohm's-law and resistivity voltage-drop calculator comparing copper wire gauge, run length, system voltage, and I²R heat losses.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 926,
+      "slug": "geothermal-binary-carnot-low-temp-limit",
+      "chunk": 83,
+      "section": "BU",
+      "section_name": "Thermodynamics, Power Electronics, Storage & Grid Engineering",
+      "title": "Binary Geothermal: Why Warm 100 °C Brine Barely Hits 9%",
+      "question": "If Earth’s crust stores endless 100 °C hot water, why do geothermal power plants chase 250 °C+ reservoirs instead?",
+      "hook": "Carnot’s law crushes low-temperature power! At 100 °C vs. 25 °C ambient, the absolute Carnot",
+      "key_stat": "Carnot’s law crushes low-temperature power! At 100 °C vs. 25 °C ambient, the absolute Carnot ceiling is only 20.1% — real organic Rankine cycle (ORC) plants net ~9%! Jump to 250 °C superheated steam and real efficiency leaps past 20%!",
+      "blurb": "Carnot and second-law practical geothermal efficiency calculator showing why deep hot dry rock beats shallow warm aquifers.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "US",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 927,
+      "slug": "thermal-mass-phase-change-latent-buffer",
+      "chunk": 83,
+      "section": "BU",
+      "section_name": "Thermodynamics, Power Electronics, Storage & Grid Engineering",
+      "title": "Latent vs. Sensible Heat: Why Melting Ice Crushes Heating Rocks",
+      "question": "How many degrees must you heat concrete or water just to match the energy hidden inside melting ice?",
+      "hook": "Melting 1 kg of ice absorbs 334 kJ — the EXACT same energy required to warm 1 kg of liquid",
+      "key_stat": "Melting 1 kg of ice absorbs 334 kJ — the EXACT same energy required to warm 1 kg of liquid water by 80 °C (from 0 °C to 80 °C!), or 1 kg of concrete by ~380 °C!",
+      "blurb": "Energy-density calculator comparing latent phase-change storage (ice, paraffin wax, molten salt) against sensible thermal mass (water, brick, concrete).",
+      "parent": "FacilityAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "EU"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 928,
+      "slug": "battery-c-rate-roundtrip-efficiency-drop",
+      "chunk": 83,
+      "section": "BU",
+      "section_name": "Thermodynamics, Power Electronics, Storage & Grid Engineering",
+      "title": "Battery Round-Trip Efficiency: Why Fast Charging Heats Up",
+      "question": "If a lithium battery holds 96% round-trip efficiency at slow 0.2C, why does slamming it at 2C burn far more power as heat?",
+      "hook": "Internal resistance R causes IR voltage sag on discharge and IR voltage rise on charge! At",
+      "key_stat": "Internal resistance R causes IR voltage sag on discharge and IR voltage rise on charge! At R·I_1C = 0.08×V_oc, slow 0.2C achieves 96.8% round-trip efficiency — fast 2C plunges to 72.4% while dumping 100× more heat watts!",
+      "blurb": "Ohmic internal-resistance battery model quantifying C-rate voltage droop, Joule heating I²R, and symmetric round-trip efficiency loss.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "CN",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 929,
+      "slug": "nuclear-decay-heat-way-wigner-shutdown",
+      "chunk": 83,
+      "section": "BU",
+      "section_name": "Thermodynamics, Power Electronics, Storage & Grid Engineering",
+      "title": "Way–Wigner Decay Heat: Why a Shut-Down Reactor Still Boils",
+      "question": "If you slam all control rods into a 3,000 MW reactor to stop fission instantly, how many megawatts of heat remain?",
+      "hook": "Fission stops immediately — radioactive daughter decay does not! Under Way–Wigner P/P₀ ≈ 0.066",
+      "key_stat": "Fission stops immediately — radioactive daughter decay does not! Under Way–Wigner P/P₀ ≈ 0.066 · t_s⁻⁰·² (after 1 year run), a 3,000 MWt reactor still cranks out ~198 MWt at 1 second, ~66 MWt at 4 minutes, ~18 MWt at 1 day, and ~4.3 MWt after a full month!",
+      "blurb": "Way–Wigner power-law decay-heat calculator converting shutdown elapsed time into residual thermal megawatts after a nuclear SCRAM.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "FR",
+        "JP"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 930,
+      "slug": "solar-duck-curve-ramp-rate-gw-per-hour",
+      "chunk": 83,
+      "section": "BU",
+      "section_name": "Thermodynamics, Power Electronics, Storage & Grid Engineering",
+      "title": "The Solar Duck Curve: Sizing the Sunset Ramp Cliff",
+      "question": "What happens to the evening power grid when 20 GW of rooftop solar sinks below the horizon in 3 hours?",
+      "hook": "Net load = Demand(t) − Solar(t)! As rooftop solar swells from 0 → 20 GW against a 35 GW evening",
+      "key_stat": "Net load = Demand(t) − Solar(t)! As rooftop solar swells from 0 → 20 GW against a 35 GW evening peak, the 3-hour sunset ramp jumps from +1.7 GW/hr to +8.3 GW/hr — forcing massive batteries or fast-ramping hydro/gas!",
+      "blurb": "Synthetic 24-hour duck-curve net-load simulator calculating midday belly depth, sunset GW/hr ramp rate, and 4-hour battery shaving.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "AU",
+        "IN"
+      ],
+      "tone": "ochre",
       "status": "published",
       "built_at": "2026-12-25",
       "tab_labels": [

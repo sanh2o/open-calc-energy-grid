@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Green Hydrogen Floor: Why You Can’t Beat 39.4 kWh/kg</title>
+<meta name="description" content="If green hydrogen holds 33.3 kWh/kg of usable heat, why do real electrolyzers swallow 50–55 kWh/kg of electricity?">
+<meta property="og:title" content="Green Hydrogen Floor: Why You Can’t Beat 39.4 kWh/kg">
+<meta property="og:description" content="If green hydrogen holds 33.3 kWh/kg of usable heat, why do real electrolyzers swallow 50–55 kWh/kg of electricity?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #924 · Thermodynamics, Power Electronics, Storage &amp; Grid Engineering · ManufacturingEnergy · GLOBAL · EU · AU · IN</div>
+  <h1>If green hydrogen holds 33.3 kWh/kg of usable heat, why do real electrolyzers swallow 50–55 kWh/kg of electricity?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Electricity required (kWh per kg H₂) across cell operating voltages</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Dashed line = 33.3 kWh/kg LHV usable energy inside 1 kg of hydrogen.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Voltage, kWh/kg, LHV efficiency, and power cost at $0.04/kWh</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Hydrogen is brilliant for ammonia, green steel, and long-haul feedstocks where batteries can't go — yet Faraday's 26,801 Ah/kg law guarantees that 'green H₂ cars' throw away ~2/3 of the original solar electricity!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>26,801 Ah/kg</strong> locks green H₂ above <strong>39.4 kWh/kg HHV</strong>.</li><li>Direct EV charging beats power→H₂→power by roughly <strong>3×</strong>.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { kwhPerKgH2, h2LhvEfficiency, elecCostPerKg } from './js/model.js';
+renderChrome({"brandMain": "39.4 kWh/kg HHV", "brandSub": "Green H₂ Floor", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const k148 = kwhPerKgH2(1.48, 1.0), k195 = kwhPerKgH2(1.95, 0.98);
+document.getElementById('thesis').innerHTML = `At <strong>1.48 V</strong> (thermoneutral), Faraday's law hits <strong>${k148.toFixed(1)} kWh/kg H₂</strong>. Real commercial alkaline/PEM stacks at <strong>1.95 V</strong> burn <strong>${k195.toFixed(1)} kWh/kg</strong> — meaning even at $0.04/kWh solar power, electricity ALONE costs <strong>$${elecCostPerKg(1.95,0.04).toFixed(2)}/kg</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${k148.toFixed(1)}</b><span>kWh/kg floor (HHV)</span></div><div class="kpi warn"><b>${k195.toFixed(1)}</b><span>Commercial kWh/kg</span></div><div class="kpi bad"><b>${(h2LhvEfficiency(1.95)*100).toFixed(0)}%</b><span>LHV stack eff.</span></div><div class="kpi"><b>$${elecCostPerKg(1.95,0.04).toFixed(2)}/kg</b><span>Power @ 4¢/kWh</span></div>`;
+const W = 680, H = 220, sy = scale(0, 68, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 45, y1: sy(33.33), x2: W - 20, y2: sy(33.33), stroke: COL.terra, 'stroke-dasharray': '4 3' }, g);
+data.cells.forEach((c, i) => {
+  const kw = kwhPerKgH2(c.v), x = 52 + i * 102;
+  svg('rect', { x, y: Math.max(24, sy(kw)), width: 46, height: Math.max(2, 180 - Math.max(24, sy(kw))), rx: 3, fill: c.v >= 1.9 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, `${c.v.toFixed(2)}V`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, Math.max(24, sy(kw)) - 5, `${kw.toFixed(0)}`, { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Regime</th><th class="n">V_cell</th><th class="n">kWh/kg</th><th class="n">LHV η</th><th class="n">$ @ 4¢/kWh</th></tr></thead><tbody>` + data.cells.map(c => `<tr><td>${c.name}</td><td class="n">${c.v.toFixed(2)} V</td><td class="n">${kwhPerKgH2(c.v).toFixed(1)}</td><td class="n">${(h2LhvEfficiency(c.v)*100).toFixed(1)}%</td><td class="n">$${elecCostPerKg(c.v,0.04).toFixed(2)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

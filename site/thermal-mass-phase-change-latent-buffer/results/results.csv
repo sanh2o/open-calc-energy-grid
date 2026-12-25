@@ -1,0 +1,7 @@
+name,mode,cp,dt,latent
+"Concrete (ΔT=20 °C)","sensible",0.88,20,0
+"Brick wall (ΔT=20 °C)","sensible",0.84,20,0
+"Water tank (ΔT=40 °C)","sensible",4.186,40,0
+"Paraffin PCM (melt)","latent",0,0,200
+"Ice-water PCM (melt)","latent",0,0,334
+"Hot rock (ΔT=400 °C)","sensible",0.85,400,0

@@ -1,0 +1,7 @@
+name,v
+"12 V DC (solar)",12
+"48 V DC (microgrid)",48
+"120 V AC (US home)",120
+"230 V AC (EU/IN home)",230
+"11 kV (city feeder)",11000
+"400 kV (HV grid)",400000

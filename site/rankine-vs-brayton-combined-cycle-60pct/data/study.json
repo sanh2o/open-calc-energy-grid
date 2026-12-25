@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 921,
+    "slug": "rankine-vs-brayton-combined-cycle-60pct",
+    "title": "Combined-Cycle Power: How Cascading Two Engines Hits 63%",
+    "question": "Why does a simple gas turbine waste ~60% of its fuel heat, while bolting a steam plant to its exhaust jumps past 60% efficiency?",
+    "parent": "GridAtlas",
+    "section": "BU",
+    "section_name": "Thermodynamics, Power Electronics, Storage & Grid Engineering",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "plants": [
+    {
+      "name": "Peaker gas (OCGT)",
+      "n1": 0.36,
+      "n2": 0.0
+    },
+    {
+      "name": "Subcritical coal",
+      "n1": 0.35,
+      "n2": 0.0
+    },
+    {
+      "name": "Ultra-supercrit. coal",
+      "n1": 0.45,
+      "n2": 0.0
+    },
+    {
+      "name": "Classic CCGT",
+      "n1": 0.38,
+      "n2": 0.32
+    },
+    {
+      "name": "Modern H-class CCGT",
+      "n1": 0.42,
+      "n2": 0.36
+    },
+    {
+      "name": "Record J-class CCGT",
+      "n1": 0.44,
+      "n2": 0.37
+    }
+  ]
+}

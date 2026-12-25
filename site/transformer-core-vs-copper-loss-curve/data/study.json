@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "num": 922,
+    "slug": "transformer-core-vs-copper-loss-curve",
+    "title": "Transformer Efficiency Peak: Core Iron vs. Copper Load Losses",
+    "question": "Why does a giant power transformer hit its highest efficiency around 50% load instead of 100%?",
+    "parent": "GridAtlas",
+    "section": "BU",
+    "section_name": "Thermodynamics, Power Electronics, Storage & Grid Engineering",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "units": [
+    {
+      "name": "25 kVA pole (old)",
+      "kva": 25,
+      "p0": 0.11,
+      "psc": 0.45
+    },
+    {
+      "name": "100 kVA distr.",
+      "kva": 100,
+      "p0": 0.25,
+      "psc": 1.35
+    },
+    {
+      "name": "500 kVA commercial",
+      "kva": 500,
+      "p0": 0.7,
+      "psc": 5.5
+    },
+    {
+      "name": "1 MVA industrial",
+      "kva": 1000,
+      "p0": 1.2,
+      "psc": 9.8
+    },
+    {
+      "name": "10 MVA substation",
+      "kva": 10000,
+      "p0": 8.0,
+      "psc": 60.0
+    },
+    {
+      "name": "100 MVA grid auto",
+      "kva": 100000,
+      "p0": 42.0,
+      "psc": 280.0
+    }
+  ]
+}

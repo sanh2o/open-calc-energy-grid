@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 929,
+    "slug": "nuclear-decay-heat-way-wigner-shutdown",
+    "title": "Way–Wigner Decay Heat: Why a Shut-Down Reactor Still Boils",
+    "question": "If you slam all control rods into a 3,000 MW reactor to stop fission instantly, how many megawatts of heat remain?",
+    "parent": "GridAtlas",
+    "section": "BU",
+    "section_name": "Thermodynamics, Power Electronics, Storage & Grid Engineering",
+    "places": [
+      "GLOBAL",
+      "US",
+      "FR",
+      "JP"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "times": [
+    {
+      "name": "1 second",
+      "sec": 1
+    },
+    {
+      "name": "1 minute",
+      "sec": 60
+    },
+    {
+      "name": "10 minutes",
+      "sec": 600
+    },
+    {
+      "name": "1 hour",
+      "sec": 3600
+    },
+    {
+      "name": "1 day",
+      "sec": 86400
+    },
+    {
+      "name": "30 days",
+      "sec": 2592000
+    }
+  ]
+}

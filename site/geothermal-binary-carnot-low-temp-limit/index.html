@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Binary Geothermal: Why Warm 100 °C Brine Barely Hits 9%</title>
+<meta name="description" content="If Earth’s crust stores endless 100 °C hot water, why do geothermal power plants chase 250 °C+ reservoirs instead?">
+<meta property="og:title" content="Binary Geothermal: Why Warm 100 °C Brine Barely Hits 9%">
+<meta property="og:description" content="If Earth’s crust stores endless 100 °C hot water, why do geothermal power plants chase 250 °C+ reservoirs instead?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #926 · Thermodynamics, Power Electronics, Storage &amp; Grid Engineering · GridAtlas · GLOBAL · IS · US · IN</div>
+  <h1>If Earth’s crust stores endless 100 °C hot water, why do geothermal power plants chase 250 °C+ reservoirs instead?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Carnot ceiling (gray) vs. practical ORC/flash efficiency (teal)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Assumes 25 °C cooling air/water and 45% second-law conversion factor.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Geothermal efficiency and brine mass flow per net MW</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Remember: warm 85 °C water is <em>terrible</em> at making electricity (~7.5% efficiency) — yet <em>brilliant</em> (~95% efficiency!) when piped straight into apartment radiators for district heating!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>100 °C brine</strong> nets barely <strong>~9%</strong> electricity; direct heat hits <strong>~95%</strong>.</li><li>Deep hot dry rock (200–350 °C) transforms geothermal economics.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { geoCarnot, practicalGeoEff, brineFlowKgSFor1MW } from './js/model.js';
+renderChrome({"brandMain": "η ≈ 0.45·η_Carnot", "brandSub": "Geothermal ORC", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const e100 = practicalGeoEff(100, 25), e250 = practicalGeoEff(250, 25);
+document.getElementById('thesis').innerHTML = `Turning <strong>100 °C</strong> brine into electricity caps out at <strong>${(geoCarnot(100)*100).toFixed(1)}% Carnot</strong> — barely <strong>${(e100*100).toFixed(1)}% real net</strong>! Push down to <strong>250 °C</strong> and practical yield doubles to <strong>${(e250*100).toFixed(1)}%</strong> while slashing brine pumping massively!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${(e100*100).toFixed(1)}%</b><span>Net @ 100 °C</span></div><div class="kpi warn"><b>${(practicalGeoEff(150)*100).toFixed(1)}%</b><span>Net @ 150 °C</span></div><div class="kpi good"><b>${(e250*100).toFixed(1)}%</b><span>Net @ 250 °C</span></div><div class="kpi good"><b>${(practicalGeoEff(350)*100).toFixed(1)}%</b><span>Superhot 350 °C</span></div>`;
+const W = 680, H = 220, sy = scale(0, 0.56, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.sites.forEach((s, i) => {
+  const c = geoCarnot(s.tHot), p = practicalGeoEff(s.tHot), x = 52 + i * 102;
+  svg('rect', { x, y: sy(c), width: 22, height: Math.max(2, 180 - sy(c)), rx: 2, fill: COL.line2 }, g);
+  svg('rect', { x: x + 24, y: sy(p), width: 22, height: Math.max(2, 180 - sy(p)), rx: 2, fill: p < 0.12 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, `${s.tHot}°C`, { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Reservoir</th><th class="n">T_hot</th><th class="n">Carnot</th><th class="n">Real ~45%</th><th class="n">kg/s per MW</th></tr></thead><tbody>` + data.sites.map(s => {
+  const p = practicalGeoEff(s.tHot);
+  return `<tr><td>${s.name}</td><td class="n">${s.tHot}°C</td><td class="n">${(geoCarnot(s.tHot)*100).toFixed(1)}%</td><td class="n">${(p*100).toFixed(1)}%</td><td class="n">${Math.round(brineFlowKgSFor1MW(s.tHot, 65, p))}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

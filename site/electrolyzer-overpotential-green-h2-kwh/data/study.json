@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 924,
+    "slug": "electrolyzer-overpotential-green-h2-kwh",
+    "title": "Green Hydrogen Floor: Why You Can’t Beat 39.4 kWh/kg",
+    "question": "If green hydrogen holds 33.3 kWh/kg of usable heat, why do real electrolyzers swallow 50–55 kWh/kg of electricity?",
+    "parent": "ManufacturingEnergy",
+    "section": "BU",
+    "section_name": "Thermodynamics, Power Electronics, Storage & Grid Engineering",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "AU",
+      "IN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "cells": [
+    {
+      "name": "Reversible floor (1.23 V)",
+      "v": 1.23
+    },
+    {
+      "name": "Thermoneutral (1.48 V)",
+      "v": 1.48
+    },
+    {
+      "name": "SOEC hot steam (1.35 V)",
+      "v": 1.35
+    },
+    {
+      "name": "Best PEM lab (1.75 V)",
+      "v": 1.75
+    },
+    {
+      "name": "Commercial alk. (1.95 V)",
+      "v": 1.95
+    },
+    {
+      "name": "High-current (2.20 V)",
+      "v": 2.2
+    }
+  ]
+}
