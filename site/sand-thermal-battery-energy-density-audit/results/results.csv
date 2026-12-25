@@ -1,0 +1,7 @@
+name,cp,dt,rho
+"Dry sand (500 °C)",0.83,450,1600
+"Fire brick (600 °C)",1,500,2000
+"Concrete (400 °C)",0.88,300,2300
+"Water (unpressurized)",4.18,60,1000
+"Molten salt (solar)",1.5,275,1800
+"Cast iron (600 °C)",0.46,500,7200

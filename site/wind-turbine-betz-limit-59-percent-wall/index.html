@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Betz Limit: Why No Wind Turbine Can Beat 59.3%</title>
+<meta name="description" content="Why can’t even a magically frictionless wind turbine capture 100% of the energy in the breeze flowing through its blades?">
+<meta property="og:title" content="Betz Limit: Why No Wind Turbine Can Beat 59.3%">
+<meta property="og:description" content="Why can’t even a magically frictionless wind turbine capture 100% of the energy in the breeze flowing through its blades?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #823 · Heat Pumps, Batteries, Solar Geometry, Wind &amp; Power Physics · GridAtlas · GLOBAL · EU · US · IN</div>
+  <h1>Why can’t even a magically frictionless wind turbine capture 100% of the energy in the breeze flowing through its blades?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Betz curve Cp = 4a(1−a)² peaking at exactly a = 1/3 (Cp = 59.26%)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Modern 3-blade turbines hit Cp ≈ 0.45–0.50 — roughly 80–85% of the absolute thermodynamic ceiling.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Wind power output across 6 rotor diameters (m)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every time someone advertises a 'revolutionary shrouded wind turbine breaking the Betz limit', remember: the Betz bound measures the <strong>shroud exit area</strong>, not the tiny blade inside!</p><p>Real rotors can't push much past Cp ≈ 0.50 because tip drag, wake swirl, and generator losses eat the last 9%.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>No blade shape can exceed <strong>59.26%</strong> of incoming wind flux through its swept area.</li><li>Modern 3-blade offshore giants already sit at <strong>~85% of the Betz limit</strong>!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { BETZ_MAX, betzCp, windPowerKw } from './js/model.js';
+renderChrome({"brandMain": "Cp_max = 16/27", "brandSub": "Betz Limit 59.3%", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const off = windPowerKw(220, 11, 0.50);
+document.getElementById('thesis').innerHTML = `No wind turbine can ever pass <strong>16/27 = ${fmt.pct(BETZ_MAX, 2)}</strong>! Modern 220 m offshore giants already achieve <strong>Cp ≈ 0.50</strong> — harvesting <strong>${fmt.n(off / 1000, 1)} MW</strong> at 11 m/s!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>59.26%</b><span>Hard Betz limit (16/27)</span></div><div class="kpi good"><b>1 / 3</b><span>Optimal slowdown (a)</span></div><div class="kpi"><b>${fmt.n(off / 1000, 1)} MW</b><span>220 m @ 11 m/s</span></div><div class="kpi"><b>D² · v³</b><span>Scaling law</span></div>`;
+const W = 680, H = 220, sx = scale(0, 1, 56, W - 28), sy = scale(0, 0.68, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+let d = '';
+for (let i = 0; i <= 50; i++) { const a = i / 50; d += `${i === 0 ? 'M' : 'L'}${sx(a)},${sy(betzCp(a))}`; }
+svg('path', { d, fill: 'none', stroke: COL.teal, 'stroke-width': 3 }, g);
+svg('line', { x1: 56, y1: sy(BETZ_MAX), x2: W - 28, y2: sy(BETZ_MAX), stroke: COL.terra, 'stroke-dasharray': '5 3', 'stroke-width': 1.5 }, g);
+svg('circle', { cx: sx(1 / 3), cy: sy(BETZ_MAX), r: 6, fill: COL.terra }, g);
+text(g, sx(1 / 3), sy(BETZ_MAX) - 10, 'Peak 59.3% @ a=1/3', { 'text-anchor': 'middle', 'font-size': 10, fill: COL.terra });
+text(g, W / 2, 202, 'Axial induction factor a (fraction of wind speed slowed)', { 'text-anchor': 'middle', 'font-size': 10 });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Turbine</th><th class="n">Diam (m)</th><th class="n">Wind (m/s)</th><th class="n">Cp</th><th class="n">Output</th></tr></thead><tbody>` + data.turbines.map(t => `<tr><td>${t.name}</td><td class="n">${t.diam}</td><td class="n">${t.wind}</td><td class="n">${t.cp.toFixed(3)}</td><td class="n">${t.diam >= 80 ? fmt.n(windPowerKw(t.diam, t.wind, t.cp) / 1000, 2) + ' MW' : fmt.n(windPowerKw(t.diam, t.wind, t.cp), 1) + ' kW'}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

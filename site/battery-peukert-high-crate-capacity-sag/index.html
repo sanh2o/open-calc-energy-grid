@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Peukert’s Law: Why Fast Discharge Shrinks Batteries</title>
+<meta name="description" content="If a lead-acid inverter battery is rated &#x27;100 Ah&#x27;, why do you only get ~65 Ah when you draw it down hard in 1 hour?">
+<meta property="og:title" content="Peukert’s Law: Why Fast Discharge Shrinks Batteries">
+<meta property="og:description" content="If a lead-acid inverter battery is rated &#x27;100 Ah&#x27;, why do you only get ~65 Ah when you draw it down hard in 1 hour?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #824 · Heat Pumps, Batteries, Solar Geometry, Wind &amp; Power Physics · GridAtlas · GLOBAL · IN · US</div>
+  <h1>If a lead-acid inverter battery is rated &#x27;100 Ah&#x27;, why do you only get ~65 Ah when you draw it down hard in 1 hour?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Effective Ah recovered from a 100 Ah (C20) pack at 50 A heavy discharge</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard 20-hour rating (5 A) = 100 Ah baseline for every chemistry.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Usable Ah at 5 A (C20), 20 A (C5), and 50 A (C2) by chemistry</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>That is why a single <strong>100 Ah LFP inverter battery</strong> often replaces two 100 Ah lead-acid batteries in home backup: it gives ~93% effective Ah at heavy AC loads AND survives deep 80% cycles!</p><p>Peukert's 1897 empirical curve explains why short cranking bursts need cold-cranking-amps (CCA) ratings rather than C20 Ah.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>A 100 Ah battery is only 100 Ah at its <strong>rated 20-hour trickle</strong> — heavy loads sag sharply.</li><li>LiFePO₄ (k ≈ 1.03) nearly eliminates the Peukert tax compared to flooded lead-acid (k ≈ 1.28).</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { peukertHours, effectiveAh } from './js/model.js';
+renderChrome({"brandMain": "C_eff = C₀ / (I/I₀)^(k−1)", "brandSub": "Peukert Sag", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const pb50 = effectiveAh(100, 50, 1.28), lfp50 = effectiveAh(100, 50, 1.03);
+document.getElementById('thesis').innerHTML = `Drawing <strong>50 A</strong> from a <strong>100 Ah (C20)</strong> flooded lead-acid battery delivers just <strong>${fmt.n(pb50, 1)} Ah</strong> (${fmt.n(peukertHours(100, 50, 1.28) * 60, 0)} min)! A 100 Ah <strong>LFP pack</strong> delivers <strong>${fmt.n(lfp50, 1)} Ah</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${fmt.n(pb50, 1)} Ah</b><span>Lead-acid @ 50 A</span></div><div class="kpi good"><b>${fmt.n(lfp50, 1)} Ah</b><span>LFP @ 50 A</span></div><div class="kpi warn"><b>${fmt.n(lfp50 / pb50, 2)}×</b><span>Usable advantage</span></div><div class="kpi"><b>1.28</b><span>Lead-acid k</span></div>`;
+const W = 680, H = 220, sy = scale(0, 110, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.chemistries.forEach((c, i) => {
+  const ah = effectiveAh(c.ah, 50, c.k), x = 58 + i * 100;
+  svg('rect', { x, y: sy(ah), width: 48, height: Math.max(2, 180 - sy(ah)), rx: 3, fill: ah < 70 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, c.name.split(' ')[0].slice(0, 11), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 24, sy(ah) - 5, `${Math.round(ah)}Ah`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Chemistry</th><th class="n">Peukert k</th><th class="n">5 A (C20)</th><th class="n">20 A</th><th class="n">50 A</th></tr></thead><tbody>` + data.chemistries.map(c => `<tr><td>${c.name}</td><td class="n">${c.k.toFixed(2)}</td><td class="n">${fmt.n(effectiveAh(c.ah, 5, c.k), 0)} Ah</td><td class="n">${fmt.n(effectiveAh(c.ah, 20, c.k), 1)} Ah</td><td class="n">${fmt.n(effectiveAh(c.ah, 50, c.k), 1)} Ah</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

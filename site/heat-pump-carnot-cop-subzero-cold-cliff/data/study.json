@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 821,
+    "slug": "heat-pump-carnot-cop-subzero-cold-cliff",
+    "title": "Heat Pump COP: Physics Ceiling in Subzero Cold",
+    "question": "Why does a heat pump give you 4× free heat at +10 °C — yet lose steam fast when outside air plunges to −25 °C?",
+    "parent": "GridAtlas",
+    "section": "BK",
+    "section_name": "Heat Pumps, Batteries, Solar Geometry, Wind & Power Physics",
+    "places": [
+      "CA",
+      "EU",
+      "US",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "climates": [
+    {
+      "name": "Mild spring (+10 °C)",
+      "tOut": 10
+    },
+    {
+      "name": "Crisp autumn (+5 °C)",
+      "tOut": 5
+    },
+    {
+      "name": "Freezing (0 °C)",
+      "tOut": 0
+    },
+    {
+      "name": "Cold snap (−10 °C)",
+      "tOut": -10
+    },
+    {
+      "name": "Prairie winter (−20 °C)",
+      "tOut": -20
+    },
+    {
+      "name": "Deep freeze (−30 °C)",
+      "tOut": -30
+    }
+  ]
+}

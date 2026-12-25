@@ -1,12 +1,12 @@
-# Energy & Grid Studies (42)
+# Energy & Grid Studies (52)
 
-42 interactive open-data calculation studies covering load-shedding, diesel gensets, solar dust, cooling peaks, EVs, transmission losses, heat pumps, and new grid loads.
+52 interactive open-data calculation studies covering load-shedding, diesel gensets, solar dust, cooling peaks, EVs, transmission losses, heat pumps, and new grid loads.
 
 - **Live Scrollable Hub:** https://sanh2o.github.io/open-calc-energy-grid/
 - **Portfolio Index:** https://sanh2o.github.io/
 - **Machine-readable Catalog:** `site/data/catalog.json`
 
-## Studies (42)
+## Studies (52)
 
 | # | Study | Question | Calculator |
 |---:|---|---|---|
@@ -52,7 +52,13 @@
 | #728 | [Eclipse Coincidence: Why Moon & Sun Match in the Sky](https://sanh2o.github.io/open-calc-energy-grid/sun-angular-diameter-moon-eclipse-ratio/) | The Sun is 400× wider than the Moon — so how exact is the cosmic accident that makes total solar eclipses fit like a coin? | [sun-angular-diameter-moon-eclipse-ratio](https://sanh2o.github.io/open-calc-energy-grid/sun-angular-diameter-moon-eclipse-ratio/calculator.html) |
 | #729 | [LED PWM Flicker: Why Car Taillights Paint Dotted Arcs](https://sanh2o.github.io/open-calc-energy-grid/led-flicker-pwm-duty-cycle-phantom-array/) | Ever flick your eyes across an LED brake light at night and suddenly see a dashed chain of red floating dots? | [led-flicker-pwm-duty-cycle-phantom-array](https://sanh2o.github.io/open-calc-energy-grid/led-flicker-pwm-duty-cycle-phantom-array/calculator.html) |
 | #730 | [Soap Bubble Rainbows: Reading Nanometers With Your Eyes](https://sanh2o.github.io/open-calc-energy-grid/thin-film-soap-bubble-interference-colors-nm/) | A soap bubble has ZERO dye inside it — so how can it flash shimmering turquoise, gold, and violet right before popping black? | [thin-film-soap-bubble-interference-colors-nm](https://sanh2o.github.io/open-calc-energy-grid/thin-film-soap-bubble-interference-colors-nm/calculator.html) |
-
-## License & Limits
-
-MIT License. All calculators use static client-side JavaScript and open benchmark parameters; each study includes a *What This Calculation Cannot Say* section in its `results/RESULTS.md`.
+| #821 | [Heat Pump COP: Physics Ceiling in Subzero Cold](https://sanh2o.github.io/open-calc-energy-grid/heat-pump-carnot-cop-subzero-cold-cliff/) | Why does a heat pump give you 4× free heat at +10 °C — yet lose steam fast when outside air plunges to −25 °C? | [heat-pump-carnot-cop-subzero-cold-cliff](https://sanh2o.github.io/open-calc-energy-grid/heat-pump-carnot-cop-subzero-cold-cliff/calculator.html) |
+| #822 | [Solar Panel Tilt: Why Being Off 15° Barely Matters](https://sanh2o.github.io/open-calc-energy-grid/solar-panel-tilt-latitude-cosine-yield/) | If you lay a solar panel flat instead of tilting it to your latitude, how much direct noon sunshine do you actually lose? | [solar-panel-tilt-latitude-cosine-yield](https://sanh2o.github.io/open-calc-energy-grid/solar-panel-tilt-latitude-cosine-yield/calculator.html) |
+| #823 | [Betz Limit: Why No Wind Turbine Can Beat 59.3%](https://sanh2o.github.io/open-calc-energy-grid/wind-turbine-betz-limit-59-percent-wall/) | Why can’t even a magically frictionless wind turbine capture 100% of the energy in the breeze flowing through its blades? | [wind-turbine-betz-limit-59-percent-wall](https://sanh2o.github.io/open-calc-energy-grid/wind-turbine-betz-limit-59-percent-wall/calculator.html) |
+| #824 | [Peukert’s Law: Why Fast Discharge Shrinks Batteries](https://sanh2o.github.io/open-calc-energy-grid/battery-peukert-high-crate-capacity-sag/) | If a lead-acid inverter battery is rated '100 Ah', why do you only get ~65 Ah when you draw it down hard in 1 hour? | [battery-peukert-high-crate-capacity-sag](https://sanh2o.github.io/open-calc-energy-grid/battery-peukert-high-crate-capacity-sag/calculator.html) |
+| #825 | [EV Fast-Charging Taper: Why 80% → 100% Takes Forever](https://sanh2o.github.io/open-calc-energy-grid/ev-fast-charge-20-to-80-vs-100-taper-clock/) | Why does filling an EV from 10% → 80% take 20 minutes, while squeezing in that final 20% takes nearly as long again? | [ev-fast-charge-20-to-80-vs-100-taper-clock](https://sanh2o.github.io/open-calc-energy-grid/ev-fast-charge-20-to-80-vs-100-taper-clock/calculator.html) |
+| #826 | [Pumped Hydro Math: How Big Is a 10 GWh Water Battery?](https://sanh2o.github.io/open-calc-energy-grid/pumped-hydro-storage-head-volume-gwh-math/) | If you lift 1 million cubic meters of water 300 meters uphill, how many homes' worth of electricity did you just store? | [pumped-hydro-storage-head-volume-gwh-math](https://sanh2o.github.io/open-calc-energy-grid/pumped-hydro-storage-head-volume-gwh-math/calculator.html) |
+| #827 | [Sand Thermal Batteries: Dirt Cheap Heat Storage?](https://sanh2o.github.io/open-calc-energy-grid/sand-thermal-battery-energy-density-audit/) | How many tons of blazing-hot 500 °C sand does it take to match the heat stored inside a single shipping container of water? | [sand-thermal-battery-energy-density-audit](https://sanh2o.github.io/open-calc-energy-grid/sand-thermal-battery-energy-density-audit/calculator.html) |
+| #828 | [Power Factor: Why 0.70 PF Doubles Grid Heat Loss](https://sanh2o.github.io/open-calc-energy-grid/power-factor-reactive-var-copper-loss-tax/) | If an induction motor runs at 0.70 power factor instead of 1.00, why does the wire feeding it burn over DOUBLE the copper heat? | [power-factor-reactive-var-copper-loss-tax](https://sanh2o.github.io/open-calc-energy-grid/power-factor-reactive-var-copper-loss-tax/calculator.html) |
+| #829 | [Flywheel Energy Limit: Why Carbon Fiber Beats Steel](https://sanh2o.github.io/open-calc-energy-grid/flywheel-kinetic-storage-rim-stress-limit/) | If steel is 4× heavier than carbon fiber, why does a carbon-fiber flywheel store 10× MORE energy per kilogram? | [flywheel-kinetic-storage-rim-stress-limit](https://sanh2o.github.io/open-calc-energy-grid/flywheel-kinetic-storage-rim-stress-limit/calculator.html) |
+| #830 | [Insulation R-Value: The Steep Diminishing-Return Cliff](https://sanh2o.github.io/open-calc-energy-grid/building-rvalue-insulation-diminishing-return/) | Why does jumping from R-0 → R-10 cut 90% of wall heat loss — while spending twice as much going from R-30 → R-60 saves barely 1.6%? | [building-rvalue-insulation-diminishing-return](https://sanh2o.github.io/open-calc-energy-grid/building-rvalue-insulation-diminishing-return/calculator.html) |

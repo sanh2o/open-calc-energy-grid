@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Flywheel Energy Limit: Why Carbon Fiber Beats Steel</title>
+<meta name="description" content="Dial tensile strength (MPa), density, and rotor shape factor K">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #829 · Heat Pumps, Batteries, Solar Geometry, Wind &amp; Power Physics</div>
+  <h1>Dial tensile strength (MPa), density, and rotor shape factor K</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Tensile strength σ (MPa) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="200" max="4000" step="100" value="1800"></div>
+<div class="ctl"><label>Density ρ (kg/m³) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="1200" max="8500" step="100" value="2500"></div>
+<div class="ctl"><label>Shape factor K <span class="v" id="l-k"></span></label><input id="r-k" type="range" min="0.30" max="0.90" step="0.05" value="0.50"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Max rim speed (m/s) and burst Wh/kg across tensile strengths</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { flywheelWhKg, maxTipSpeedMs } from './js/model.js';
+renderChrome({"brandMain": "E/m = K·(σ / ρ)", "brandSub": "Flywheel Limit", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rs = document.getElementById('r-s'), rr = document.getElementById('r-r'), rk = document.getElementById('r-k');
+function render() {
+  const sig = +rs.value, rho = +rr.value, k = +rk.value;
+  const e = flywheelWhKg(sig, rho, k), v = maxTipSpeedMs(sig, rho);
+  document.getElementById('l-s').textContent = `${sig} MPa`;
+  document.getElementById('l-r').textContent = `${rho} kg/m³`;
+  document.getElementById('l-k').textContent = k.toFixed(2);
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.n(e, 1)} Wh/kg</b><span>Burst limit</span></div><div class="kpi warn"><b>${fmt.n(e / 3, 1)} Wh/kg</b><span>Safe (3× margin)</span></div><div class="kpi"><b>${Math.round(v)} m/s</b><span>Max rim speed</span></div><div class="kpi"><b>Mach ${(v / 343).toFixed(1)}</b><span>In air equiv.</span></div>`;
+  document.getElementById('cc-note').textContent = `Because rim speeds pass Mach 1–4, real flywheels spin inside sealed vacuum chambers on magnetic bearings!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(200, 4000, 48, W - 24);
+  const mx = flywheelWhKg(4000, rho, k) * 1.1;
+  const sy = scale(0, Math.max(50, mx), 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('path', { d: `M${sx(200)},${sy(flywheelWhKg(200, rho, k))} L${sx(4000)},${sy(flywheelWhKg(4000, rho, k))}`, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(sig), cy: sy(e), r: 6, fill: COL.terra }, g);
+  text(g, W / 2, 165, 'Tensile strength σ (MPa) at fixed density', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rs, rr, rk].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

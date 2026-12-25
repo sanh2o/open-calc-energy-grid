@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "num": 827,
+    "slug": "sand-thermal-battery-energy-density-audit",
+    "title": "Sand Thermal Batteries: Dirt Cheap Heat Storage?",
+    "question": "How many tons of blazing-hot 500 °C sand does it take to match the heat stored inside a single shipping container of water?",
+    "parent": "ManufacturingEnergy",
+    "section": "BK",
+    "section_name": "Heat Pumps, Batteries, Solar Geometry, Wind & Power Physics",
+    "places": [
+      "EU",
+      "CA",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "media": [
+    {
+      "name": "Dry sand (500 °C)",
+      "cp": 0.83,
+      "dt": 450,
+      "rho": 1600
+    },
+    {
+      "name": "Fire brick (600 °C)",
+      "cp": 1.0,
+      "dt": 500,
+      "rho": 2000
+    },
+    {
+      "name": "Concrete (400 °C)",
+      "cp": 0.88,
+      "dt": 300,
+      "rho": 2300
+    },
+    {
+      "name": "Water (unpressurized)",
+      "cp": 4.18,
+      "dt": 60,
+      "rho": 1000
+    },
+    {
+      "name": "Molten salt (solar)",
+      "cp": 1.5,
+      "dt": 275,
+      "rho": 1800
+    },
+    {
+      "name": "Cast iron (600 °C)",
+      "cp": 0.46,
+      "dt": 500,
+      "rho": 7200
+    }
+  ]
+}

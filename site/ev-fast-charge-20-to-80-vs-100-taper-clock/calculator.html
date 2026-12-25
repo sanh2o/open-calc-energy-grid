@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · EV Fast-Charging Taper: Why 80% → 100% Takes Forever</title>
+<meta name="description" content="Dial start %, stop %, and pack peak charging speed">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #825 · Heat Pumps, Batteries, Solar Geometry, Wind &amp; Power Physics</div>
+  <h1>Dial start %, stop %, and pack peak charging speed</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Stop SoC (%) <span class="v" id="l-s1"></span></label><input id="r-s1" type="range" min="40" max="100" step="5" value="80"></div>
+<div class="ctl"><label>Pack size (kWh) <span class="v" id="l-pk"></span></label><input id="r-pk" type="range" min="40" max="130" step="5" value="80"></div>
+<div class="ctl"><label>Peak charge (kW) <span class="v" id="l-kw"></span></label><input id="r-kw" type="range" min="50" max="350" step="10" value="200"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Cumulative minutes plugged in from 10% SoC</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { chargeKwAtSoc, chargeMinutes } from './js/model.js';
+renderChrome({"brandMain": "CC → CV Taper", "brandSub": "EV Fast-Charge Clock", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rs1 = document.getElementById('r-s1'), rpk = document.getElementById('r-pk'), rkw = document.getElementById('r-kw');
+function render() {
+  const s1 = +rs1.value, pk = +rpk.value, kw = +rkw.value;
+  const mins = chargeMinutes(10, s1, pk, kw), dk = ((s1 - 10) / 100) * pk;
+  document.getElementById('l-s1').textContent = `${s1}%`;
+  document.getElementById('l-pk').textContent = `${pk} kWh`;
+  document.getElementById('l-kw').textContent = `${kw} kW`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${s1 > 85 ? 'bad' : 'good'}"><b>${fmt.n(mins, 1)} min</b><span>10% → ${s1}%</span></div><div class="kpi"><b>${fmt.n(dk, 0)} kWh</b><span>Energy added</span></div><div class="kpi warn"><b>${fmt.n((dk / mins) * 60, 0)} kW</b><span>Average speed</span></div><div class="kpi"><b>${fmt.n(dk * 6, 0)} km</b><span>Est. range (6 km/kWh)</span></div>`;
+  document.getElementById('cc-note').textContent = `Two short 10→65% stops beat one long 10→100% slog every time on a highway road trip!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(10, 100, 48, W - 24);
+  const mx = chargeMinutes(10, 100, pk, kw) * 1.08;
+  const sy = scale(0, mx, 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  let d = '';
+  for (let s = 10; s <= 100; s += 2) d += `${s === 10 ? 'M' : 'L'}${sx(s)},${sy(chargeMinutes(10, s, pk, kw))}`;
+  svg('path', { d, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(s1), cy: sy(mins), r: 6, fill: COL.terra }, g);
+  text(g, W / 2, 165, 'Target State of Charge (%) — hockey stick above 80%', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rs1, rpk, rkw].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

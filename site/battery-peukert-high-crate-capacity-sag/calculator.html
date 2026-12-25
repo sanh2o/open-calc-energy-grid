@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Peukert’s Law: Why Fast Discharge Shrinks Batteries</title>
+<meta name="description" content="Dial discharge current and Peukert exponent k for a 100 Ah (C20) pack">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #824 · Heat Pumps, Batteries, Solar Geometry, Wind &amp; Power Physics</div>
+  <h1>Dial discharge current and Peukert exponent k for a 100 Ah (C20) pack</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Discharge current (A) <span class="v" id="l-i"></span></label><input id="r-i" type="range" min="2" max="100" step="2" value="30"></div>
+<div class="ctl"><label>Peukert exponent (k) <span class="v" id="l-k"></span></label><input id="r-k" type="range" min="1.00" max="1.40" step="0.02" value="1.25"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Usable Ah shrinks sharply as discharge current climbs</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { peukertHours, effectiveAh } from './js/model.js';
+renderChrome({"brandMain": "C_eff = C₀ / (I/I₀)^(k−1)", "brandSub": "Peukert Sag", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ri = document.getElementById('r-i'), rk = document.getElementById('r-k');
+function render() {
+  const amps = +ri.value, k = +rk.value;
+  const hrs = peukertHours(100, amps, k), ah = effectiveAh(100, amps, k);
+  document.getElementById('l-i').textContent = `${amps} A`;
+  document.getElementById('l-k').textContent = k.toFixed(2);
+  document.getElementById('ck').innerHTML = `<div class="kpi ${ah < 70 ? 'bad' : 'good'}"><b>${fmt.n(ah, 1)} Ah</b><span>Usable capacity</span></div><div class="kpi warn"><b>${fmt.n(hrs, 2)} h</b><span>Runtime</span></div><div class="kpi"><b>${fmt.n(100 / amps, 2)} h</b><span>Naive C/I runtime</span></div><div class="kpi"><b>${fmt.pct(ah / 100, 0)}</b><span>of rated C20</span></div>`;
+  document.getElementById('cc-note').textContent = `Missing ${fmt.n(Math.max(0, 100 - ah), 1)} Ah isn’t destroyed — diffusion lags behind at high current, returning after rest.`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(2, 100, 48, W - 24), sy = scale(0, 120, 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  let d = '';
+  for (let i = 2; i <= 100; i += 2) d += `${i === 2 ? 'M' : 'L'}${sx(i)},${sy(Math.min(120, effectiveAh(100, i, k)))}`;
+  svg('path', { d, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(amps), cy: sy(Math.min(120, ah)), r: 6, fill: COL.terra }, g);
+  text(g, W / 2, 165, 'Discharge current (A) from 100 Ah C20 pack', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[ri, rk].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

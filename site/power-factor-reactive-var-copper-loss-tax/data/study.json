@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 828,
+    "slug": "power-factor-reactive-var-copper-loss-tax",
+    "title": "Power Factor: Why 0.70 PF Doubles Grid Heat Loss",
+    "question": "If an induction motor runs at 0.70 power factor instead of 1.00, why does the wire feeding it burn over DOUBLE the copper heat?",
+    "parent": "GridAtlas",
+    "section": "BK",
+    "section_name": "Heat Pumps, Batteries, Solar Geometry, Wind & Power Physics",
+    "places": [
+      "IN",
+      "US",
+      "EU",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "loads": [
+    {
+      "name": "Unity / heaters (1.00)",
+      "pf": 1.0
+    },
+    {
+      "name": "Corrected factory (0.95)",
+      "pf": 0.95
+    },
+    {
+      "name": "Modern PSU (0.90)",
+      "pf": 0.9
+    },
+    {
+      "name": "Typical AC motor (0.80)",
+      "pf": 0.8
+    },
+    {
+      "name": "Poor inductive (0.70)",
+      "pf": 0.7
+    },
+    {
+      "name": "Unloaded motor (0.50)",
+      "pf": 0.5
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 {
   "schema": "open-calc-theme-v1",
-  "repo": "sanh2o/open-calc-energy-grid",
+  "repo": "open-calc-energy-grid",
   "theme": "Energy & the grid",
-  "title": "Energy & Grid Studies (42)",
-  "count": 42,
+  "title": "Energy & Grid Studies (52)",
+  "count": 52,
   "studies": [
     {
       "num": 129,
@@ -1043,6 +1043,273 @@
       "tone": "teal",
       "status": "published",
       "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 821,
+      "slug": "heat-pump-carnot-cop-subzero-cold-cliff",
+      "chunk": 73,
+      "section": "BK",
+      "section_name": "Heat Pumps, Batteries, Solar Geometry, Wind & Power Physics",
+      "title": "Heat Pump COP: Physics Ceiling in Subzero Cold",
+      "question": "Why does a heat pump give you 4× free heat at +10 °C — yet lose steam fast when outside air plunges to −25 °C?",
+      "hook": "Carnot’s ceiling is COP_max = T_h / (T_h − T_c) in Kelvin! At real fraction η = 0.45 and 21 °C",
+      "key_stat": "Carnot’s ceiling is COP_max = T_h / (T_h − T_c) in Kelvin! At real fraction η = 0.45 and 21 °C indoor target, Carnot-scaled COP drops from 8.3× at +5 °C to 3.2× at −20 °C and 2.9× at −25 °C — still nearly 3× better than resistive baseboards (1.0×)!",
+      "blurb": "Carnot-bounded air-source heat pump COP calculator tracking outdoor temperature, condenser target, and compressor efficiency against resistive heating.",
+      "parent": "GridAtlas",
+      "places": [
+        "CA",
+        "EU",
+        "US",
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 822,
+      "slug": "solar-panel-tilt-latitude-cosine-yield",
+      "chunk": 73,
+      "section": "BK",
+      "section_name": "Heat Pumps, Batteries, Solar Geometry, Wind & Power Physics",
+      "title": "Solar Panel Tilt: Why Being Off 15° Barely Matters",
+      "question": "If you lay a solar panel flat instead of tilting it to your latitude, how much direct noon sunshine do you actually lose?",
+      "hook": "Cosine projection forgives small mistakes! Being off optimum by ±15° keeps cos(15°) = 96.6% of",
+      "key_stat": "Cosine projection forgives small mistakes! Being off optimum by ±15° keeps cos(15°) = 96.6% of direct beam power — whereas laying a panel flat in Edmonton (53° N) loses 40% at the equinox!",
+      "blurb": "Geometric solar incidence calculator computing cos(θ) beam capture across latitude, panel tilt, and solar declination (solstice vs. equinox).",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "CA",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 823,
+      "slug": "wind-turbine-betz-limit-59-percent-wall",
+      "chunk": 73,
+      "section": "BK",
+      "section_name": "Heat Pumps, Batteries, Solar Geometry, Wind & Power Physics",
+      "title": "Betz Limit: Why No Wind Turbine Can Beat 59.3%",
+      "question": "Why can’t even a magically frictionless wind turbine capture 100% of the energy in the breeze flowing through its blades?",
+      "hook": "If you extracted 100% of wind energy, the air would stop dead behind the blades and block new",
+      "key_stat": "If you extracted 100% of wind energy, the air would stop dead behind the blades and block new wind! Albert Betz proved Cp = 4a(1−a)² peaks at axial induction a = 1/3 — locking every rotor in the universe below 16/27 = 59.26%!",
+      "blurb": "Exact Betz actuator-disk power coefficient Cp(a) = 4a(1−a)² and megawatt output calculator across wind speeds and rotor diameters.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "US",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 824,
+      "slug": "battery-peukert-high-crate-capacity-sag",
+      "chunk": 73,
+      "section": "BK",
+      "section_name": "Heat Pumps, Batteries, Solar Geometry, Wind & Power Physics",
+      "title": "Peukert’s Law: Why Fast Discharge Shrinks Batteries",
+      "question": "If a lead-acid inverter battery is rated '100 Ah', why do you only get ~65 Ah when you draw it down hard in 1 hour?",
+      "hook": "Peukert’s law scales usable capacity as (I₀ / I)^(k−1)! Lead-acid (k ≈ 1.25) drops from 100 Ah",
+      "key_stat": "Peukert’s law scales usable capacity as (I₀ / I)^(k−1)! Lead-acid (k ≈ 1.25) drops from 100 Ah at 20-hr draw to just 47 Ah at 1-hr draw — while LiFePO₄ (k ≈ 1.03) keeps 91% of rated capacity!",
+      "blurb": "Compares effective Ah capacity and runtime under Peukert exponents for lead-acid, AGM, NMC, and LFP batteries across C-rates.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 825,
+      "slug": "ev-fast-charge-20-to-80-vs-100-taper-clock",
+      "chunk": 73,
+      "section": "BK",
+      "section_name": "Heat Pumps, Batteries, Solar Geometry, Wind & Power Physics",
+      "title": "EV Fast-Charging Taper: Why 80% → 100% Takes Forever",
+      "question": "Why does filling an EV from 10% → 80% take 20 minutes, while squeezing in that final 20% takes nearly as long again?",
+      "hook": "Above ~60–75% state-of-charge, constant-current (CC) switches to constant-voltage (CV) tapering",
+      "key_stat": "Above ~60–75% state-of-charge, constant-current (CC) switches to constant-voltage (CV) tapering to prevent lithium plating! Adding 10→80% (70 kWh) takes ~26 min on a 200 kW charger, while 80→100% (just 20 kWh!) takes ~24 min!",
+      "blurb": "Piecewise CC-CV EV charging curve simulator comparing minutes added, average kW, and road-trip km-per-minute-plugged strategy.",
+      "parent": "UrbanAVSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "CA"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 826,
+      "slug": "pumped-hydro-storage-head-volume-gwh-math",
+      "chunk": 73,
+      "section": "BK",
+      "section_name": "Heat Pumps, Batteries, Solar Geometry, Wind & Power Physics",
+      "title": "Pumped Hydro Math: How Big Is a 10 GWh Water Battery?",
+      "question": "If you lift 1 million cubic meters of water 300 meters uphill, how many homes' worth of electricity did you just store?",
+      "hook": "Gravitational storage is surprisingly dilute: 1 million m³ (400 Olympic pools!) lifted 300 m",
+      "key_stat": "Gravitational storage is surprisingly dilute: 1 million m³ (400 Olympic pools!) lifted 300 m holds only 0.69 GWh (at 85% efficiency) — meaning a 10 GWh grid battery needs 14.5 million m³ uphill, or 10× less water at 3× the head!",
+      "blurb": "Gravitational potential energy calculator converting reservoir volume (m³) and elevation head (m) into usable GWh and equivalent lithium megapacks.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "CA",
+        "EU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 827,
+      "slug": "sand-thermal-battery-energy-density-audit",
+      "chunk": 73,
+      "section": "BK",
+      "section_name": "Heat Pumps, Batteries, Solar Geometry, Wind & Power Physics",
+      "title": "Sand Thermal Batteries: Dirt Cheap Heat Storage?",
+      "question": "How many tons of blazing-hot 500 °C sand does it take to match the heat stored inside a single shipping container of water?",
+      "hook": "Dry sand holds c = 0.83 kJ/kg·K (5× less than water!), yet safely heats to 550 °C without",
+      "key_stat": "Dry sand holds c = 0.83 kJ/kg·K (5× less than water!), yet safely heats to 550 °C without boiling! Heating 100 tons across ΔT = 450 K stores 10.4 MWh_th — matching ~50 Tesla Powerwalls for a fraction of the material cost!",
+      "blurb": "Compares sensible heat capacity (m·c·ΔT) across sand, water, bricks, concrete, molten salt, and iron for grid and industrial thermal storage.",
+      "parent": "ManufacturingEnergy",
+      "places": [
+        "EU",
+        "CA",
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 828,
+      "slug": "power-factor-reactive-var-copper-loss-tax",
+      "chunk": 73,
+      "section": "BK",
+      "section_name": "Heat Pumps, Batteries, Solar Geometry, Wind & Power Physics",
+      "title": "Power Factor: Why 0.70 PF Doubles Grid Heat Loss",
+      "question": "If an induction motor runs at 0.70 power factor instead of 1.00, why does the wire feeding it burn over DOUBLE the copper heat?",
+      "hook": "Apparent current scales as I = P / (V·PF), so resistive copper loss I²R skyrockets as 1 / PF²!",
+      "key_stat": "Apparent current scales as I = P / (V·PF), so resistive copper loss I²R skyrockets as 1 / PF²! Dropping from PF = 1.0 → 0.70 boosts line current +43% and sends wire heat loss soaring +104%!",
+      "blurb": "AC power triangle calculator linking real power (kW), reactive power (kVAR), apparent power (kVA), and quadratic copper line loss (1/PF²).",
+      "parent": "GridAtlas",
+      "places": [
+        "IN",
+        "US",
+        "EU",
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 829,
+      "slug": "flywheel-kinetic-storage-rim-stress-limit",
+      "chunk": 73,
+      "section": "BK",
+      "section_name": "Heat Pumps, Batteries, Solar Geometry, Wind & Power Physics",
+      "title": "Flywheel Energy Limit: Why Carbon Fiber Beats Steel",
+      "question": "If steel is 4× heavier than carbon fiber, why does a carbon-fiber flywheel store 10× MORE energy per kilogram?",
+      "hook": "Rim hoop stress hits σ = ρ·v² — so maximum energy per kg equals E/m = K · (σ_max / ρ)! Heavy",
+      "key_stat": "Rim hoop stress hits σ = ρ·v² — so maximum energy per kg equals E/m = K · (σ_max / ρ)! Heavy steel rips itself apart near 100 Wh/kg, while light, ultra-strong carbon fiber spins faster to hit ~1,000+ Wh/kg theoretically!",
+      "blurb": "Compares tensile-strength-to-density (σ/ρ) specific energy ceilings across steel, titanium, aluminum, fiberglass, Kevlar, and carbon fiber flywheels.",
+      "parent": "ManufacturingEnergy",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 830,
+      "slug": "building-rvalue-insulation-diminishing-return",
+      "chunk": 73,
+      "section": "BK",
+      "section_name": "Heat Pumps, Batteries, Solar Geometry, Wind & Power Physics",
+      "title": "Insulation R-Value: The Steep Diminishing-Return Cliff",
+      "question": "Why does jumping from R-0 → R-10 cut 90% of wall heat loss — while spending twice as much going from R-30 → R-60 saves barely 1.6%?",
+      "hook": "Heat flux follows q = ΔT / R (hyperbolic!). Starting from bare wall (R-2), climbing to R-10",
+      "key_stat": "Heat flux follows q = ΔT / R (hyperbolic!). Starting from bare wall (R-2), climbing to R-10 slashes heat loss by 80%! Going from R-30 → R-60 saves only 1.7% of the original bare-wall loss!",
+      "blurb": "Hyperbolic thermal-resistance (1/R) heat-loss calculator showing why the first inches of attic insulation crush payback while ultra-thick layers plateau.",
+      "parent": "FacilityAtlas",
+      "places": [
+        "CA",
+        "US",
+        "EU",
+        "GLOBAL"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
       "tab_labels": [
         "Overview",
         "Calculator",

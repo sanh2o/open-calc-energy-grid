@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 826,
+    "slug": "pumped-hydro-storage-head-volume-gwh-math",
+    "title": "Pumped Hydro Math: How Big Is a 10 GWh Water Battery?",
+    "question": "If you lift 1 million cubic meters of water 300 meters uphill, how many homes' worth of electricity did you just store?",
+    "parent": "GridAtlas",
+    "section": "BK",
+    "section_name": "Heat Pumps, Batteries, Solar Geometry, Wind & Power Physics",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "CA",
+      "EU"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "sites": [
+    {
+      "name": "Small hill (1M m³, 100 m)",
+      "volM3": 1000000.0,
+      "headM": 100
+    },
+    {
+      "name": "Mid ridge (5M m³, 250 m)",
+      "volM3": 5000000.0,
+      "headM": 250
+    },
+    {
+      "name": "Alpine peak (5M m³, 600 m)",
+      "volM3": 5000000.0,
+      "headM": 600
+    },
+    {
+      "name": "Pinnapuram-scale (20M, 180 m)",
+      "volM3": 20000000.0,
+      "headM": 180
+    },
+    {
+      "name": "Bath County-like (30M, 380 m)",
+      "volM3": 30000000.0,
+      "headM": 380
+    },
+    {
+      "name": "Grand canyon (50M, 500 m)",
+      "volM3": 50000000.0,
+      "headM": 500
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+name,k,ah
+"Flooded lead-acid",1.28,100
+"AGM lead-acid",1.18,100
+"NiMH",1.1,100
+"Li-ion NMC",1.05,100
+"LiFePO₄ (LFP)",1.03,100
+"Ideal battery (k=1)",1,100

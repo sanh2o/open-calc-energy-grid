@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Betz Limit: Why No Wind Turbine Can Beat 59.3%</title>
+<meta name="description" content="Dial rotor diameter, wind speed, and axial induction factor (a)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #823 · Heat Pumps, Batteries, Solar Geometry, Wind &amp; Power Physics</div>
+  <h1>Dial rotor diameter, wind speed, and axial induction factor (a)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Rotor diameter (m) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="10" max="260" step="10" value="120"></div>
+<div class="ctl"><label>Wind speed (m/s) <span class="v" id="l-v"></span></label><input id="r-v" type="range" min="3" max="18" step="0.5" value="10"></div>
+<div class="ctl"><label>Slowdown factor (a) <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="0.05" max="0.90" step="0.02" value="0.33"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Turbine output (MW) across wind speeds (3 → 18 m/s cubic curve)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { BETZ_MAX, betzCp, windPowerKw } from './js/model.js';
+renderChrome({"brandMain": "Cp_max = 16/27", "brandSub": "Betz Limit 59.3%", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rd = document.getElementById('r-d'), rv = document.getElementById('r-v'), ra = document.getElementById('r-a');
+function render() {
+  const d = +rd.value, v = +rv.value, a = +ra.value;
+  const cp = betzCp(a), mw = windPowerKw(d, v, cp) / 1000;
+  document.getElementById('l-d').textContent = `${d} m`;
+  document.getElementById('l-v').textContent = `${v} m/s`;
+  document.getElementById('l-a').textContent = a.toFixed(2);
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.n(mw, 2)} MW</b><span>Power output</span></div><div class="kpi warn"><b>${fmt.pct(cp, 1)}</b><span>Cp = 4a(1−a)²</span></div><div class="kpi"><b>${fmt.pct(cp / BETZ_MAX, 0)}</b><span>% of Betz max</span></div><div class="kpi"><b>${fmt.n(windPowerKw(d, v, 1) / 1000, 1)} MW</b><span>Total wind flux</span></div>`;
+  document.getElementById('cc-note').textContent = `Doubling wind speed multiplies energy flux by 8× — which is why offshore wind farms hunt steady 10–12 m/s air!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(3, 18, 48, W - 24);
+  const mx = windPowerKw(d, 18, cp) / 1000 * 1.1;
+  const sy = scale(0, Math.max(0.5, mx), 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  let p = '';
+  for (let w = 3; w <= 18; w += 0.5) p += `${w === 3 ? 'M' : 'L'}${sx(w)},${sy(windPowerKw(d, w, cp) / 1000)}`;
+  svg('path', { d: p, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(v), cy: sy(mw), r: 6, fill: COL.terra }, g);
+  text(g, W / 2, 165, 'Wind speed (m/s)', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rd, rv, ra].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

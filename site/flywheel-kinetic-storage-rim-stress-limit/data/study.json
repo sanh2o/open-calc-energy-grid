@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "num": 829,
+    "slug": "flywheel-kinetic-storage-rim-stress-limit",
+    "title": "Flywheel Energy Limit: Why Carbon Fiber Beats Steel",
+    "question": "If steel is 4× heavier than carbon fiber, why does a carbon-fiber flywheel store 10× MORE energy per kilogram?",
+    "parent": "ManufacturingEnergy",
+    "section": "BK",
+    "section_name": "Heat Pumps, Batteries, Solar Geometry, Wind & Power Physics",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "materials": [
+    {
+      "name": "Cast iron",
+      "sigmaMpa": 200,
+      "rho": 7200,
+      "k": 0.5
+    },
+    {
+      "name": "Mild steel",
+      "sigmaMpa": 400,
+      "rho": 7850,
+      "k": 0.5
+    },
+    {
+      "name": "Maraging steel",
+      "sigmaMpa": 1800,
+      "rho": 8000,
+      "k": 0.5
+    },
+    {
+      "name": "Titanium (Ti-6Al-4V)",
+      "sigmaMpa": 950,
+      "rho": 4430,
+      "k": 0.5
+    },
+    {
+      "name": "E-glass fiber",
+      "sigmaMpa": 1500,
+      "rho": 2550,
+      "k": 0.5
+    },
+    {
+      "name": "Carbon fiber (T1000)",
+      "sigmaMpa": 3500,
+      "rho": 1600,
+      "k": 0.5
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 822,
+    "slug": "solar-panel-tilt-latitude-cosine-yield",
+    "title": "Solar Panel Tilt: Why Being Off 15° Barely Matters",
+    "question": "If you lay a solar panel flat instead of tilting it to your latitude, how much direct noon sunshine do you actually lose?",
+    "parent": "GridAtlas",
+    "section": "BK",
+    "section_name": "Heat Pumps, Batteries, Solar Geometry, Wind & Power Physics",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "CA",
+      "EU"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "cities": [
+    {
+      "name": "Singapore (1° N)",
+      "lat": 1
+    },
+    {
+      "name": "Mumbai (19° N)",
+      "lat": 19
+    },
+    {
+      "name": "Delhi (29° N)",
+      "lat": 29
+    },
+    {
+      "name": "Toronto (44° N)",
+      "lat": 44
+    },
+    {
+      "name": "Edmonton (53° N)",
+      "lat": 53
+    },
+    {
+      "name": "Oslo (60° N)",
+      "lat": 60
+    }
+  ]
+}

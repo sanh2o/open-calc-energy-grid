@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Power Factor: Why 0.70 PF Doubles Grid Heat Loss</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #828</div>
+  <h1>How Power Factor: Why 0.70 PF Doubles Grid Heat Loss is computed</h1>
+  <p class="thesis">AC sinusoidal power triangle (S² = P² + Q², PF = P/S) and reactive capacitor compensation Q_c = P·(tan φ₁ − tan φ₂).</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">kVA = kW / PF &nbsp;|&nbsp; kVAR = √(kVA² − kW²)<br>Loss_rel = 1 / PF² &nbsp;|&nbsp; Q_cap = kW·(tan φ₁ − tan φ₂)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>IEEE Std 141 (Red Book) — Industrial Power Systems:</strong> Standard power-factor correction and capacitor bank sizing equations.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Assumes pure sinusoidal waveforms; non-linear VFD/LED harmonics add distortion power factor not fixed by plain capacitors.</li><li>Over-correcting past unity (leading PF) can cause dangerous voltage rise on lightly loaded feeders.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Loss ∝ 1 / PF²", "brandSub": "Power Factor Tax", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

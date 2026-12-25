@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 823,
+    "slug": "wind-turbine-betz-limit-59-percent-wall",
+    "title": "Betz Limit: Why No Wind Turbine Can Beat 59.3%",
+    "question": "Why can’t even a magically frictionless wind turbine capture 100% of the energy in the breeze flowing through its blades?",
+    "parent": "GridAtlas",
+    "section": "BK",
+    "section_name": "Heat Pumps, Batteries, Solar Geometry, Wind & Power Physics",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "turbines": [
+    {
+      "name": "Rooftop micro (2 m)",
+      "diam": 2,
+      "wind": 8,
+      "cp": 0.3
+    },
+    {
+      "name": "Farm turbine (15 m)",
+      "diam": 15,
+      "wind": 8,
+      "cp": 0.4
+    },
+    {
+      "name": "Older onshore (80 m)",
+      "diam": 80,
+      "wind": 10,
+      "cp": 0.45
+    },
+    {
+      "name": "Modern onshore (130 m)",
+      "diam": 130,
+      "wind": 10,
+      "cp": 0.48
+    },
+    {
+      "name": "Offshore giant (220 m)",
+      "diam": 220,
+      "wind": 11,
+      "cp": 0.5
+    },
+    {
+      "name": "Betz ceiling (220 m)",
+      "diam": 220,
+      "wind": 11,
+      "cp": 0.5925925925925926
+    }
+  ]
+}

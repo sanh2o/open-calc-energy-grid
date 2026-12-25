@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 824,
+    "slug": "battery-peukert-high-crate-capacity-sag",
+    "title": "Peukert’s Law: Why Fast Discharge Shrinks Batteries",
+    "question": "If a lead-acid inverter battery is rated '100 Ah', why do you only get ~65 Ah when you draw it down hard in 1 hour?",
+    "parent": "GridAtlas",
+    "section": "BK",
+    "section_name": "Heat Pumps, Batteries, Solar Geometry, Wind & Power Physics",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "chemistries": [
+    {
+      "name": "Flooded lead-acid",
+      "k": 1.28,
+      "ah": 100
+    },
+    {
+      "name": "AGM lead-acid",
+      "k": 1.18,
+      "ah": 100
+    },
+    {
+      "name": "NiMH",
+      "k": 1.1,
+      "ah": 100
+    },
+    {
+      "name": "Li-ion NMC",
+      "k": 1.05,
+      "ah": 100
+    },
+    {
+      "name": "LiFePO₄ (LFP)",
+      "k": 1.03,
+      "ah": 100
+    },
+    {
+      "name": "Ideal battery (k=1)",
+      "k": 1.0,
+      "ah": 100
+    }
+  ]
+}

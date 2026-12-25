@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 830,
+    "slug": "building-rvalue-insulation-diminishing-return",
+    "title": "Insulation R-Value: The Steep Diminishing-Return Cliff",
+    "question": "Why does jumping from R-0 → R-10 cut 90% of wall heat loss — while spending twice as much going from R-30 → R-60 saves barely 1.6%?",
+    "parent": "FacilityAtlas",
+    "section": "BK",
+    "section_name": "Heat Pumps, Batteries, Solar Geometry, Wind & Power Physics",
+    "places": [
+      "CA",
+      "US",
+      "EU",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "levels": [
+    {
+      "name": "Uninsulated (R-2)",
+      "r": 2
+    },
+    {
+      "name": "Old 1950s (R-5)",
+      "r": 5
+    },
+    {
+      "name": "Basic fill (R-10)",
+      "r": 10
+    },
+    {
+      "name": "2×4 wall (R-15)",
+      "r": 15
+    },
+    {
+      "name": "Modern wall (R-25)",
+      "r": 25
+    },
+    {
+      "name": "Passive attic (R-60)",
+      "r": 60
+    }
+  ]
+}

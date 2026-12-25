@@ -1,0 +1,7 @@
+name,diam,wind,cp
+"Rooftop micro (2 m)",2,8,0.3
+"Farm turbine (15 m)",15,8,0.4
+"Older onshore (80 m)",80,10,0.45
+"Modern onshore (130 m)",130,10,0.48
+"Offshore giant (220 m)",220,11,0.5
+"Betz ceiling (220 m)",220,11,0.5925925925925926

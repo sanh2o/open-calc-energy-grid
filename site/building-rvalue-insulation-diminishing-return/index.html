@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Insulation R-Value: The Steep Diminishing-Return Cliff</title>
+<meta name="description" content="Why does jumping from R-0 → R-10 cut 90% of wall heat loss — while spending twice as much going from R-30 → R-60 saves barely 1.6%?">
+<meta property="og:title" content="Insulation R-Value: The Steep Diminishing-Return Cliff">
+<meta property="og:description" content="Why does jumping from R-0 → R-10 cut 90% of wall heat loss — while spending twice as much going from R-30 → R-60 saves barely 1.6%?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #830 · Heat Pumps, Batteries, Solar Geometry, Wind &amp; Power Physics · FacilityAtlas · CA · US · EU · GLOBAL</div>
+  <h1>Why does jumping from R-0 → R-10 cut 90% of wall heat loss — while spending twice as much going from R-30 → R-60 saves barely 1.6%?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Remaining heat loss (% of bare R-2 wall) — classic 1/R diminishing-return hyperbola</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Adding insulation also cuts thermal mass swings, yet the absolute watt savings plummet after ~R-15–R-30.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Heat-loss share and watts through 100 m² roof at ΔT = 25 °C</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>This is the textbook 'weakest-link' trap in building retrofits: wrapping a leaky house in R-60 attic foam while ignoring single-pane windows and rim-joist drafts leaves huge parallel heat paths wide open!</p><p>Notice that doubling R from any value always cuts the <em>remaining</em> loss by 50% — so each dollar buys less absolute heat saved.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>First 10 points of R-value kill <strong>80% of heat loss</strong>; don't ignore bare spots for mega-thick walls.</li><li>After R-30, <strong>air sealing and windows</strong> usually beat adding another layer of foam.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { heatLossPct, heatSavedPct, heatWatts } from './js/model.js';
+renderChrome({"brandMain": "q = ΔT / R", "brandSub": "R-Value Cliff", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const s2to10 = heatSavedPct(2, 10), s30to60 = heatSavedPct(30, 60);
+document.getElementById('thesis').innerHTML = `From bare <strong>R-2 → R-10</strong> eliminates <strong>${fmt.pct(s2to10, 0)}</strong> of original heat loss! Doubling from <strong>R-30 → R-60</strong> saves just <strong>${fmt.pct(s30to60, 1)}</strong> of that original bare wall!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.pct(s2to10, 0)}</b><span>Saved R-2 → R-10</span></div><div class="kpi warn"><b>${fmt.pct(heatSavedPct(10, 20), 0)}</b><span>Saved R-10 → R-20</span></div><div class="kpi bad"><b>${fmt.pct(s30to60, 1)}</b><span>Saved R-30 → R-60</span></div><div class="kpi"><b>1 / R</b><span>Hyperbolic law</span></div>`;
+const W = 680, H = 220, sy = scale(0, 1.08, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.levels.forEach((lv, i) => {
+  const f = heatLossPct(lv.r, 2), x = 58 + i * 100;
+  svg('rect', { x, y: sy(f), width: 48, height: Math.max(2, 180 - sy(f)), rx: 3, fill: f > 0.35 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, `R-${lv.r}`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 24, sy(f) - 5, fmt.pct(f, 0), { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Level</th><th class="n">R-Value</th><th class="n">Loss vs R-2</th><th class="n">Saved vs R-2</th><th class="n">Watts (100 m², 25 K)</th></tr></thead><tbody>` + data.levels.map(lv => `<tr><td>${lv.name}</td><td class="n">R-${lv.r}</td><td class="n">${fmt.pct(heatLossPct(lv.r, 2), 1)}</td><td class="n">${fmt.pct(1 - heatLossPct(lv.r, 2), 1)}</td><td class="n">${Math.round(heatWatts(100, 25, lv.r))} W</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

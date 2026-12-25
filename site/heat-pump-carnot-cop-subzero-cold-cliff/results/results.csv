@@ -1,0 +1,7 @@
+name,tOut
+"Mild spring (+10 °C)",10
+"Crisp autumn (+5 °C)",5
+"Freezing (0 °C)",0
+"Cold snap (−10 °C)",-10
+"Prairie winter (−20 °C)",-20
+"Deep freeze (−30 °C)",-30

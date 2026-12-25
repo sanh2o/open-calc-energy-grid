@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Flywheel Energy Limit: Why Carbon Fiber Beats Steel</title>
+<meta name="description" content="If steel is 4× heavier than carbon fiber, why does a carbon-fiber flywheel store 10× MORE energy per kilogram?">
+<meta property="og:title" content="Flywheel Energy Limit: Why Carbon Fiber Beats Steel">
+<meta property="og:description" content="If steel is 4× heavier than carbon fiber, why does a carbon-fiber flywheel store 10× MORE energy per kilogram?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #829 · Heat Pumps, Batteries, Solar Geometry, Wind &amp; Power Physics · ManufacturingEnergy · GLOBAL · US · EU</div>
+  <h1>If steel is 4× heavier than carbon fiber, why does a carbon-fiber flywheel store 10× MORE energy per kilogram?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Theoretical rim-burst specific energy (Wh/kg, shape factor K = 0.5) — safety margin cuts usable ~3–4×</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">High tensile strength divided by low density (σ/ρ) lets composites spin past Mach 4 inside vacuum cans!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Burst limit specific energy and rim speed across 6 materials</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Intuition shouts 'heavy spinning wheel = more energy', yet self-centrifugal force scales with <strong>density too</strong> — canceling mass out completely and leaving pure strength-to-weight (σ/ρ)!</p><p>That's why modern grid frequency flywheels (like Beacon Power) use carbon-fiber rims spinning at 16,000+ RPM inside vacuum cylinders.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Density cancels inside burst stress — <strong>light + strong beats heavy every time</strong>!</li><li>Real safe flywheel systems divide theoretical burst density by <strong>~3–4×</strong> (plus vacuum casing mass).</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { flywheelWhKg, maxTipSpeedMs } from './js/model.js';
+renderChrome({"brandMain": "E/m = K·(σ / ρ)", "brandSub": "Flywheel Limit", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const steel = flywheelWhKg(400, 7850), cf = flywheelWhKg(3500, 1600);
+document.getElementById('thesis').innerHTML = `Strength-to-weight rules spinning storage! <strong>Mild steel</strong> bursts near <strong>${fmt.n(steel, 0)} Wh/kg</strong>, while <strong>carbon fiber</strong> reaches <strong>${fmt.n(cf, 0)} Wh/kg</strong> theoretical — <strong>${fmt.n(cf / steel, 0)}× higher!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${Math.round(cf)} Wh/kg</b><span>Carbon fiber (burst)</span></div><div class="kpi bad"><b>${Math.round(steel)} Wh/kg</b><span>Mild steel (burst)</span></div><div class="kpi warn"><b>${Math.round(maxTipSpeedMs(3500, 1600))} m/s</b><span>Carbon max rim speed</span></div><div class="kpi"><b>~30 Wh/kg</b><span>Real steel safe pack</span></div>`;
+const W = 680, H = 220, sy = scale(0, 340, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.materials.forEach((m, i) => {
+  const e = flywheelWhKg(m.sigmaMpa, m.rho, m.k), x = 58 + i * 100;
+  svg('rect', { x, y: sy(e), width: 48, height: Math.max(2, 180 - sy(e)), rx: 3, fill: e > 100 ? COL.teal : COL.ochre }, g);
+  text(g, x + 24, 198, m.name.split(' (')[0].slice(0, 11), { 'text-anchor': 'middle', 'font-size': 9 });
+  text(g, x + 24, sy(e) - 5, `${Math.round(e)}`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Material</th><th class="n">σ (MPa)</th><th class="n">ρ (kg/m³)</th><th class="n">Tip Speed</th><th class="n">Wh/kg Burst</th><th class="n">Safe (SF=3)</th></tr></thead><tbody>` + data.materials.map(m => {
+  const e = flywheelWhKg(m.sigmaMpa, m.rho, m.k);
+  return `<tr><td>${m.name}</td><td class="n">${m.sigmaMpa}</td><td class="n">${m.rho}</td><td class="n">${Math.round(maxTipSpeedMs(m.sigmaMpa, m.rho))} m/s</td><td class="n">${fmt.n(e, 1)}</td><td class="n">${fmt.n(e / 3, 1)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

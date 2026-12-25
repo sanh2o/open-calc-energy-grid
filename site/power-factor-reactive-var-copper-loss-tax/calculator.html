@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Power Factor: Why 0.70 PF Doubles Grid Heat Loss</title>
+<meta name="description" content="Dial real factory load (kW) and power factor to size correction capacitors">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #828 · Heat Pumps, Batteries, Solar Geometry, Wind &amp; Power Physics</div>
+  <h1>Dial real factory load (kW) and power factor to size correction capacitors</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Real load (kW) <span class="v" id="l-kw"></span></label><input id="r-kw" type="range" min="20" max="500" step="10" value="100"></div>
+<div class="ctl"><label>Current power factor <span class="v" id="l-pf"></span></label><input id="r-pf" type="range" min="0.45" max="1.00" step="0.01" value="0.72"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Line I²R copper heat-loss multiplier (1 / PF²) vs. power factor</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { powerTriangle, capKvarNeeded } from './js/model.js';
+renderChrome({"brandMain": "Loss ∝ 1 / PF²", "brandSub": "Power Factor Tax", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rkw = document.getElementById('r-kw'), rpf = document.getElementById('r-pf');
+function render() {
+  const kw = +rkw.value, pf = +rpf.value;
+  const t = powerTriangle(kw, pf), cap = capKvarNeeded(kw, pf, 0.95);
+  document.getElementById('l-kw').textContent = `${kw} kW`;
+  document.getElementById('l-pf').textContent = pf.toFixed(2);
+  document.getElementById('ck').innerHTML = `<div class="kpi ${t.lossMult > 1.8 ? 'bad' : 'good'}"><b>${t.lossMult.toFixed(2)}×</b><span>Copper loss mult</span></div><div class="kpi warn"><b>${fmt.n(t.kva, 0)} kVA</b><span>Apparent demand</span></div><div class="kpi"><b>${fmt.n(t.kvar, 0)} kVAR</b><span>Reactive power</span></div><div class="kpi good"><b>${fmt.n(cap, 0)} kVAR</b><span>Cap bank → 0.95</span></div>`;
+  document.getElementById('cc-note').textContent = cap > 0 ? `Adding ${Math.round(cap)} kVAR of capacitors cuts cable heat loss by ${((1 - (pf / 0.95) ** 2) * 100).toFixed(0)}% immediately!` : 'Already at or above 0.95 PF target — utilities waive PF penalties.';
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(0.45, 1.0, 48, W - 24), sy = scale(0, 5.2, 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  let d = '';
+  for (let p = 0.45; p <= 1.001; p += 0.02) d += `${p === 0.45 ? 'M' : 'L'}${sx(p)},${sy(powerTriangle(kw, p).lossMult)}`;
+  svg('path', { d, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(pf), cy: sy(t.lossMult), r: 6, fill: COL.terra }, g);
+  text(g, W / 2, 165, 'Power factor (0.45 lagging → 1.00 unity)', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rkw, rpf].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>
