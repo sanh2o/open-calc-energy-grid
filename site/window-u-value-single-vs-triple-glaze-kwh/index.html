@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Single vs. Triple Glazing: How Much Heat Escapes Through Glass?</title>
+<meta name="description" content="Per square meter of window on a freezing winter night, how many watts vanish straight through old single glass vs. modern triple-pane low-E?">
+<meta property="og:title" content="Single vs. Triple Glazing: How Much Heat Escapes Through Glass?">
+<meta property="og:description" content="Per square meter of window on a freezing winter night, how many watts vanish straight through old single glass vs. modern triple-pane low-E?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1024 · Grid Physics, Electrochemistry, Wind &amp; Thermal Systems II · FacilityAtlas · GLOBAL · EU · US · CA</div>
+  <h1>Per square meter of window on a freezing winter night, how many watts vanish straight through old single glass vs. modern triple-pane low-E?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Annual winter heat loss (kWh/m²) in a cold climate (HDD = 3,000 K·days)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Upgrading 20 m² of single glass to triple low-E saves ~7,200 kWh every single winter!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">U-value, R-value (SI), loss @ΔT=25 K, and annual kWh/m² (HDD = 3,000)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Insulated glass units combine three quiet physics tricks at once: still argon gas kills convection, metallic low-E film blocks infrared radiation, and warm-edge spacers stop frame bridging!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>Single glass (U=5.8)</strong> loses <strong>418 kWh/m²</strong> per cold winter.</li><li><strong>Triple low-E (U=0.8)</strong> slashes loss <strong>7.25×</strong> to <strong>58 kWh/m²</strong>.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { heatLossWatts, seasonalLossKwh } from './js/model.js';
+renderChrome({"brandMain": "Q = U · A · ΔT", "brandSub": "Window U-Value", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const sKwh = seasonalLossKwh(5.8, 1, 3000), tKwh = seasonalLossKwh(0.8, 1, 3000);
+document.getElementById('thesis').innerHTML = `Every square meter of old <strong>single-pane glass (U = 5.8)</strong> dumps <strong>${sKwh.toFixed(0)} kWh</strong> every winter (HDD = 3,000) — nearly <strong>30× worse than an insulated wall!</strong> Upgrading to <strong>triple low-E (U = 0.8)</strong> slashes loss <strong>${(sKwh/tKwh).toFixed(1)}×</strong> to <strong>${tKwh.toFixed(0)} kWh/m²</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${sKwh.toFixed(0)} kWh/m²</b><span>Single pane / yr</span></div><div class="kpi warn"><b>${seasonalLossKwh(2.8,1,3000).toFixed(0)} kWh/m²</b><span>Double air / yr</span></div><div class="kpi good"><b>${tKwh.toFixed(0)} kWh/m²</b><span>Triple low-E</span></div><div class="kpi good"><b>${(5.8/0.8).toFixed(1)}×</b><span>Savings ratio</span></div>`;
+const W = 680, H = 220, sy = scale(0, 450, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.windows.forEach((w, i) => {
+  const kwh = seasonalLossKwh(w.u, 1, 3000), x = 52 + i * 102;
+  svg('rect', { x, y: sy(kwh), width: 46, height: Math.max(2, 180 - sy(kwh)), rx: 3, fill: w.u > 2 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, w.name.split(' ')[0], { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(kwh) - 5, `${kwh.toFixed(0)}`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Glazing</th><th class="n">U (W/m²·K)</th><th class="n">W/m² @25K</th><th class="n">kWh/m²·yr</th><th>Era</th></tr></thead><tbody>` + data.windows.map(w => `<tr><td>${w.name}</td><td class="n">${w.u.toFixed(1)}</td><td class="n">${heatLossWatts(w.u,1,25).toFixed(0)}</td><td class="n">${seasonalLossKwh(w.u,1,3000).toFixed(0)}</td><td>${w.note}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Green Hydrogen Round-Trip: Multiplying 4 Steps to ~30%</title>
+<meta name="description" content="Why does green hydrogen lose over 65% of clean electricity before it comes back out as power — vs. ~15% for a lithium battery?">
+<meta property="og:title" content="Green Hydrogen Round-Trip: Multiplying 4 Steps to ~30%">
+<meta property="og:description" content="Why does green hydrogen lose over 65% of clean electricity before it comes back out as power — vs. ~15% for a lithium battery?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1023 · Grid Physics, Electrochemistry, Wind &amp; Thermal Systems II · GridAtlas · GLOBAL · EU · AU · IN</div>
+  <h1>Why does green hydrogen lose over 65% of clean electricity before it comes back out as power — vs. ~15% for a lithium battery?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>End-to-end electricity round-trip efficiency (%) across 5 pathways</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Multiplicative losses make batteries dominant for short storage; hydrogen targets steel, ammonia, and shipping.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Round-trip efficiency and kWh of clean power needed per 1 kWh delivered</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Multiplication is unforgiving: every step looks 'pretty good' (70%, 88%, 95%, 55%) until you multiply them together and two-thirds of your wind farm vanishes into warm air!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>70% × 88% × 95% × 55% = 32.2%</strong> — needing <strong>3.1×</strong> more generation.</li><li><strong>Li-ion BESS (~85%)</strong> dominates daily grid shifting.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { chainEfficiency, inputPerOutputKwh } from './js/model.js';
+renderChrome({"brandMain": "η = η₁·η₂·η₃·η₄", "brandSub": "H₂ Chain Loss", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const bEff = chainEfficiency([0.95,0.96,0.98,0.95]), hEff = chainEfficiency([0.70,0.88,0.95,0.55]);
+document.getElementById('thesis').innerHTML = `Direct <strong>Li-ion storage</strong> returns <strong>${fmt.pct(bEff,1)}</strong> of clean electricity. Converting power into compressed <strong>hydrogen and back</strong> multiplies four modest losses into just <strong>${fmt.pct(hEff,1)}</strong> — needing <strong>${inputPerOutputKwh([0.70,0.88,0.95,0.55]).toFixed(1)}× more wind turbines!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.pct(bEff,1)}</b><span>Li-ion BESS</span></div><div class="kpi good"><b>${fmt.pct(chainEfficiency([0.89,0.99,0.99,0.90]),1)}</b><span>Pumped hydro</span></div><div class="kpi warn"><b>${fmt.pct(hEff,1)}</b><span>Compressed H₂</span></div><div class="kpi bad"><b>${fmt.pct(chainEfficiency([0.70,0.80,0.95,0.35]),1)}</b><span>E-fuel engine</span></div>`;
+const W = 680, H = 220, sy = scale(0, 1, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.chains.forEach((ch, i) => {
+  const eff = chainEfficiency(ch.steps), x = 60 + i * 120;
+  svg('rect', { x, y: sy(eff), width: 52, height: Math.max(2, 180 - sy(eff)), rx: 3, fill: eff > 0.6 ? COL.teal : COL.terra }, g);
+  text(g, x + 26, 198, ch.name.split(' ')[0], { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 26, sy(eff) - 5, fmt.pct(eff, 0), { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Pathway</th><th class="n">Round-trip %</th><th class="n">kWh in / 1 out</th><th class="n">Wasted %</th></tr></thead><tbody>` + data.chains.map(ch => {
+  const e = chainEfficiency(ch.steps);
+  return `<tr><td>${ch.name}</td><td class="n">${fmt.pct(e,1)}</td><td class="n">${inputPerOutputKwh(ch.steps).toFixed(2)}×</td><td class="n">${fmt.pct(1-e,1)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

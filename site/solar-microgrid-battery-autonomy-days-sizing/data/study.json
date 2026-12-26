@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1027,
+    "slug": "solar-microgrid-battery-autonomy-days-sizing",
+    "title": "Off-Grid Solar Batteries: Why 3 Cloudy Days Quadruple Storage Cost",
+    "question": "If a remote clinic uses 10 kWh/day, how big a battery bank does it actually need to survive 3 monsoon or cloudy days?",
+    "parent": "GridAtlas",
+    "section": "CE",
+    "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems II",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "KE",
+      "NG"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "setups": [
+    {
+      "name": "Overnight only (0.5d LFP)",
+      "days": 0.5,
+      "dod": 0.85,
+      "eff": 0.92
+    },
+    {
+      "name": "1 cloudy day (LFP)",
+      "days": 1.0,
+      "dod": 0.85,
+      "eff": 0.92
+    },
+    {
+      "name": "2 cloudy days (LFP)",
+      "days": 2.0,
+      "dod": 0.85,
+      "eff": 0.92
+    },
+    {
+      "name": "3 cloudy days (LFP)",
+      "days": 3.0,
+      "dod": 0.85,
+      "eff": 0.92
+    },
+    {
+      "name": "5 monsoon days (LFP)",
+      "days": 5.0,
+      "dod": 0.85,
+      "eff": 0.92
+    },
+    {
+      "name": "3 days (lead-acid 50%)",
+      "days": 3.0,
+      "dod": 0.5,
+      "eff": 0.88
+    }
+  ]
+}

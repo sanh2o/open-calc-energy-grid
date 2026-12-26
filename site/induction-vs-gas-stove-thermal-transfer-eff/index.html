@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Induction vs. Gas vs. Coil: How Much Cooking Heat Actually Hits the Pot?</title>
+<meta name="description" content="To boil 1 liter of room-temperature water, how much energy goes into the water vs. heating your kitchen walls?">
+<meta property="og:title" content="Induction vs. Gas vs. Coil: How Much Cooking Heat Actually Hits the Pot?">
+<meta property="og:description" content="To boil 1 liter of room-temperature water, how much energy goes into the water vs. heating your kitchen walls?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1026 · Grid Physics, Electrochemistry, Wind &amp; Thermal Systems II · GridAtlas · GLOBAL · IN · US · EU</div>
+  <h1>To boil 1 liter of room-temperature water, how much energy goes into the water vs. heating your kitchen walls?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Total energy consumed (kWh) to boil 1 L of water (20°C → 100°C)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Exact thermodynamic minimum = 0.093 kWh; everything above leaks straight into kitchen air!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Efficiency, input kWh, waste kWh, and boil time for 1 L water</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>That 0.12 efficiency on an open 3-stone wood fire is a quiet human tragedy: families collect nearly 8× more firewood than the cooking pot ever receives — while breathing the wasted smoke!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>Induction (85%)</strong> boils 2.2× faster than <strong>gas (38%)</strong> at equal kW.</li><li><strong>3-stone wood fires (12%)</strong> waste <strong>88%</strong> of fuel energy.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { usefulBoilKwh, stoveInputKwh, boilTimeSec } from './js/model.js';
+renderChrome({"brandMain": "t = m·c·ΔT / (P·η)", "brandSub": "Stove Efficiency", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const gIn = stoveInputKwh(1, 0.38), iIn = stoveInputKwh(1, 0.85), iSec = boilTimeSec(1, 3.0, 0.85), gSec = boilTimeSec(1, 3.0, 0.38);
+document.getElementById('thesis').innerHTML = `Boiling 1 L of water requires exact <strong>0.093 kWh</strong> inside the water. On equal <strong>3 kW burners</strong>, <strong>induction (85%)</strong> boils it in <strong>${iSec.toFixed(0)} s</strong> (<strong>${iIn.toFixed(2)} kWh</strong>). <strong>Gas (38%)</strong> takes <strong>${gSec.toFixed(0)} s</strong> and dumps <strong>${(gIn-0.093).toFixed(2)} kWh</strong> of stray heat into your kitchen!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${iSec.toFixed(0)} s</b><span>Induction (3 kW)</span></div><div class="kpi bad"><b>${gSec.toFixed(0)} s</b><span>Gas flame (3 kW)</span></div><div class="kpi good"><b>${iIn.toFixed(3)} kWh</b><span>Induction used</span></div><div class="kpi bad"><b>${stoveInputKwh(1,0.12).toFixed(2)} kWh</b><span>3-stone fire</span></div>`;
+const W = 680, H = 220, sy = scale(0, 0.85, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.stoves.forEach((st, i) => {
+  const k = stoveInputKwh(1, st.eff), x = 52 + i * 102;
+  svg('rect', { x, y: sy(k), width: 46, height: Math.max(2, 180 - sy(k)), rx: 3, fill: st.eff < 0.5 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, st.name.split(' ')[0], { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(k) - 5, `${k.toFixed(2)}`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Stove</th><th class="n">Eff %</th><th class="n">kWh in (1L)</th><th class="n">Waste kWh</th><th class="n">Boil time</th></tr></thead><tbody>` + data.stoves.map(st => {
+  const k = stoveInputKwh(1,st.eff);
+  return `<tr><td>${st.name}</td><td class="n">${fmt.pct(st.eff,0)}</td><td class="n">${k.toFixed(3)}</td><td class="n">${(k-usefulBoilKwh(1)).toFixed(3)}</td><td class="n">${boilTimeSec(1,st.powerKw,st.eff).toFixed(0)} s</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

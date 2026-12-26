@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1028,
+    "slug": "supercapacitor-vs-li-ion-energy-power-ragone",
+    "title": "Supercapacitor vs. Li-Ion vs. Diesel: The Ragone Characteristic Time",
+    "question": "Why can a supercapacitor charge in 3 seconds and survive 1 million cycles — yet still never replace a car battery?",
+    "parent": "GridAtlas",
+    "section": "CE",
+    "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems II",
+    "places": [
+      "GLOBAL",
+      "US",
+      "CN",
+      "EU"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "techs": [
+    {
+      "name": "Supercapacitor",
+      "whKg": 6,
+      "wKg": 10000,
+      "cycles": 1000000
+    },
+    {
+      "name": "Lead-acid battery",
+      "whKg": 35,
+      "wKg": 180,
+      "cycles": 500
+    },
+    {
+      "name": "LFP Li-ion cell",
+      "whKg": 170,
+      "wKg": 500,
+      "cycles": 4000
+    },
+    {
+      "name": "NMC Li-ion cell",
+      "whKg": 260,
+      "wKg": 700,
+      "cycles": 1500
+    },
+    {
+      "name": "H₂ tank (LHV)",
+      "whKg": 33300,
+      "wKg": 500,
+      "cycles": 50000
+    },
+    {
+      "name": "Diesel fuel",
+      "whKg": 12700,
+      "wKg": 400,
+      "cycles": 1
+    }
+  ]
+}

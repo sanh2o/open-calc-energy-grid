@@ -1,0 +1,7 @@
+name,days,dod,eff
+"Overnight only (0.5d LFP)",0.5,0.85,0.92
+"1 cloudy day (LFP)",1,0.85,0.92
+"2 cloudy days (LFP)",2,0.85,0.92
+"3 cloudy days (LFP)",3,0.85,0.92
+"5 monsoon days (LFP)",5,0.85,0.92
+"3 days (lead-acid 50%)",3,0.5,0.88

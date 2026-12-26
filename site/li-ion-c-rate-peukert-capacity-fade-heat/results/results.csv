@@ -1,0 +1,7 @@
+name,cRate,note
+"0.25C (4 hr slow)",0.25,"Home Level 2"
+"0.5C (2 hr)",0.5,"Grid BESS"
+"1.0C (1 hr)",1,"Standard fast"
+"2.0C (30 min)",2,"Highway DC"
+"3.0C (20 min)",3,"Ultra-fast"
+"4.0C (15 min)",4,"800V race peak"

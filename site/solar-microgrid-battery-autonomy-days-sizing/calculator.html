@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Off-Grid Solar Batteries: Why 3 Cloudy Days Quadruple Storage Cost</title>
+<meta name="description" content="Size an off-grid solar + battery system for any daily load">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1027 · Grid Physics, Electrochemistry, Wind &amp; Thermal Systems II</div>
+  <h1>Size an off-grid solar + battery system for any daily load</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Daily load (kWh/day) <span class="v" id="l-l"></span></label><input id="r-l" type="range" min="2" max="50" step="2" value="10"></div>
+<div class="ctl"><label>Autonomy days <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="0.5" max="6" step="0.5" value="3"></div>
+<div class="ctl"><label>Peak sun hours/day <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="2.5" max="6.5" step="0.5" value="4.5"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Battery size required: LFP (85% DoD, teal) vs. Lead-Acid (50% DoD, terracotta)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { batterySizeKwh, solarArrayKw } from './js/model.js';
+renderChrome({"brandMain": "C_bat = E·D / (DoD·η)", "brandSub": "Microgrid Sizing", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rl=document.getElementById('r-l'), rd=document.getElementById('r-d'), rs=document.getElementById('r-s');
+function render() {
+  const l=+rl.value, d=+rd.value, s=+rs.value;
+  const lfp=batterySizeKwh(l,d,0.85,0.92), pb=batterySizeKwh(l,d,0.50,0.88), pv=solarArrayKw(l,s,0.78);
+  document.getElementById('l-l').textContent=`${l} kWh/d`; document.getElementById('l-d').textContent=`${d} days`; document.getElementById('l-s').textContent=`${s} PSH`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${lfp.toFixed(1)} kWh</b><span>LFP bank</span></div><div class="kpi bad"><b>${pb.toFixed(1)} kWh</b><span>Lead-acid bank</span></div><div class="kpi warn"><b>${pv.toFixed(1)} kWp</b><span>Solar panels</span></div><div class="kpi"><b>${(pb/lfp).toFixed(2)}×</b><span>Pb / LFP size</span></div>`;
+  document.getElementById('cc-note').textContent = `A tiny backup diesel generator for the rarest 5-day storm often saves 50%+ of total battery capital cost!`;
+  const host=clear(document.getElementById('cc')), W=560, H=160, sx=scale(0,Math.max(40,pb*1.1),110,W-30);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  [['LFP (85%)',lfp,COL.teal],['Lead-acid (50%)',pb,COL.terra]].forEach(([nm,val,col],i)=>{
+    const y=38+i*50;
+    svg('rect',{x:110,y,width:Math.max(3,sx(val)-110),height:28,rx:3,fill:col},g);
+    text(g,102,y+19,nm,{'text-anchor':'end','font-size':11});
+    text(g,sx(val)+6,y+19,`${val.toFixed(1)} kWh`,{'font-size':10});
+  });
+}
+[rl,rd,rs].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

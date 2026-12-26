@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Green Hydrogen Round-Trip: Multiplying 4 Steps to ~30%</title>
+<meta name="description" content="Tune each step of a green hydrogen electricity loop">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1023 · Grid Physics, Electrochemistry, Wind &amp; Thermal Systems II</div>
+  <h1>Tune each step of a green hydrogen electricity loop</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Electrolyzer η (%) <span class="v" id="l-e"></span></label><input id="r-e" type="range" min="55" max="85" step="1" value="70"></div>
+<div class="ctl"><label>Compression / storage η (%) <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="65" max="96" step="1" value="85"></div>
+<div class="ctl"><label>Fuel cell η (%) <span class="v" id="l-f"></span></label><input id="r-f" type="range" min="40" max="70" step="1" value="55"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Remaining energy cascade from 100 kWh clean electricity</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { chainEfficiency, inputPerOutputKwh } from './js/model.js';
+renderChrome({"brandMain": "η = η₁·η₂·η₃·η₄", "brandSub": "H₂ Chain Loss", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const re=document.getElementById('r-e'), rc=document.getElementById('r-c'), rf=document.getElementById('r-f');
+function render() {
+  const e=+re.value/100, c=+rc.value/100, f=+rf.value/100;
+  const s1=100*e, s2=s1*c, s3=s2*f;
+  document.getElementById('l-e').textContent=`${re.value}%`; document.getElementById('l-c').textContent=`${rc.value}%`; document.getElementById('l-f').textContent=`${rf.value}%`;
+  document.getElementById('ck').innerHTML = `<div class="kpi bad"><b>${s3.toFixed(1)}%</b><span>Round-trip</span></div><div class="kpi warn"><b>${(100/Math.max(1,s3)).toFixed(2)}×</b><span>Turbines needed</span></div><div class="kpi"><b>${(100-s3).toFixed(1)} kWh</b><span>Lost as heat</span></div><div class="kpi good"><b>85%</b><span>Battery ref.</span></div>`;
+  document.getElementById('cc-note').textContent = `That's why energy engineers reserve green H₂ for steel, fertilizer, and ships — where batteries cannot fit!`;
+  const host=clear(document.getElementById('cc')), W=560, H=170, sy=scale(0,105,135,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  [['Input',100,COL.line2],['Electrol.',s1,COL.indigo],['Compress',s2,COL.ochre],['Fuel cell',s3,COL.terra]].forEach(([nm,val,col],i)=>{
+    const x=70+i*120;
+    svg('rect',{x,y:sy(val),width:56,height:Math.max(2,135-sy(val)),rx:3,fill:col},g);
+    text(g,x+28,155,nm,{'text-anchor':'middle','font-size':10});
+    text(g,x+28,sy(val)-5,`${val.toFixed(1)}`,{'text-anchor':'middle','font-size':10});
+  });
+}
+[re,rc,rf].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

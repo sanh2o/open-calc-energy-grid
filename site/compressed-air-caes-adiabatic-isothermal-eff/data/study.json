@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1029,
+    "slug": "compressed-air-caes-adiabatic-isothermal-eff",
+    "title": "Compressed Air Storage: Why Throwing Away Compression Heat Costs 40%",
+    "question": "When you squeeze air to 70 bar inside an underground salt cavern, how much energy lives in the air vs. escaping as scorching heat?",
+    "parent": "GridAtlas",
+    "section": "CE",
+    "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems II",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "pressures": [
+    {
+      "label": "10 bar (scuba low)",
+      "bar": 10,
+      "note": "Surface tank"
+    },
+    {
+      "label": "30 bar",
+      "bar": 30,
+      "note": "Shallow rock"
+    },
+    {
+      "label": "50 bar",
+      "bar": 50,
+      "note": "Mid cavern"
+    },
+    {
+      "label": "70 bar (Huntorf)",
+      "bar": 70,
+      "note": "Salt cavern std"
+    },
+    {
+      "label": "100 bar",
+      "bar": 100,
+      "note": "Deep cavern"
+    },
+    {
+      "label": "300 bar (tank)",
+      "bar": 300,
+      "note": "Steel cylinder"
+    }
+  ]
+}

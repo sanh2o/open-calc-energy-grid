@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Wind Farm Wake Effect: Why Turbines Leave 10-Diameter Gaps</title>
+<meta name="description" content="Vary spacing (rotor diameters) and wake decay k (offshore vs. onshore)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1025 · Grid Physics, Electrochemistry, Wind &amp; Thermal Systems II</div>
+  <h1>Vary spacing (rotor diameters) and wake decay k (offshore vs. onshore)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Row spacing (x / D) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="3" max="16" step="0.5" value="8"></div>
+<div class="ctl"><label>Wake decay k (0.04 sea / 0.075 land) <span class="v" id="l-k"></span></label><input id="r-k" type="range" min="0.03" max="0.09" step="0.005" value="0.04"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Downstream retained power (%) vs. spacing (3D → 16D)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { jensenSpeedRatio, jensenPowerPct } from './js/model.js';
+renderChrome({"brandMain": "Δv / v₀ = (1−√(1−C_t)) / (1+kx/D)²", "brandSub": "Wind Wake", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rd=document.getElementById('r-d'), rk=document.getElementById('r-k');
+function render() {
+  const d=+rd.value, k=+rk.value, vr=jensenSpeedRatio(d,0.8,k), pw=jensenPowerPct(d,0.8,k);
+  document.getElementById('l-d').textContent=`${d.toFixed(1)}D`; document.getElementById('l-k').textContent=k.toFixed(3);
+  document.getElementById('ck').innerHTML = `<div class="kpi ${pw<50?'bad':'good'}"><b>${pw.toFixed(1)}%</b><span>Power retained</span></div><div class="kpi"><b>${fmt.pct(vr,1)}</b><span>Wind speed</span></div><div class="kpi warn"><b>−${(100-pw).toFixed(1)}%</b><span>Wake penalty</span></div><div class="kpi"><b>${(1+2*k*d).toFixed(2)}D</b><span>Wake width</span></div>`;
+  document.getElementById('cc-note').textContent = `Calm offshore air mixes slower (k ≈ 0.04) than rough hills (k ≈ 0.075), so sea wakes stretch kilometers further!`;
+  const host=clear(document.getElementById('cc')), W=560, H=170, sx=scale(3,16,48,W-20), sy=scale(0,100,135,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let pt=''; for(let xx=3;xx<=16;xx+=0.5) pt+=`${xx===3?'M':'L'}${sx(xx)},${sy(jensenPowerPct(xx,0.8,k))}`;
+  svg('path',{d:pt,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(d),cy:sy(pw),r:5.5,fill:COL.terra},g);
+  text(g,W/2,155,'Downstream distance x / D (3D → 16D)',{'text-anchor':'middle','font-size':10});
+}
+[rd,rk].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

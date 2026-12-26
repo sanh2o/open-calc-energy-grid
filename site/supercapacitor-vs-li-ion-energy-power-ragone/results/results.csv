@@ -1,0 +1,7 @@
+name,whKg,wKg,cycles
+"Supercapacitor",6,10000,1000000
+"Lead-acid battery",35,180,500
+"LFP Li-ion cell",170,500,4000
+"NMC Li-ion cell",260,700,1500
+"H₂ tank (LHV)",33300,500,50000
+"Diesel fuel",12700,400,1

@@ -1,0 +1,6 @@
+name,steps
+"Li-ion BESS",[0.95,0.96,0.98,0.95]
+"Pumped hydro",[0.89,0.99,0.99,0.9]
+"Compressed H₂ FC",[0.7,0.88,0.95,0.55]
+"Liquid H₂ FC",[0.7,0.72,0.92,0.55]
+"Power-to-E-fuel",[0.7,0.8,0.95,0.35]

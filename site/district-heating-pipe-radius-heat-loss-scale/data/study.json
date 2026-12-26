@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1030,
+    "slug": "district-heating-pipe-radius-heat-loss-scale",
+    "title": "District Heating Pipes: Why Big City Mains Lose Almost Zero Heat",
+    "question": "If you double the diameter of a hot-water pipe, why does its percentage heat loss per kilometer drop by 4×?",
+    "parent": "FacilityAtlas",
+    "section": "CE",
+    "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems II",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "NO",
+      "CN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "pipes": [
+    {
+      "name": "DN25 (branch)",
+      "dMm": 25,
+      "vMs": 1.0,
+      "wPerM": 12
+    },
+    {
+      "name": "DN50 (building)",
+      "dMm": 50,
+      "vMs": 1.2,
+      "wPerM": 16
+    },
+    {
+      "name": "DN100 (street)",
+      "dMm": 100,
+      "vMs": 1.5,
+      "wPerM": 22
+    },
+    {
+      "name": "DN200 (district)",
+      "dMm": 200,
+      "vMs": 2.0,
+      "wPerM": 30
+    },
+    {
+      "name": "DN400 (city main)",
+      "dMm": 400,
+      "vMs": 2.5,
+      "wPerM": 42
+    },
+    {
+      "name": "DN800 (trunk)",
+      "dMm": 800,
+      "vMs": 3.0,
+      "wPerM": 58
+    }
+  ]
+}

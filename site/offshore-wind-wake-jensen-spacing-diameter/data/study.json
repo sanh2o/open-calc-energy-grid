@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1025,
+    "slug": "offshore-wind-wake-jensen-spacing-diameter",
+    "title": "Wind Farm Wake Effect: Why Turbines Leave 10-Diameter Gaps",
+    "question": "If you pack wind turbines too tightly together, how much cubic wind power does the rear row lose sitting in the front row's shadow?",
+    "parent": "GridAtlas",
+    "section": "CE",
+    "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems II",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "GB",
+      "US"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "spacings": [
+    {
+      "label": "3D (tight)",
+      "xOverD": 3,
+      "note": "Severe shadowing"
+    },
+    {
+      "label": "4D",
+      "xOverD": 4,
+      "note": "Heavy power cut"
+    },
+    {
+      "label": "6D",
+      "xOverD": 6,
+      "note": "Tight onshore"
+    },
+    {
+      "label": "8D",
+      "xOverD": 8,
+      "note": "Typical offshore"
+    },
+    {
+      "label": "10D",
+      "xOverD": 10,
+      "note": "Low wake loss"
+    },
+    {
+      "label": "14D (wide)",
+      "xOverD": 14,
+      "note": "Near-free stream"
+    }
+  ]
+}

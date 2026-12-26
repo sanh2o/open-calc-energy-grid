@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1026,
+    "slug": "induction-vs-gas-stove-thermal-transfer-eff",
+    "title": "Induction vs. Gas vs. Coil: How Much Cooking Heat Actually Hits the Pot?",
+    "question": "To boil 1 liter of room-temperature water, how much energy goes into the water vs. heating your kitchen walls?",
+    "parent": "GridAtlas",
+    "section": "CE",
+    "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems II",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "stoves": [
+    {
+      "name": "Electric kettle",
+      "eff": 0.9,
+      "powerKw": 2.2
+    },
+    {
+      "name": "Induction cooktop",
+      "eff": 0.85,
+      "powerKw": 3.0
+    },
+    {
+      "name": "Electric coil",
+      "eff": 0.7,
+      "powerKw": 2.0
+    },
+    {
+      "name": "LPG / natural gas",
+      "eff": 0.38,
+      "powerKw": 3.0
+    },
+    {
+      "name": "Improved biomass",
+      "eff": 0.25,
+      "powerKw": 2.5
+    },
+    {
+      "name": "Open 3-stone fire",
+      "eff": 0.12,
+      "powerKw": 3.0
+    }
+  ]
+}

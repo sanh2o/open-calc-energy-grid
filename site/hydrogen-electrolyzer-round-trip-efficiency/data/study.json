@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "num": 1023,
+    "slug": "hydrogen-electrolyzer-round-trip-efficiency",
+    "title": "Green Hydrogen Round-Trip: Multiplying 4 Steps to ~30%",
+    "question": "Why does green hydrogen lose over 65% of clean electricity before it comes back out as power — vs. ~15% for a lithium battery?",
+    "parent": "GridAtlas",
+    "section": "CE",
+    "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems II",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "AU",
+      "IN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "chains": [
+    {
+      "name": "Li-ion BESS",
+      "steps": [
+        0.95,
+        0.96,
+        0.98,
+        0.95
+      ]
+    },
+    {
+      "name": "Pumped hydro",
+      "steps": [
+        0.89,
+        0.99,
+        0.99,
+        0.9
+      ]
+    },
+    {
+      "name": "Compressed H₂ FC",
+      "steps": [
+        0.7,
+        0.88,
+        0.95,
+        0.55
+      ]
+    },
+    {
+      "name": "Liquid H₂ FC",
+      "steps": [
+        0.7,
+        0.72,
+        0.92,
+        0.55
+      ]
+    },
+    {
+      "name": "Power-to-E-fuel",
+      "steps": [
+        0.7,
+        0.8,
+        0.95,
+        0.35
+      ]
+    }
+  ]
+}

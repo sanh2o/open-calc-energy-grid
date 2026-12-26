@@ -1,0 +1,7 @@
+label,bar,note
+"10 bar (scuba low)",10,"Surface tank"
+"30 bar",30,"Shallow rock"
+"50 bar",50,"Mid cavern"
+"70 bar (Huntorf)",70,"Salt cavern std"
+"100 bar",100,"Deep cavern"
+"300 bar (tank)",300,"Steel cylinder"

@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1022,
+    "slug": "li-ion-c-rate-peukert-capacity-fade-heat",
+    "title": "Battery Fast-Charging Heat: Why 4C Burns 16× More Heat Than 1C",
+    "question": "If you charge or drain an EV battery pack 4× faster, why doesn't internal waste heat just quadruple — it explodes 16×?",
+    "parent": "GridAtlas",
+    "section": "CE",
+    "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems II",
+    "places": [
+      "GLOBAL",
+      "CN",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "rates": [
+    {
+      "name": "0.25C (4 hr slow)",
+      "cRate": 0.25,
+      "note": "Home Level 2"
+    },
+    {
+      "name": "0.5C (2 hr)",
+      "cRate": 0.5,
+      "note": "Grid BESS"
+    },
+    {
+      "name": "1.0C (1 hr)",
+      "cRate": 1.0,
+      "note": "Standard fast"
+    },
+    {
+      "name": "2.0C (30 min)",
+      "cRate": 2.0,
+      "note": "Highway DC"
+    },
+    {
+      "name": "3.0C (20 min)",
+      "cRate": 3.0,
+      "note": "Ultra-fast"
+    },
+    {
+      "name": "4.0C (15 min)",
+      "cRate": 4.0,
+      "note": "800V race peak"
+    }
+  ]
+}

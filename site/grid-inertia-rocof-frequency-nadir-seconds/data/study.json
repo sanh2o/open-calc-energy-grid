@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1021,
+    "slug": "grid-inertia-rocof-frequency-nadir-seconds",
+    "title": "Grid Inertia & RoCoF: Why Losing Spinning Turbines Speeds Blackouts",
+    "question": "When a 1 GW power plant trips offline unexpectedly, how fast does grid frequency plunge from 50.0 Hz before batteries must catch it?",
+    "parent": "GridAtlas",
+    "section": "CE",
+    "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems II",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "grids": [
+    {
+      "name": "Continental EU",
+      "hSec": 5.0,
+      "capGw": 200,
+      "tripGw": 3.0
+    },
+    {
+      "name": "India National",
+      "hSec": 4.2,
+      "capGw": 180,
+      "tripGw": 2.5
+    },
+    {
+      "name": "Texas ERCOT",
+      "hSec": 3.5,
+      "capGw": 55,
+      "tripGw": 1.3
+    },
+    {
+      "name": "Great Britain",
+      "hSec": 3.2,
+      "capGw": 35,
+      "tripGw": 1.3
+    },
+    {
+      "name": "Ireland low-inert",
+      "hSec": 2.4,
+      "capGw": 6,
+      "tripGw": 0.5
+    }
+  ]
+}

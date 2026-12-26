@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1024,
+    "slug": "window-u-value-single-vs-triple-glaze-kwh",
+    "title": "Single vs. Triple Glazing: How Much Heat Escapes Through Glass?",
+    "question": "Per square meter of window on a freezing winter night, how many watts vanish straight through old single glass vs. modern triple-pane low-E?",
+    "parent": "FacilityAtlas",
+    "section": "CE",
+    "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems II",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "US",
+      "CA"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "windows": [
+    {
+      "name": "Single pane",
+      "u": 5.8,
+      "note": "Old pre-1970"
+    },
+    {
+      "name": "Double air",
+      "u": 2.8,
+      "note": "Basic 1990s"
+    },
+    {
+      "name": "Double low-E",
+      "u": 1.6,
+      "note": "Modern code"
+    },
+    {
+      "name": "Double argon",
+      "u": 1.2,
+      "note": "High-perf double"
+    },
+    {
+      "name": "Triple low-E",
+      "u": 0.8,
+      "note": "Passive house"
+    },
+    {
+      "name": "Vacuum insulated",
+      "u": 0.5,
+      "note": "Next-gen VIG"
+    }
+  ]
+}

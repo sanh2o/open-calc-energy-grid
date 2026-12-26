@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-energy-grid",
   "theme": "Energy & the grid",
-  "title": "Energy & Grid Studies (62)",
-  "count": 62,
+  "title": "Energy & Grid Studies (72)",
+  "count": 72,
   "studies": [
     {
       "num": 129,
@@ -1578,6 +1578,276 @@
       "tone": "ochre",
       "status": "published",
       "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1021,
+      "slug": "grid-inertia-rocof-frequency-nadir-seconds",
+      "chunk": 93,
+      "section": "CE",
+      "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems II",
+      "title": "Grid Inertia & RoCoF: Why Losing Spinning Turbines Speeds Blackouts",
+      "question": "When a 1 GW power plant trips offline unexpectedly, how fast does grid frequency plunge from 50.0 Hz before batteries must catch it?",
+      "hook": "Swing equation RoCoF = ΔP · f₀ / (2 · H · S). A 50 Hz heavy synchronous grid (H = 5 s, 40 GW)",
+      "key_stat": "Swing equation RoCoF = ΔP · f₀ / (2 · H · S). A 50 Hz heavy synchronous grid (H = 5 s, 40 GW) drifts gently at −0.31 Hz/s — strip half the inertia as renewables scale (H = 2.5 s) and it plunges −0.63 Hz/s, tripping relays in 0.8 seconds!",
+      "blurb": "Power-system swing-equation calculator computing Rate of Change of Frequency (RoCoF) and seconds to relay trip after a generator loss.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "US",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1022,
+      "slug": "li-ion-c-rate-peukert-capacity-fade-heat",
+      "chunk": 93,
+      "section": "CE",
+      "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems II",
+      "title": "Battery Fast-Charging Heat: Why 4C Burns 16× More Heat Than 1C",
+      "question": "If you charge or drain an EV battery pack 4× faster, why doesn't internal waste heat just quadruple — it explodes 16×?",
+      "hook": "Ohmic Joule heat equals I²·R_int! Jump from gentle 0.5C charging to aggressive 3C supercharging",
+      "key_stat": "Ohmic Joule heat equals I²·R_int! Jump from gentle 0.5C charging to aggressive 3C supercharging (6× current) and internal heating jumps 36× — demanding serious liquid cooling to keep cells from cooking!",
+      "blurb": "Electrochemical battery C-rate and Peukert-loss calculator contrasting Joule heating, efficiency drop, and thermal power from 0.25C to 4C.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "CN",
+        "US",
+        "EU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1023,
+      "slug": "hydrogen-electrolyzer-round-trip-efficiency",
+      "chunk": 93,
+      "section": "CE",
+      "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems II",
+      "title": "Green Hydrogen Round-Trip: Multiplying 4 Steps to ~30%",
+      "question": "Why does green hydrogen lose over 65% of clean electricity before it comes back out as power — vs. ~15% for a lithium battery?",
+      "hook": "Chain losses compound brutally: Electrolysis (70%) × Compression/Liquefaction (88%) ×",
+      "key_stat": "Chain losses compound brutally: Electrolysis (70%) × Compression/Liquefaction (88%) × Transport/Storage (92%) × Fuel Cell (55%) = just 31.2% round-trip! You need 3.2 kWh of wind/solar to get 1 kWh back!",
+      "blurb": "Multiplicative power-to-H₂-to-power efficiency chain comparing direct EV/battery pathways against green hydrogen.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "AU",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1024,
+      "slug": "window-u-value-single-vs-triple-glaze-kwh",
+      "chunk": 93,
+      "section": "CE",
+      "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems II",
+      "title": "Single vs. Triple Glazing: How Much Heat Escapes Through Glass?",
+      "question": "Per square meter of window on a freezing winter night, how many watts vanish straight through old single glass vs. modern triple-pane low-E?",
+      "hook": "Heat loss Q = U · A · ΔT! Single glass (U = 5.8 W/m²·K) bleeds 145 W per m² at ΔT = 25 K",
+      "key_stat": "Heat loss Q = U · A · ΔT! Single glass (U = 5.8 W/m²·K) bleeds 145 W per m² at ΔT = 25 K — triple argon low-E (U = 0.8) slashes that by 7.2× down to just 20 W/m²!",
+      "blurb": "Building-envelope Fourier conduction calculator comparing single, double, low-E argon, and triple-glazed window losses and seasonal kWh.",
+      "parent": "FacilityAtlas",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "US",
+        "CA"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1025,
+      "slug": "offshore-wind-wake-jensen-spacing-diameter",
+      "chunk": 93,
+      "section": "CE",
+      "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems II",
+      "title": "Wind Farm Wake Effect: Why Turbines Leave 10-Diameter Gaps",
+      "question": "If you pack wind turbines too tightly together, how much cubic wind power does the rear row lose sitting in the front row's shadow?",
+      "hook": "Under Jensen's classic wake model (C_t = 0.80, offshore k = 0.04, 2k expansion), spacing",
+      "key_stat": "Under Jensen's classic wake model (C_t = 0.80, offshore k = 0.04, 2k expansion), spacing turbines 4 rotor diameters apart slashes cubic wind POWER down to 31.8%! Push back to 10D and retained power climbs to 57.1%; at 14D it hits 67.5%!",
+      "blurb": "Jensen (Park) aerodynamic wind-turbine wake deficit calculator illustrating wind-speed shadow and cubic power loss vs. rotor spacing.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "GB",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1026,
+      "slug": "induction-vs-gas-stove-thermal-transfer-eff",
+      "chunk": 93,
+      "section": "CE",
+      "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems II",
+      "title": "Induction vs. Gas vs. Coil: How Much Cooking Heat Actually Hits the Pot?",
+      "question": "To boil 1 liter of room-temperature water, how much energy goes into the water vs. heating your kitchen walls?",
+      "hook": "Heating 1 L water from 20°C → 100°C takes exact 0.093 kWh (334.7 kJ)! Induction (~85% transfer)",
+      "key_stat": "Heating 1 L water from 20°C → 100°C takes exact 0.093 kWh (334.7 kJ)! Induction (~85% transfer) uses just 0.11 kWh; gas flame (~38%) dumps 0.24 kWh — heating the room 3.5× more than the pot!",
+      "blurb": "Cooktop thermal-transfer calculator comparing induction, electric kettle, ceramic coil, LPG gas, and open wood-fire boiling times and waste heat.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "EU"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1027,
+      "slug": "solar-microgrid-battery-autonomy-days-sizing",
+      "chunk": 93,
+      "section": "CE",
+      "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems II",
+      "title": "Off-Grid Solar Batteries: Why 3 Cloudy Days Quadruple Storage Cost",
+      "question": "If a remote clinic uses 10 kWh/day, how big a battery bank does it actually need to survive 3 monsoon or cloudy days?",
+      "hook": "Nominal battery kWh = Load × Autonomy Days ÷ (Depth-of-Discharge × Inverter η)! Surviving 3",
+      "key_stat": "Nominal battery kWh = Load × Autonomy Days ÷ (Depth-of-Discharge × Inverter η)! Surviving 3 cloudy days at 80% DoD and 90% efficiency demands 41.7 kWh — over 4× a single day's demand!",
+      "blurb": "Off-grid solar + battery sizing calculator combining autonomy days, battery depth-of-discharge (LFP vs. lead-acid), and inverter efficiency.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "KE",
+        "NG"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1028,
+      "slug": "supercapacitor-vs-li-ion-energy-power-ragone",
+      "chunk": 93,
+      "section": "CE",
+      "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems II",
+      "title": "Supercapacitor vs. Li-Ion vs. Diesel: The Ragone Characteristic Time",
+      "question": "Why can a supercapacitor charge in 3 seconds and survive 1 million cycles — yet still never replace a car battery?",
+      "hook": "Dividing specific energy (Wh/kg) by specific power (W/kg) reveals discharge duration τ!",
+      "key_stat": "Dividing specific energy (Wh/kg) by specific power (W/kg) reveals discharge duration τ! Supercapacitors empty in ~2–10 seconds (huge power, tiny energy: ~6 Wh/kg); Li-ion runs ~20 min–1 hr (~200 Wh/kg); diesel holds ~12,700 Wh/kg!",
+      "blurb": "Ragone-plot energy-vs-power density explorer computing mass for any target power burst (kW) and energy store (kWh).",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "CN",
+        "EU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1029,
+      "slug": "compressed-air-caes-adiabatic-isothermal-eff",
+      "chunk": 93,
+      "section": "CE",
+      "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems II",
+      "title": "Compressed Air Storage: Why Throwing Away Compression Heat Costs 40%",
+      "question": "When you squeeze air to 70 bar inside an underground salt cavern, how much energy lives in the air vs. escaping as scorching heat?",
+      "hook": "Compressing air from 1 → 70 bar adiabatically heats it past 700°C! Classic diabatic CAES dumps",
+      "key_stat": "Compressing air from 1 → 70 bar adiabatically heats it past 700°C! Classic diabatic CAES dumps that heat (~42% round-trip). Capture it thermally (adiabatic A-CAES) and efficiency leaps straight to ~68–72%!",
+      "blurb": "Ideal-gas thermodynamic calculator comparing isothermal vs. adiabatic air-compression work, exit temperature, and energy density (kWh/m³).",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "US",
+        "EU"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1030,
+      "slug": "district-heating-pipe-radius-heat-loss-scale",
+      "chunk": 93,
+      "section": "CE",
+      "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems II",
+      "title": "District Heating Pipes: Why Big City Mains Lose Almost Zero Heat",
+      "question": "If you double the diameter of a hot-water pipe, why does its percentage heat loss per kilometer drop by 4×?",
+      "hook": "Flow area grows as R² while circumference grows only as R! At fixed velocity & insulation, %",
+      "key_stat": "Flow area grows as R² while circumference grows only as R! At fixed velocity & insulation, % heat loss per km scales roughly as 1/R (even steeper with thick jacket insulation) — making a DN500 city main 10× tighter than a DN50 home pipe!",
+      "blurb": "District-heating cylindrical pipe scaling calculator showing thermal loss (W/m) vs. carried thermal power (MW) and % loss per kilometer.",
+      "parent": "FacilityAtlas",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "NO",
+        "CN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-26",
       "tab_labels": [
         "Overview",
         "Calculator",
