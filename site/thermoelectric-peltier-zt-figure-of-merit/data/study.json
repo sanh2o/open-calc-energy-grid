@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1127,
+    "slug": "thermoelectric-peltier-zt-figure-of-merit",
+    "title": "Thermoelectric ZT Ceiling: Why Solid-State Generators Stay Near 8% Efficiency",
+    "question": "Why can't solid-state Seebeck/Peltier chips replace car engines or fridge compressors despite having zero moving parts?",
+    "parent": "GridAtlas",
+    "section": "CO",
+    "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "JP",
+      "EU"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Low-grade exhaust (ZT=0.6)",
+      "thC": 150,
+      "tcC": 30,
+      "zt": 0.6
+    },
+    {
+      "name": "Bi₂Te₃ commercial (ZT=1.0)",
+      "thC": 300,
+      "tcC": 30,
+      "zt": 1.0
+    },
+    {
+      "name": "Voyager RTG SiGe (ZT=0.8)",
+      "thC": 900,
+      "tcC": 250,
+      "zt": 0.8
+    },
+    {
+      "name": "Lab PbTe/SnSe (ZT=2.0)",
+      "thC": 500,
+      "tcC": 50,
+      "zt": 2.0
+    },
+    {
+      "name": "Breakthrough target (ZT=4)",
+      "thC": 500,
+      "tcC": 50,
+      "zt": 4.0
+    },
+    {
+      "name": "Carnot ideal (ZT=100)",
+      "thC": 500,
+      "tcC": 50,
+      "zt": 100.0
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1123,
+    "slug": "electrolysis-faraday-law-amps-to-grams-h2",
+    "title": "Faraday's Electrolysis Law: Exact Amps & Kilowatt-Hours per Kilogram of H₂",
+    "question": "Why does thermodynamics lock green hydrogen production above 39.4 kWh/kg no matter how clever the catalyst is?",
+    "parent": "GridAtlas",
+    "section": "CO",
+    "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems III",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "AU",
+      "IN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Thermoneutral floor (1.48V)",
+      "cellV": 1.48,
+      "faradayEff": 100,
+      "mwStack": 10
+    },
+    {
+      "name": "High-temp SOEC (1.30V)",
+      "cellV": 1.3,
+      "faradayEff": 99,
+      "mwStack": 10
+    },
+    {
+      "name": "Modern PEM (1.85V)",
+      "cellV": 1.85,
+      "faradayEff": 98,
+      "mwStack": 10
+    },
+    {
+      "name": "Alkaline stack (1.95V)",
+      "cellV": 1.95,
+      "faradayEff": 97,
+      "mwStack": 10
+    },
+    {
+      "name": "High-load PEM (2.15V)",
+      "cellV": 2.15,
+      "faradayEff": 97,
+      "mwStack": 10
+    },
+    {
+      "name": "Aged stack (2.35V)",
+      "cellV": 2.35,
+      "faradayEff": 95,
+      "mwStack": 10
+    }
+  ]
+}

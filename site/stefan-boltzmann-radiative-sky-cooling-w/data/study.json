@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1122,
+    "slug": "stefan-boltzmann-radiative-sky-cooling-w",
+    "title": "Passive Night-Sky Radiative Cooling: Chilling Below Air Temperature With Zero Power",
+    "question": "How can a roof panel or ancient desert ice pit cool 8°C BELOW surrounding night air with zero electricity or refrigerant?",
+    "parent": "FacilityAtlas",
+    "section": "CO",
+    "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "AE"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Dry desert night (30°C)",
+      "surfC": 30,
+      "skyC": -15,
+      "emissivity": 0.95
+    },
+    {
+      "name": "Temperate clear (20°C)",
+      "surfC": 20,
+      "skyC": -10,
+      "emissivity": 0.92
+    },
+    {
+      "name": "Humid monsoon (30°C)",
+      "surfC": 30,
+      "skyC": 22,
+      "emissivity": 0.95
+    },
+    {
+      "name": "Overcast cloud deck",
+      "surfC": 25,
+      "skyC": 23,
+      "emissivity": 0.95
+    },
+    {
+      "name": "Shiny metal roof (low ε)",
+      "surfC": 30,
+      "skyC": -15,
+      "emissivity": 0.15
+    },
+    {
+      "name": "Sub-ambient chiller (12°C)",
+      "surfC": 12,
+      "skyC": -20,
+      "emissivity": 0.95
+    }
+  ]
+}

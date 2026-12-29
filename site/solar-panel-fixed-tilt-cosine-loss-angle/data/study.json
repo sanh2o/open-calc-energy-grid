@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1124,
+    "slug": "solar-panel-fixed-tilt-cosine-loss-angle",
+    "title": "Fixed-Tilt Solar Cosine Loss: Why Flat Roofs Barely Lose in the Tropics",
+    "question": "If you lay solar panels completely flat on a roof instead of building expensive angled racks, how much sunlight do you actually forfeit in Mumbai vs. Berlin?",
+    "parent": "GridAtlas",
+    "section": "CO",
+    "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems III",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "DE"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Mumbai flat (0° @ 19°N)",
+      "latDeg": 19,
+      "tiltDeg": 0,
+      "declDeg": 0
+    },
+    {
+      "name": "Mumbai optimal (19° @ 19°N)",
+      "latDeg": 19,
+      "tiltDeg": 19,
+      "declDeg": 0
+    },
+    {
+      "name": "Berlin flat (0° @ 52.5°N)",
+      "latDeg": 52.5,
+      "tiltDeg": 0,
+      "declDeg": 0
+    },
+    {
+      "name": "Berlin optimal (52.5°)",
+      "latDeg": 52.5,
+      "tiltDeg": 52.5,
+      "declDeg": 0
+    },
+    {
+      "name": "Berlin winter flat (-23.4°)",
+      "latDeg": 52.5,
+      "tiltDeg": 0,
+      "declDeg": -23.4
+    },
+    {
+      "name": "Vertical wall (90° @ 52°N)",
+      "latDeg": 52,
+      "tiltDeg": 90,
+      "declDeg": -20
+    }
+  ]
+}

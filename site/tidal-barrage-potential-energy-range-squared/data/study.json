@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "num": 1130,
+    "slug": "tidal-barrage-potential-energy-range-squared",
+    "title": "Tidal Barrage Physics: Why Doubling Tide Height Quadruples Energy",
+    "question": "Why does the Bay of Fundy (12 m tide) pack 36× more energy per square kilometer than a normal 2 m ocean coastline?",
+    "parent": "GridAtlas",
+    "section": "CO",
+    "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems III",
+    "places": [
+      "GLOBAL",
+      "CA",
+      "GB",
+      "FR",
+      "IN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Normal coast (2 m)",
+      "areaKm2": 22,
+      "rangeM": 2.0,
+      "effPct": 35
+    },
+    {
+      "name": "La Rance, France (8.2 m)",
+      "areaKm2": 22,
+      "rangeM": 8.2,
+      "effPct": 35
+    },
+    {
+      "name": "Sihwa Lake, Korea (5.6 m)",
+      "areaKm2": 30,
+      "rangeM": 5.6,
+      "effPct": 35
+    },
+    {
+      "name": "Severn Estuary, UK (9 m)",
+      "areaKm2": 480,
+      "rangeM": 9.0,
+      "effPct": 35
+    },
+    {
+      "name": "Gulf of Khambhat (8 m)",
+      "areaKm2": 1000,
+      "rangeM": 8.0,
+      "effPct": 35
+    },
+    {
+      "name": "Bay of Fundy (12 m)",
+      "areaKm2": 100,
+      "rangeM": 12.0,
+      "effPct": 35
+    }
+  ]
+}

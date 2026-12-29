@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1121,
+    "slug": "hydro-pelton-wheel-bucket-speed-50pct-opt",
+    "title": "Pelton Hydro Turbine Physics: Why Maximum Power Hits at Half Jet Speed",
+    "question": "If a high-mountain hydro jet blasts out of a nozzle at 100 m/s, why does the turbine wheel harvest maximum power when its buckets spin at EXACTLY 50 m/s?",
+    "parent": "GridAtlas",
+    "section": "CO",
+    "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems III",
+    "places": [
+      "GLOBAL",
+      "NO",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Stalled wheel (u/v=0.10)",
+      "headM": 500,
+      "speedRatio": 0.1,
+      "deflectDeg": 165
+    },
+    {
+      "name": "Under-speed (u/v=0.30)",
+      "headM": 500,
+      "speedRatio": 0.3,
+      "deflectDeg": 165
+    },
+    {
+      "name": "Optimal Pelton (u/v=0.50)",
+      "headM": 500,
+      "speedRatio": 0.5,
+      "deflectDeg": 165
+    },
+    {
+      "name": "Flat paddle (90° deflect)",
+      "headM": 500,
+      "speedRatio": 0.5,
+      "deflectDeg": 90
+    },
+    {
+      "name": "Over-speed (u/v=0.75)",
+      "headM": 500,
+      "speedRatio": 0.75,
+      "deflectDeg": 165
+    },
+    {
+      "name": "Alpine 1000m head opt",
+      "headM": 1000,
+      "speedRatio": 0.48,
+      "deflectDeg": 168
+    }
+  ]
+}

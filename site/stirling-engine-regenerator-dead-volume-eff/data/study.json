@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "num": 1128,
+    "slug": "stirling-engine-regenerator-dead-volume-eff",
+    "title": "Stirling Engine Regenerators: Why One Wire Mesh Doubles Thermal Efficiency",
+    "question": "How does a simple wad of steel wool (the regenerator) lift a Stirling engine from 22% efficiency all the way to the Carnot limit?",
+    "parent": "GridAtlas",
+    "section": "CO",
+    "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems III",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "US"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "No regenerator (ε=0, air)",
+      "thC": 627,
+      "tcC": 27,
+      "compRatio": 2.0,
+      "regenEff": 0,
+      "gamma": 1.4
+    },
+    {
+      "name": "50% mesh regen (air)",
+      "thC": 627,
+      "tcC": 27,
+      "compRatio": 2.0,
+      "regenEff": 50,
+      "gamma": 1.4
+    },
+    {
+      "name": "80% dish Stirling (air)",
+      "thC": 627,
+      "tcC": 27,
+      "compRatio": 2.0,
+      "regenEff": 80,
+      "gamma": 1.4
+    },
+    {
+      "name": "90% helium Stirling",
+      "thC": 627,
+      "tcC": 27,
+      "compRatio": 2.0,
+      "regenEff": 90,
+      "gamma": 1.67
+    },
+    {
+      "name": "Ideal Carnot (ε=100%)",
+      "thC": 627,
+      "tcC": 27,
+      "compRatio": 2.0,
+      "regenEff": 100,
+      "gamma": 1.67
+    },
+    {
+      "name": "Low-ΔT solar (120°C)",
+      "thC": 120,
+      "tcC": 25,
+      "compRatio": 1.5,
+      "regenEff": 85,
+      "gamma": 1.4
+    }
+  ]
+}

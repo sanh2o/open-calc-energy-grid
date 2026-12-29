@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-energy-grid",
   "theme": "Energy & the grid",
-  "title": "Energy & Grid Studies (72)",
-  "count": 72,
+  "title": "Energy & Grid Studies (82)",
+  "count": 82,
   "studies": [
     {
       "num": 129,
@@ -1848,6 +1848,276 @@
       "tone": "sage",
       "status": "published",
       "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1121,
+      "slug": "hydro-pelton-wheel-bucket-speed-50pct-opt",
+      "chunk": 103,
+      "section": "CO",
+      "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems III",
+      "title": "Pelton Hydro Turbine Physics: Why Maximum Power Hits at Half Jet Speed",
+      "question": "If a high-mountain hydro jet blasts out of a nozzle at 100 m/s, why does the turbine wheel harvest maximum power when its buckets spin at EXACTLY 50 m/s?",
+      "hook": "Impulse momentum transfer gives η = 2·φ·(1 − φ)·(1 − cos θ): at bucket-to-jet speed ratio φ",
+      "key_stat": "Impulse momentum transfer gives η = 2·φ·(1 − φ)·(1 − cos θ): at bucket-to-jet speed ratio φ = u/v = 0.50 with a 165° split bucket, hydraulic efficiency peaks at 98.3% — because exiting water drops dead at near-zero velocity, surrendering all kinetic energy!",
+      "blurb": "Exact Pelton impulse wheel hydraulic efficiency calculator modeling head height, nozzle jet speed, bucket speed ratio, and splitter angle.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "NO",
+        "IN",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1122,
+      "slug": "stefan-boltzmann-radiative-sky-cooling-w",
+      "chunk": 103,
+      "section": "CO",
+      "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems III",
+      "title": "Passive Night-Sky Radiative Cooling: Chilling Below Air Temperature With Zero Power",
+      "question": "How can a roof panel or ancient desert ice pit cool 8°C BELOW surrounding night air with zero electricity or refrigerant?",
+      "hook": "Earth's atmosphere has a transparent 8–13 μm infrared window straight to 3 K deep space!",
+      "key_stat": "Earth's atmosphere has a transparent 8–13 μm infrared window straight to 3 K deep space! Under clear dry skies (T_sky ≈ −15°C), a 30°C high-emissivity roof radiates 478 W/m² up while receiving ~350 W/m² down — yielding ~100–125 W/m² of free passive cooling!",
+      "blurb": "Stefan–Boltzmann radiative sky cooling calculator modeling surface temperature, effective sky temperature, emissivity, and convective gain.",
+      "parent": "FacilityAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "AE"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1123,
+      "slug": "electrolysis-faraday-law-amps-to-grams-h2",
+      "chunk": 103,
+      "section": "CO",
+      "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems III",
+      "title": "Faraday's Electrolysis Law: Exact Amps & Kilowatt-Hours per Kilogram of H₂",
+      "question": "Why does thermodynamics lock green hydrogen production above 39.4 kWh/kg no matter how clever the catalyst is?",
+      "hook": "Faraday's constant (96,485 C/mol) requires exact 26,590 Ah of electric charge to split 1 kg",
+      "key_stat": "Faraday's constant (96,485 C/mol) requires exact 26,590 Ah of electric charge to split 1 kg of H₂ gas! Multiply by a real PEM cell voltage of 1.90 V (vs. 1.48 V thermoneutral floor) and you get 50.5 kWh/kg — a rock-hard electrochemical floor!",
+      "blurb": "Exact Faraday stoichiometry and electrolyzer voltage calculator converting DC amps, cell voltage, and Faraday efficiency into kg H₂ and kWh/kg.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "AU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1124,
+      "slug": "solar-panel-fixed-tilt-cosine-loss-angle",
+      "chunk": 103,
+      "section": "CO",
+      "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems III",
+      "title": "Fixed-Tilt Solar Cosine Loss: Why Flat Roofs Barely Lose in the Tropics",
+      "question": "If you lay solar panels completely flat on a roof instead of building expensive angled racks, how much sunlight do you actually forfeit in Mumbai vs. Berlin?",
+      "hook": "Because cos(θ) stays remarkably flat near zero (cos 19° = 0.946!), laying panels flat in",
+      "key_stat": "Because cos(θ) stays remarkably flat near zero (cos 19° = 0.946!), laying panels flat in Mumbai (19°N) forfeits only ~5.4% direct beam irradiance at equinox — whereas laying them flat in Berlin (52.5°N) slashes noon capture by 39%!",
+      "blurb": "Exact solar incidence cosine-projection calculator comparing flat, latitude-tilted, winter-steep, and facade vertical arrays across latitudes.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "DE"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1125,
+      "slug": "nuclear-xenon-135-poisoning-restart-deadtime",
+      "chunk": 103,
+      "section": "CO",
+      "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems III",
+      "title": "Nuclear Xenon-135 Poison Pit: Why Reactors Can't Just Flip Back On",
+      "question": "After a nuclear reactor scrams from full power, why does neutron-absorbing Xenon-135 SPIKE for 10 hours and lock out restart for over a day?",
+      "hook": "During operation, intense neutron flux burns off Xenon-135. Once shut down, parent",
+      "key_stat": "During operation, intense neutron flux burns off Xenon-135. Once shut down, parent Iodine-135 (t½ = 6.57 h) keeps decaying into Xenon-135 (t½ = 9.14 h) faster than Xenon decays — peaking at ~10.8 hours with up to 4× normal poisoning and forcing a 30–40 hour deadtime!",
+      "blurb": "Exact Bateman decay-chain calculator for post-shutdown I-135 → Xe-135 reactivity poisoning, peak hour, and deadtime duration.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "FR",
+        "US",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1126,
+      "slug": "induction-motor-slip-torque-efficiency-drop",
+      "chunk": 103,
+      "section": "CO",
+      "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems III",
+      "title": "AC Induction Motor Slip: Why Rotor Efficiency Can Never Exceed (1 − s)",
+      "question": "Why must an AC induction motor spin slightly slower than the grid's magnetic field — and why does 8% slip automatically burn 8% of air-gap power as rotor heat?",
+      "hook": "An induction motor's rotor can only generate torque by lagging behind synchronous speed",
+      "key_stat": "An induction motor's rotor can only generate torque by lagging behind synchronous speed (slip s = (N_s − N_r)/N_s). Exact air-gap power conservation dictates P_copper = s · P_gap and η_rotor = (1 − s): a heavy 10% slip wastes 10% straight into rotor heat!",
+      "blurb": "Exact three-phase AC induction motor synchronous RPM, slip fraction, rotor copper loss, and shaft torque calculator.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "DE"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1127,
+      "slug": "thermoelectric-peltier-zt-figure-of-merit",
+      "chunk": 103,
+      "section": "CO",
+      "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems III",
+      "title": "Thermoelectric ZT Ceiling: Why Solid-State Generators Stay Near 8% Efficiency",
+      "question": "Why can't solid-state Seebeck/Peltier chips replace car engines or fridge compressors despite having zero moving parts?",
+      "hook": "Thermoelectric efficiency equals Carnot × (√(1+ZT)−1)/(√(1+ZT)+T_c/T_h): even across a",
+      "key_stat": "Thermoelectric efficiency equals Carnot × (√(1+ZT)−1)/(√(1+ZT)+T_c/T_h): even across a scorching 300°C heat gradient, commercial bismuth-telluride (ZT ≈ 1.0) harvests only 10.6% efficiency (just 21% of Carnot!) — explaining why mini Peltier fridges guzzle 4× the watts of compressors!",
+      "blurb": "Exact thermoelectric ZT efficiency calculator comparing commercial Bi₂Te₃, Voyager RTGs, lab skutterudites, and the ZT → ∞ Carnot limit.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "JP",
+        "EU"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1128,
+      "slug": "stirling-engine-regenerator-dead-volume-eff",
+      "chunk": 103,
+      "section": "CO",
+      "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems III",
+      "title": "Stirling Engine Regenerators: Why One Wire Mesh Doubles Thermal Efficiency",
+      "question": "How does a simple wad of steel wool (the regenerator) lift a Stirling engine from 22% efficiency all the way to the Carnot limit?",
+      "hook": "Without a regenerator (ε_R = 0), shuttling gas from 300 K to 900 K wastes massive sensible",
+      "key_stat": "Without a regenerator (ε_R = 0), shuttling gas from 300 K to 900 K wastes massive sensible heat every stroke, slashing efficiency from 66.7% Carnot down to 26.8%! A 90%-effective mesh regenerator recycles that heat internally, catapulting efficiency to 57.5%!",
+      "blurb": "Exact closed-form Stirling cycle efficiency calculator isolating regenerator effectiveness, compression ratio, and working-gas heat capacity.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1129,
+      "slug": "fuel-cell-nernst-voltage-gibbs-efficiency",
+      "chunk": 103,
+      "section": "CO",
+      "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems III",
+      "title": "Hydrogen Fuel Cell Voltage: Why Real PEM Cells Lose 45% to Polarization",
+      "question": "If hydrogen's ideal reversible fuel-cell voltage is 1.23 V, why do automotive PEM fuel cells run around 0.70 V — turning almost half the fuel into radiator heat?",
+      "hook": "Fuel-cell electrical efficiency equals V_cell / 1.253 V (LHV): activation overpotential",
+      "key_stat": "Fuel-cell electrical efficiency equals V_cell / 1.253 V (LHV): activation overpotential (~0.25 V) plus membrane ohmic resistance drops a loaded PEM stack from 1.23 V to 0.70 V — locking peak real-world stack efficiency near 55.9% (and ~48% at highway peak)!",
+      "blurb": "PEM fuel-cell polarization curve calculator modeling open-circuit Nernst voltage, Tafel activation drop, ohmic resistance, and LHV electrical efficiency.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "JP",
+        "KR",
+        "EU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1130,
+      "slug": "tidal-barrage-potential-energy-range-squared",
+      "chunk": 103,
+      "section": "CO",
+      "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems III",
+      "title": "Tidal Barrage Physics: Why Doubling Tide Height Quadruples Energy",
+      "question": "Why does the Bay of Fundy (12 m tide) pack 36× more energy per square kilometer than a normal 2 m ocean coastline?",
+      "hook": "Both the mass of trapped water AND its average drop height scale with tidal range R",
+      "key_stat": "Both the mass of trapped water AND its average drop height scale with tidal range R — making potential energy E = ½·ρ·g·A·R² strictly quadratic! A 10 m estuary packs 140 MWh/km² per tide, whereas a 2 m coast holds just 5.6 MWh/km²!",
+      "blurb": "Exact tidal barrage potential energy calculator converting estuary basin area, tidal range, and turbine efficiency into daily MWh and average MW.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "CA",
+        "GB",
+        "FR",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
       "tab_labels": [
         "Overview",
         "Calculator",

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1126,
+    "slug": "induction-motor-slip-torque-efficiency-drop",
+    "title": "AC Induction Motor Slip: Why Rotor Efficiency Can Never Exceed (1 − s)",
+    "question": "Why must an AC induction motor spin slightly slower than the grid's magnetic field — and why does 8% slip automatically burn 8% of air-gap power as rotor heat?",
+    "parent": "GridAtlas",
+    "section": "CO",
+    "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems III",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "DE"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "IE4 4-pole 50Hz (1.3% slip)",
+      "freqHz": 50,
+      "poles": 4,
+      "slipPct": 1.3,
+      "airGapKw": 100
+    },
+    {
+      "name": "Std 4-pole 50Hz (3.0% slip)",
+      "freqHz": 50,
+      "poles": 4,
+      "slipPct": 3.0,
+      "airGapKw": 100
+    },
+    {
+      "name": "60Hz 4-pole US (2.5% slip)",
+      "freqHz": 60,
+      "poles": 4,
+      "slipPct": 2.5,
+      "airGapKw": 100
+    },
+    {
+      "name": "High-slip crane (8.0%)",
+      "freqHz": 50,
+      "poles": 6,
+      "slipPct": 8.0,
+      "airGapKw": 100
+    },
+    {
+      "name": "Overloaded pump (12%)",
+      "freqHz": 50,
+      "poles": 2,
+      "slipPct": 12.0,
+      "airGapKw": 100
+    },
+    {
+      "name": "2-pole 60Hz fan (1.8%)",
+      "freqHz": 60,
+      "poles": 2,
+      "slipPct": 1.8,
+      "airGapKw": 100
+    }
+  ]
+}

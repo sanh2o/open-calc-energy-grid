@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1125,
+    "slug": "nuclear-xenon-135-poisoning-restart-deadtime",
+    "title": "Nuclear Xenon-135 Poison Pit: Why Reactors Can't Just Flip Back On",
+    "question": "After a nuclear reactor scrams from full power, why does neutron-absorbing Xenon-135 SPIKE for 10 hours and lock out restart for over a day?",
+    "parent": "GridAtlas",
+    "section": "CO",
+    "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems III",
+    "places": [
+      "GLOBAL",
+      "FR",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "At scram (t = 0 h)",
+      "hours": 0,
+      "fluxScale": 1.0
+    },
+    {
+      "name": "4 h post-shutdown",
+      "hours": 4,
+      "fluxScale": 1.0
+    },
+    {
+      "name": "Peak poison (~10.5 h)",
+      "hours": 10.5,
+      "fluxScale": 1.0
+    },
+    {
+      "name": "24 h post-shutdown",
+      "hours": 24,
+      "fluxScale": 1.0
+    },
+    {
+      "name": "40 h (re-startable)",
+      "hours": 40,
+      "fluxScale": 1.0
+    },
+    {
+      "name": "High-flux CANDU peak",
+      "hours": 11,
+      "fluxScale": 1.5
+    }
+  ]
+}

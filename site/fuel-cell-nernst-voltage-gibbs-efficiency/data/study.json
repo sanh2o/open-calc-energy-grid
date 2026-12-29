@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1129,
+    "slug": "fuel-cell-nernst-voltage-gibbs-efficiency",
+    "title": "Hydrogen Fuel Cell Voltage: Why Real PEM Cells Lose 45% to Polarization",
+    "question": "If hydrogen's ideal reversible fuel-cell voltage is 1.23 V, why do automotive PEM fuel cells run around 0.70 V — turning almost half the fuel into radiator heat?",
+    "parent": "GridAtlas",
+    "section": "CO",
+    "section_name": "Grid Physics, Electrochemistry, Wind & Thermal Systems III",
+    "places": [
+      "GLOBAL",
+      "JP",
+      "KR",
+      "EU"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Reversible ideal (0 A/cm²)",
+      "jAmpCm2": 0.001,
+      "rOhmCm2": 0.15,
+      "tempC": 80
+    },
+    {
+      "name": "Idle load (0.1 A/cm²)",
+      "jAmpCm2": 0.1,
+      "rOhmCm2": 0.15,
+      "tempC": 80
+    },
+    {
+      "name": "Cruise sweet spot (0.5)",
+      "jAmpCm2": 0.5,
+      "rOhmCm2": 0.15,
+      "tempC": 80
+    },
+    {
+      "name": "Rated power (1.0 A/cm²)",
+      "jAmpCm2": 1.0,
+      "rOhmCm2": 0.15,
+      "tempC": 80
+    },
+    {
+      "name": "Peak surge (1.6 A/cm²)",
+      "jAmpCm2": 1.6,
+      "rOhmCm2": 0.15,
+      "tempC": 80
+    },
+    {
+      "name": "Dry membrane (R=0.30)",
+      "jAmpCm2": 1.0,
+      "rOhmCm2": 0.3,
+      "tempC": 80
+    }
+  ]
+}
