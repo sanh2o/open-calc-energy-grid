@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1324,
+    "slug": "nuclear-uranium-enrichment-swu-tail-assay",
+    "title": "Uranium Enrichment SWU Math: Why 4.5% Reactor Fuel Discards 89% as Depleted Tails",
+    "question": "Natural uranium is 0.711% U-235 — so how many kilograms of raw uranium and centrifuge SWU does it take to make 1 kg of 4.5% reactor fuel or 19.75% HALEU?",
+    "parent": "ScienceLedger",
+    "section": "DI",
+    "section_name": "Energy, Thermodynamics, Power & Storage V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "FR",
+      "JP"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "PWR 4.5% (0.25% tails)",
+      "productPct": 4.5,
+      "tailsPct": 0.25,
+      "productKg": 1000
+    },
+    {
+      "name": "PWR 4.5% (0.15% tails)",
+      "productPct": 4.5,
+      "tailsPct": 0.15,
+      "productKg": 1000
+    },
+    {
+      "name": "PWR 4.5% (0.30% tails)",
+      "productPct": 4.5,
+      "tailsPct": 0.3,
+      "productKg": 1000
+    },
+    {
+      "name": "BWR 3.5% (0.25% tails)",
+      "productPct": 3.5,
+      "tailsPct": 0.25,
+      "productKg": 1000
+    },
+    {
+      "name": "SMR 10% (0.25% tails)",
+      "productPct": 10.0,
+      "tailsPct": 0.25,
+      "productKg": 1000
+    },
+    {
+      "name": "HALEU 19.75% (0.25%)",
+      "productPct": 19.75,
+      "tailsPct": 0.25,
+      "productKg": 1000
+    }
+  ]
+}

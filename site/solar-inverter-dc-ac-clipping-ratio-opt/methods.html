@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Solar Inverter DC/AC Oversizing: Why Clipping 2% at Noon Wins +29% Annual Energy</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1325</div>
+  <h1>How Solar Inverter DC/AC Oversizing: Why Clipping 2% at Noon Wins +29% Annual Energy is computed</h1>
+  <p class="thesis">Integrates hourly solar elevation across a 10-band clear-to-overcast irradiance distribution, comparing clipped AC output against unclipped DC-to-AC potential at 97.5% inverter efficiency.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">P_AC(t) = 0.975 · min(P_inv, ILR · P_inv · 0.86 · k_sky · sin^1.15(θ))  |  Clip = 1 − E_AC / E_ideal</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Good, J. &amp; Johnson, J. X. (2016), Solar Energy 130:</strong> Impact of inverter loading ratio on solar photovoltaic system performance.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Uses a symmetric 12-hour daylight profile rather than location-specific TMY3 hourly weather files.</li><li>Excludes single-axis tracking (which widens morning/evening shoulders and lowers optimal ILR slightly) and inverter thermal derating.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "DC / AC", "brandSub": "PV Clipping", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

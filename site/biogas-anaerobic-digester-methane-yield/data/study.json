@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1322,
+    "slug": "biogas-anaerobic-digester-methane-yield",
+    "title": "Anaerobic Biogas Digester Yield: Why C/N Imbalance & Cold Tanks Halve Methane Output",
+    "question": "How much methane and electricity can a farm or food-waste digester actually produce — and why does feeding too much nitrogen-rich manure poison its own microbes?",
+    "parent": "FacilityAtlas",
+    "section": "DI",
+    "section_name": "Energy, Thermodynamics, Power & Storage V",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "DE",
+      "CN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Mesophilic optimal (25:1)",
+      "vsKgDay": 1000,
+      "cnRatio": 25,
+      "tempC": 37
+    },
+    {
+      "name": "Thermophilic 55°C (25:1)",
+      "vsKgDay": 1000,
+      "cnRatio": 25,
+      "tempC": 55
+    },
+    {
+      "name": "Dairy manure (18:1, 37°C)",
+      "vsKgDay": 1000,
+      "cnRatio": 18,
+      "tempC": 37
+    },
+    {
+      "name": "Poultry NH₃ shock (10:1)",
+      "vsKgDay": 1000,
+      "cnRatio": 10,
+      "tempC": 37
+    },
+    {
+      "name": "Straw N-starved (48:1)",
+      "vsKgDay": 1000,
+      "cnRatio": 48,
+      "tempC": 37
+    },
+    {
+      "name": "Cold winter pit (18°C)",
+      "vsKgDay": 1000,
+      "cnRatio": 25,
+      "tempC": 18
+    }
+  ]
+}

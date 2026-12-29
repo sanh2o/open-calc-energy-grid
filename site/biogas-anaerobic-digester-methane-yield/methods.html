@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Anaerobic Biogas Digester Yield: Why C/N Imbalance &amp; Cold Tanks Halve Methane Output</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1322</div>
+  <h1>How Anaerobic Biogas Digester Yield: Why C/N Imbalance &amp; Cold Tanks Halve Methane Output is computed</h1>
+  <p class="thesis">Combines a 0.42 m³ CH₄/kg VS mixed-substrate Buswell baseline (9.97 kWh/m³ LHV, 35% CHP electrical efficiency) with asymmetric C/N inhibition and mesophilic/thermophilic temperature kinetics.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">Q_CH4 = VS · 0.42 · f_CN(C/N) · f_T(T)  |  E_th = 9.97 · Q_CH4  |  E_el = 0.35 · E_th</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Deublein, D. &amp; Steinhauser, A. (2011), Wiley-VCH:</strong> Biogas from Waste and Renewable Resources: An Introduction.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Excludes digester self-heating parasitic energy (~10–25% of biogas thermal energy in cold climates).</li><li>Assumes adequate hydraulic retention time (20–30 days) and absence of heavy-metal or antibiotic toxins.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "CH\u2084 \u00b7 C/N", "brandSub": "Biogas Yield", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

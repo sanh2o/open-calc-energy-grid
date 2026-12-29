@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1323,
+    "slug": "solar-pv-noct-cell-temperature-derate",
+    "title": "Solar PV Cell Heat Derating: Why Blistering Sahara Noon Erases 18% of Nameplate Watts",
+    "question": "Solar panels are rated in a cool 25°C lab — so how much output disappears when desert air hits 45°C and dark silicon cells bake at 76°C?",
+    "parent": "GridAtlas",
+    "section": "DI",
+    "section_name": "Energy, Thermodynamics, Power & Storage V",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "AE",
+      "US"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Alpine Cold (−10°C)",
+      "ambientC": -10,
+      "irradianceWm2": 1000,
+      "gammaPctC": 0.35
+    },
+    {
+      "name": "Cool Spring (10°C)",
+      "ambientC": 10,
+      "irradianceWm2": 1000,
+      "gammaPctC": 0.35
+    },
+    {
+      "name": "Temperate (25°C)",
+      "ambientC": 25,
+      "irradianceWm2": 1000,
+      "gammaPctC": 0.35
+    },
+    {
+      "name": "Hot Summer (35°C)",
+      "ambientC": 35,
+      "irradianceWm2": 1000,
+      "gammaPctC": 0.35
+    },
+    {
+      "name": "Sahara Noon (45°C)",
+      "ambientC": 45,
+      "irradianceWm2": 1000,
+      "gammaPctC": 0.35
+    },
+    {
+      "name": "Sahara HJT (45°C, −0.25%)",
+      "ambientC": 45,
+      "irradianceWm2": 1000,
+      "gammaPctC": 0.25
+    }
+  ]
+}

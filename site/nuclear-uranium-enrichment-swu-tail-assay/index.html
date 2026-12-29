@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Uranium Enrichment SWU Math: Why 4.5% Reactor Fuel Discards 89% as Depleted Tails</title>
+<meta name="description" content="Natural uranium is 0.711% U-235 — so how many kilograms of raw uranium and centrifuge SWU does it take to make 1 kg of 4.5% reactor fuel or 19.75% HALEU?">
+<meta property="og:title" content="Uranium Enrichment SWU Math: Why 4.5% Reactor Fuel Discards 89% as Depleted Tails">
+<meta property="og:description" content="Natural uranium is 0.711% U-235 — so how many kilograms of raw uranium and centrifuge SWU does it take to make 1 kg of 4.5% reactor fuel or 19.75% HALEU?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1324 · Energy, Thermodynamics, Power &amp; Storage V · ScienceLedger · GLOBAL · US · FR · JP</div>
+  <h1>Natural uranium is 0.711% U-235 — so how many kilograms of raw uranium and centrifuge SWU does it take to make 1 kg of 4.5% reactor fuel or 19.75% HALEU?</h1>
+  <p class="thesis" id="thesis">Enriching natural uranium (0.711% U-235) to 4.5% light-water reactor fuel at a 0.25% tails assay requires 9.22 kg of raw uranium and 6.87 SWU per kg of fuel — discarding 89.2% of the mined metal as depleted uranium!</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Separative Work Units (SWU per kg enriched uranium) across fuel grades</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Because most separation work happens near 0.7% natural feed, HALEU (19.75%) takes 6.6× the SWU of standard 4.5% fuel.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Natural feed ratio, depleted tails share, and centrifuge SWU across 6 enrichment targets</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Notice why modern gas centrifuges (50 kWh/SWU) crushed Cold War gaseous diffusion (2,500 kWh/SWU): a 50× energy drop means enriching 1 tonne of reactor fuel now consumes just 344 MWh — under 0.1% of the ~360,000 MWh of electricity that fuel will generate!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style="margin:0;padding-left:18px"><li><strong>Tails assay is an economic dial:</strong> when uranium ore is expensive and centrifuges are idle, plants drop tails toward 0.15% ('underfeeding').</li><li><strong>Most SWU happens in the first 5%:</strong> enriching from 0.71% to 5% does ~60% of the total separative work needed to reach 90%.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { compute } from './js/model.js';
+renderChrome({"brandMain": "SWU \u00b7 U\u00b2\u00b3\u2075", "brandSub": "Enrichment", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.scenarios.map((sc) => ({ ...sc, ...compute(sc) }));
+function fmtVal(v, kind) {
+  if (typeof v === 'string') return v;
+  if (v == null || !isFinite(v)) return '—';
+  if (kind === 'pct0') return (v * 100).toFixed(0) + '%';
+  if (kind === 'pct1') return (v * 100).toFixed(1) + '%';
+  if (kind === 'pct2') return (v * 100).toFixed(2) + '%';
+  if (kind === 'pct3') return (v * 100).toFixed(3) + '%';
+  if (kind === 'n0') return fmt.n(v, 0);
+  if (kind === 'n1') return fmt.n(v, 1);
+  if (kind === 'n2') return fmt.n(v, 2);
+  if (kind === 'n3') return fmt.n(v, 3);
+  if (kind === 'n4') return fmt.n(v, 4);
+  if (kind === 'usd') return fmt.usd(v, 0);
+  return String(v);
+}
+const kpiCfg = [{"idx": 0, "key": "feedRatio", "label": "Raw U per kg 4.5% fuel", "fmt": "n2", "suffix": " kg", "cls": "warn"}, {"idx": 0, "key": "swuPerKg", "label": "SWU per kg 4.5% fuel", "fmt": "n2", "suffix": "", "cls": ""}, {"idx": 0, "key": "depletedFrac", "label": "Discarded as depleted U", "fmt": "pct1", "suffix": "", "cls": "bad"}, {"idx": 5, "key": "swuPerKg", "label": "HALEU 19.75% SWU/kg", "fmt": "n1", "suffix": "", "cls": "warn"}];
+document.getElementById('kpis').innerHTML = kpiCfg.map((k) => {
+  const r = rows[k.idx];
+  const val = fmtVal(r[k.key], k.fmt) + (k.suffix || '');
+  return `<div class="kpi ${k.cls || ''}"><b>${val}</b><span>${k.label}</span></div>`;
+}).join('');
+const chartKey = "swuPerKg";
+const chartFmt = "n1";
+const chartSuffix = " SWU";
+const vals = rows.map((r) => Number(r[chartKey]) || 0);
+const loV = Math.min(0, ...vals);
+const hiV = Math.max(1e-6, ...vals) * 1.15;
+const W = 680, H = 230, sy = scale(loV, hiV, 184, 26), y0 = sy(0);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 42, y1: y0, x2: W - 18, y2: y0, stroke: COL.line2 }, g);
+const stepX = (W - 76) / rows.length;
+const barW = Math.min(54, stepX * 0.56);
+rows.forEach((r, i) => {
+  const v = Number(r[chartKey]) || 0;
+  const x = 48 + i * stepX + (stepX - barW) / 2;
+  const top = v >= 0 ? sy(v) : y0;
+  const h = Math.max(3, Math.abs(sy(v) - y0));
+  const fill = v < 0 ? COL.terra : (i === rows.length - 1 ? COL.ochre : COL.teal);
+  svg('rect', { x, y: top, width: barW, height: h, rx: 3, fill }, g);
+  const shortLbl = r.name.length > 14 ? r.name.slice(0, 13) + '…' : r.name;
+  text(g, x + barW / 2, 206, shortLbl, { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + barW / 2, v >= 0 ? top - 5 : top + h + 12, fmtVal(v, chartFmt) + chartSuffix, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+const cols = [["Fuel Target", "name", "str", false, ""], ["Product", "productPct", "n2", true, "%"], ["Tails", "tailsPct", "n2", true, "%"], ["Feed/Prod", "feedRatio", "n2", true, "\u00d7"], ["Depleted", "depletedFrac", "pct1", true, ""], ["SWU / kg", "swuPerKg", "n2", true, ""]];
+document.getElementById('tbl').innerHTML = '<thead><tr>' + cols.map(([h, , , isN]) => `<th${isN ? ' class="n"' : ''}>${h}</th>`).join('') + '</tr></thead><tbody>' + rows.map((r) => '<tr>' + cols.map(([, key, kind, isN, suf]) => `<td${isN ? ' class="n"' : ''}>${fmtVal(r[key], kind)}${suf || ''}</td>`).join('') + '</tr>').join('') + '</tbody>';
+</script>
+</body></html>

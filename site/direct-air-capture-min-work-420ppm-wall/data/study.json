@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1330,
+    "slug": "direct-air-capture-min-work-420ppm-wall",
+    "title": "Direct Air Capture Thermodynamics: Why 420 ppm Air Demands 3.3× More Work Than Flue Gas",
+    "question": "What is the absolute physical floor on energy required to pull 1 tonne of CO₂ out of open 420 ppm air — and how many cubic meters of sky must fans blow through the contactor?",
+    "parent": "SubsurfaceQuarry",
+    "section": "DI",
+    "section_name": "Energy, Thermodynamics, Power & Storage V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Open Air DAC (420 ppm)",
+      "co2Ppm": 420,
+      "secondLawEffPct": 10,
+      "captureFracPct": 75
+    },
+    {
+      "name": "Future DAC (420 ppm, 18%)",
+      "co2Ppm": 420,
+      "secondLawEffPct": 18,
+      "captureFracPct": 75
+    },
+    {
+      "name": "Gas CCGT Flue (4%)",
+      "co2Ppm": 40000,
+      "secondLawEffPct": 15,
+      "captureFracPct": 90
+    },
+    {
+      "name": "Coal Flue Gas (12%)",
+      "co2Ppm": 120000,
+      "secondLawEffPct": 18,
+      "captureFracPct": 90
+    },
+    {
+      "name": "Cement Kiln (22%)",
+      "co2Ppm": 220000,
+      "secondLawEffPct": 20,
+      "captureFracPct": 90
+    },
+    {
+      "name": "Biogas Upgrade (40%)",
+      "co2Ppm": 400000,
+      "secondLawEffPct": 25,
+      "captureFracPct": 90
+    }
+  ]
+}

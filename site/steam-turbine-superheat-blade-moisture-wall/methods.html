@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Steam Turbine Superheat &amp; Moisture Wall: Why Wet Exhaust Droplets Force 540°C Boilers</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1326</div>
+  <h1>How Steam Turbine Superheat &amp; Moisture Wall: Why Wet Exhaust Droplets Force 540°C Boilers is computed</h1>
+  <p class="thesis">Evaluates a non-reheat Rankine expansion to a 0.08 bar (41.5°C) condenser using calibrated steam saturation curves and ideal superheat enthalpy/entropy increments.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">h_2 = h_1 − η_T·(h_1 − h_2s)  |  y_wet = 1 − (h_2 − h_f)/h_fg  |  η_th = (h_1 − h_2)/(h_1 − h_f)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Cengel, Y. A. &amp; Boles, M. A. (2019), McGraw-Hill:</strong> Thermodynamics: An Engineering Approach — Rankine superheat and moisture limits.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Models single-expansion without intermediate boiler reheat or feedwater regenerative heaters (which lower moisture and add ~4–6% efficiency in modern plants).</li><li>Uses an analytical steam correlation accurate to ~2% rather than full IAPWS-IF97 lookup tables.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "12% Wet", "brandSub": "Steam Blades", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

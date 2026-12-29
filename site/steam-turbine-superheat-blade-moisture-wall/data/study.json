@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1326,
+    "slug": "steam-turbine-superheat-blade-moisture-wall",
+    "title": "Steam Turbine Superheat & Moisture Wall: Why Wet Exhaust Droplets Force 540°C Boilers",
+    "question": "If raising boiler pressure boosts power-plant efficiency, why can't engineers simply crank pressure to 160 bar at 360°C without destroying the turbine in weeks?",
+    "parent": "ManufacturingAtlas",
+    "section": "DI",
+    "section_name": "Energy, Thermodynamics, Power & Storage V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "CN",
+      "IN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Wet 160 bar (360°C)",
+      "inletTempC": 360,
+      "inletBar": 160,
+      "turbineEffPct": 86
+    },
+    {
+      "name": "Subcritical (540°C, 160b)",
+      "inletTempC": 540,
+      "inletBar": 160,
+      "turbineEffPct": 88
+    },
+    {
+      "name": "Ultra-super (600°C, 240b)",
+      "inletTempC": 600,
+      "inletBar": 240,
+      "turbineEffPct": 90
+    },
+    {
+      "name": "Low-P Geothermal (220°C)",
+      "inletTempC": 220,
+      "inletBar": 20,
+      "turbineEffPct": 82
+    },
+    {
+      "name": "Nuclear PWR (290°C, 70b)",
+      "inletTempC": 290,
+      "inletBar": 70,
+      "turbineEffPct": 86
+    },
+    {
+      "name": "CCGT HRSG (565°C, 100b)",
+      "inletTempC": 565,
+      "inletBar": 100,
+      "turbineEffPct": 88
+    }
+  ]
+}

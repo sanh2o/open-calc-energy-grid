@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1327,
+    "slug": "sodium-ion-vs-lfp-nmc-pack-density-gap",
+    "title": "Sodium-Ion vs. LFP vs. NMC Packs: Why 3.0 V Cells Add 47% EV Mass Yet Win Grid Storage",
+    "question": "Sodium is 1,000× more abundant than lithium and needs zero cobalt or nickel — so how many extra kilograms does a sodium-ion battery pack actually add to an 80 kWh electric car?",
+    "parent": "GridAtlas",
+    "section": "DI",
+    "section_name": "Energy, Thermodynamics, Power & Storage V",
+    "places": [
+      "GLOBAL",
+      "CN",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Na-ion Gen-1 (3.0V)",
+      "cellVoltageV": 3.0,
+      "cellCapMahG": 52,
+      "ctpPct": 76
+    },
+    {
+      "name": "Na-ion Gen-2 (3.1V)",
+      "cellVoltageV": 3.1,
+      "cellCapMahG": 57,
+      "ctpPct": 78
+    },
+    {
+      "name": "LFP Blade CTP (3.25V)",
+      "cellVoltageV": 3.25,
+      "cellCapMahG": 56,
+      "ctpPct": 78
+    },
+    {
+      "name": "LMFP Next (3.55V)",
+      "cellVoltageV": 3.55,
+      "cellCapMahG": 59,
+      "ctpPct": 78
+    },
+    {
+      "name": "NMC-811 CTP (3.70V)",
+      "cellVoltageV": 3.7,
+      "cellCapMahG": 74,
+      "ctpPct": 75
+    },
+    {
+      "name": "Solid-State Target (3.8V)",
+      "cellVoltageV": 3.8,
+      "cellCapMahG": 95,
+      "ctpPct": 76
+    }
+  ]
+}

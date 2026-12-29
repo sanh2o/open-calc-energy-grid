@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-energy-grid",
   "theme": "Energy & the grid",
-  "title": "Energy & Grid Studies (92)",
-  "count": 92,
+  "title": "Energy & Grid Studies (102)",
+  "count": 102,
   "studies": [
     {
       "num": 129,
@@ -2386,6 +2386,276 @@
         "AU"
       ],
       "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1321,
+      "slug": "otec-ocean-thermal-carnot-pump-wall",
+      "chunk": 123,
+      "section": "DI",
+      "section_name": "Energy, Thermodynamics, Power & Storage V",
+      "title": "Ocean Thermal Energy (OTEC): Why a 20°C Sea Gradient Yields Only 2% Net Power",
+      "question": "Tropical oceans store vast heat between 26°C surface water and 4°C abyssal depths — so why does pumping cold water up a 1 km pipe eat a third of an OTEC plant's electricity?",
+      "hook": "Across a 24°C tropical gradient (28°C surface vs. 4°C deep), Carnot's limit is already just",
+      "key_stat": "Across a 24°C tropical gradient (28°C surface vs. 4°C deep), Carnot's limit is already just 8.0%; heat-exchanger pinch drops gross turbine efficiency to 4.3%, and pumping 4.2 m³/s of deep water per MW up a 1,000 m pipe leaves only 2.8% net thermal efficiency!",
+      "blurb": "Closed-cycle Ocean Thermal Energy Conversion (OTEC) thermodynamic model computing Carnot ceiling, heat-exchanger pinch loss, cold-water pumping load, and net efficiency.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "JP",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1322,
+      "slug": "biogas-anaerobic-digester-methane-yield",
+      "chunk": 123,
+      "section": "DI",
+      "section_name": "Energy, Thermodynamics, Power & Storage V",
+      "title": "Anaerobic Biogas Digester Yield: Why C/N Imbalance & Cold Tanks Halve Methane Output",
+      "question": "How much methane and electricity can a farm or food-waste digester actually produce — and why does feeding too much nitrogen-rich manure poison its own microbes?",
+      "hook": "At optimal 37°C mesophilic heat and a 25:1 carbon-to-nitrogen ratio, 1,000 kg/day of",
+      "key_stat": "At optimal 37°C mesophilic heat and a 25:1 carbon-to-nitrogen ratio, 1,000 kg/day of volatile solids yields 420 m³/day of methane (4,187 kWh thermal / 1,466 kWh electric) — while letting C/N fall to 10 triggers ammonia inhibition that cuts gas yield by 85%!",
+      "blurb": "Anaerobic digester stoichiometry and microbial kinetics calculator modeling volatile-solids loading, C/N ammonia-inhibition penalty, and psychrophilic vs. thermophilic temperatures.",
+      "parent": "FacilityAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "DE",
+        "CN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1323,
+      "slug": "solar-pv-noct-cell-temperature-derate",
+      "chunk": 123,
+      "section": "DI",
+      "section_name": "Energy, Thermodynamics, Power & Storage V",
+      "title": "Solar PV Cell Heat Derating: Why Blistering Sahara Noon Erases 18% of Nameplate Watts",
+      "question": "Solar panels are rated in a cool 25°C lab — so how much output disappears when desert air hits 45°C and dark silicon cells bake at 76°C?",
+      "hook": "Under 1,000 W/m² Sahara sun at 45°C ambient air, standard silicon PV cells bake to 76.3°C",
+      "key_stat": "Under 1,000 W/m² Sahara sun at 45°C ambient air, standard silicon PV cells bake to 76.3°C — wiping out 17.9% of nameplate power (−0.35%/°C), whereas the exact same sunlight on a −10°C alpine day actually delivers +1.3% ABOVE nameplate rating!",
+      "blurb": "NOCT/Ross thermal model of photovoltaic cell temperature and voltage drop comparing desert heat derating against alpine cold-weather bonus across silicon cell technologies.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "AE",
+        "US"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1324,
+      "slug": "nuclear-uranium-enrichment-swu-tail-assay",
+      "chunk": 123,
+      "section": "DI",
+      "section_name": "Energy, Thermodynamics, Power & Storage V",
+      "title": "Uranium Enrichment SWU Math: Why 4.5% Reactor Fuel Discards 89% as Depleted Tails",
+      "question": "Natural uranium is 0.711% U-235 — so how many kilograms of raw uranium and centrifuge SWU does it take to make 1 kg of 4.5% reactor fuel or 19.75% HALEU?",
+      "hook": "Enriching natural uranium (0.711% U-235) to 4.5% light-water reactor fuel at a 0.25% tails",
+      "key_stat": "Enriching natural uranium (0.711% U-235) to 4.5% light-water reactor fuel at a 0.25% tails assay requires 9.22 kg of raw uranium and 6.87 SWU per kg of fuel — discarding 89.2% of the mined metal as depleted uranium!",
+      "blurb": "Exact Dirac-Peierls isotope separation calculator computing uranium feed ratio, depleted tails fraction, and Separative Work Units (SWU) across assay levels.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "FR",
+        "JP"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1325,
+      "slug": "solar-inverter-dc-ac-clipping-ratio-opt",
+      "chunk": 123,
+      "section": "DI",
+      "section_name": "Energy, Thermodynamics, Power & Storage V",
+      "title": "Solar Inverter DC/AC Oversizing: Why Clipping 2% at Noon Wins +29% Annual Energy",
+      "question": "If you bolt 1,350 kW of solar panels onto a 1,000 kW inverter, the inverter chops off the noon peak — so why do almost all utility solar farms oversize DC by 1.3×–1.4×?",
+      "hook": "Oversizing panels to 1.35× inverter capacity clips only 1.1% of raw DC energy at clear",
+      "key_stat": "Oversizing panels to 1.35× inverter capacity clips only 1.1% of raw DC energy at clear summer noons while boosting annual AC output per inverter MW by +33.5% — turning a sharp noon spike into a wider, grid-friendly afternoon plateau!",
+      "blurb": "Deterministic clear-and-cloudy solar profile integrator modeling inverter loading ratio (ILR), midday clipping losses, AC capacity factor, and incremental energy yield.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "AU"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1326,
+      "slug": "steam-turbine-superheat-blade-moisture-wall",
+      "chunk": 123,
+      "section": "DI",
+      "section_name": "Energy, Thermodynamics, Power & Storage V",
+      "title": "Steam Turbine Superheat & Moisture Wall: Why Wet Exhaust Droplets Force 540°C Boilers",
+      "question": "If raising boiler pressure boosts power-plant efficiency, why can't engineers simply crank pressure to 160 bar at 360°C without destroying the turbine in weeks?",
+      "hook": "Expanding 160-bar near-saturated steam (360°C) into a 0.08-bar vacuum condenser produces",
+      "key_stat": "Expanding 160-bar near-saturated steam (360°C) into a 0.08-bar vacuum condenser produces 28.4% liquid water droplets hitting Mach-1.4 last-stage blades like sandblasting grit — forcing 565°C superheat (or reheat) to keep exhaust moisture below the 12% erosion cliff!",
+      "blurb": "Rankine steam-expansion thermodynamic calculator modeling boiler pressure, superheat temperature, turbine efficiency, exhaust moisture fraction, and net cycle thermal efficiency.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "CN",
+        "IN"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1327,
+      "slug": "sodium-ion-vs-lfp-nmc-pack-density-gap",
+      "chunk": 123,
+      "section": "DI",
+      "section_name": "Energy, Thermodynamics, Power & Storage V",
+      "title": "Sodium-Ion vs. LFP vs. NMC Packs: Why 3.0 V Cells Add 47% EV Mass Yet Win Grid Storage",
+      "question": "Sodium is 1,000× more abundant than lithium and needs zero cobalt or nickel — so how many extra kilograms does a sodium-ion battery pack actually add to an 80 kWh electric car?",
+      "hook": "Because sodium sits 0.3 V higher in redox potential and weighs 3.3× more per ion than",
+      "key_stat": "Because sodium sits 0.3 V higher in redox potential and weighs 3.3× more per ion than lithium, a Gen-1 Na-ion pack delivers ~119 Wh/kg (673 kg for 80 kWh) vs. 142 Wh/kg for LFP (565 kg) and 204 Wh/kg for NMC-811 (392 kg) — a 72% EV mass penalty that vanishes in stationary grid containers!",
+      "blurb": "Electrochemical cell-to-pack energy density calculator converting nominal voltage, cell specific capacity, and cell-to-pack ratio into EV pack mass and grid footprint.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "CN",
+        "US",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1328,
+      "slug": "transmission-line-catenary-thermal-sag-cliff",
+      "chunk": 123,
+      "section": "DI",
+      "section_name": "Energy, Thermodynamics, Power & Storage V",
+      "title": "Transmission Line Thermal Sag: Why a Calm Hot Afternoon Drops Power Lines Into Trees",
+      "question": "Why did a single hot, windless Ohio afternoon trigger the 2003 Northeast Blackout — and how much extra power can Dynamic Line Rating unlock when a 3 m/s breeze blows?",
+      "hook": "Carrying 1,100 A on a 300 m ACSR Drake span at 38°C ambient, dropping crosswind from 3.0",
+      "key_stat": "Carrying 1,100 A on a 300 m ACSR Drake span at 38°C ambient, dropping crosswind from 3.0 m/s to a still 0.6 m/s spikes conductor temperature from 70°C to 112°C and drops the line 1.07 m lower — while a 3 m/s breeze raises safe 90°C ampacity by +34%!",
+      "blurb": "IEEE 738 overhead conductor steady-state heat-balance and parabolic catenary elongation solver quantifying wind-cooling ampacity and thermal sag clearance.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1329,
+      "slug": "liquid-air-storage-laes-linde-roundtrip",
+      "chunk": 123,
+      "section": "DI",
+      "section_name": "Energy, Thermodynamics, Power & Storage V",
+      "title": "Liquid Air Energy Storage (LAES): How Cold Gravel Beds Lift Cryo Storage From 17% to 60%",
+      "question": "Compressing and freezing air to −196°C looks wildly inefficient — so how do modern Liquid Air Energy Storage plants achieve 55–60% round-trip efficiency using steel tanks and crushed rocks?",
+      "hook": "Naive standalone air liquefaction and ambient re-expansion achieves just 16.8% round-trip",
+      "key_stat": "Naive standalone air liquefaction and ambient re-expansion achieves just 16.8% round-trip efficiency — but trapping −196°C cold exergy in gravel beds (80% recycle) and reusing 200°C compression heat boosts LAES to 49.9% (and 61.5% with 260°C industrial waste heat)!",
+      "blurb": "Cryogenic Liquid Air Energy Storage (LAES) thermodynamic calculator modeling Claude liquefaction work, gravel-bed cold recycle, hot-oil heat recovery, and round-trip efficiency.",
+      "parent": "Setu",
+      "places": [
+        "GLOBAL",
+        "GB",
+        "US",
+        "DE"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1330,
+      "slug": "direct-air-capture-min-work-420ppm-wall",
+      "chunk": 123,
+      "section": "DI",
+      "section_name": "Energy, Thermodynamics, Power & Storage V",
+      "title": "Direct Air Capture Thermodynamics: Why 420 ppm Air Demands 3.3× More Work Than Flue Gas",
+      "question": "What is the absolute physical floor on energy required to pull 1 tonne of CO₂ out of open 420 ppm air — and how many cubic meters of sky must fans blow through the contactor?",
+      "hook": "Thermodynamic mixing entropy sets an unbreakable floor of 131 kWh/tCO₂ for 420 ppm air (75%",
+      "key_stat": "Thermodynamic mixing entropy sets an unbreakable floor of 131 kWh/tCO₂ for 420 ppm air (75% capture) — 3.2× steeper than 12% coal flue gas (41 kWh/tCO₂); at a realistic 10% second-law efficiency, Direct Air Capture consumes 1,312 kWh and sweeps 1.76 million m³ of air per tonne!",
+      "blurb": "Exact Gibbs free-energy demixing calculator comparing Direct Air Capture (420 ppm) against gas, coal, and cement flue streams across second-law efficiency and capture rate.",
+      "parent": "SubsurfaceQuarry",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
       "status": "published",
       "built_at": "2026-12-29",
       "tab_labels": [

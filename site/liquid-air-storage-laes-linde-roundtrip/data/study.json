@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1329,
+    "slug": "liquid-air-storage-laes-linde-roundtrip",
+    "title": "Liquid Air Energy Storage (LAES): How Cold Gravel Beds Lift Cryo Storage From 17% to 60%",
+    "question": "Compressing and freezing air to −196°C looks wildly inefficient — so how do modern Liquid Air Energy Storage plants achieve 55–60% round-trip efficiency using steel tanks and crushed rocks?",
+    "parent": "Setu",
+    "section": "DI",
+    "section_name": "Energy, Thermodynamics, Power & Storage V",
+    "places": [
+      "GLOBAL",
+      "GB",
+      "US",
+      "DE"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Naive (0% cold, 20°C)",
+      "coldRecyclePct": 0,
+      "expandTempC": 20,
+      "turboEffPct": 85
+    },
+    {
+      "name": "Cold-only (80%, 20°C)",
+      "coldRecyclePct": 80,
+      "expandTempC": 20,
+      "turboEffPct": 85
+    },
+    {
+      "name": "Heat-only (0%, 200°C)",
+      "coldRecyclePct": 0,
+      "expandTempC": 200,
+      "turboEffPct": 85
+    },
+    {
+      "name": "Commercial LAES (80%, 200°C)",
+      "coldRecyclePct": 80,
+      "expandTempC": 200,
+      "turboEffPct": 88
+    },
+    {
+      "name": "Waste-Heat LAES (85%, 260°C)",
+      "coldRecyclePct": 85,
+      "expandTempC": 260,
+      "turboEffPct": 90
+    },
+    {
+      "name": "Low-grade turbo (80%, 180°C)",
+      "coldRecyclePct": 80,
+      "expandTempC": 180,
+      "turboEffPct": 78
+    }
+  ]
+}

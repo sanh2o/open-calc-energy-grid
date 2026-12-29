@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1321,
+    "slug": "otec-ocean-thermal-carnot-pump-wall",
+    "title": "Ocean Thermal Energy (OTEC): Why a 20°C Sea Gradient Yields Only 2% Net Power",
+    "question": "Tropical oceans store vast heat between 26°C surface water and 4°C abyssal depths — so why does pumping cold water up a 1 km pipe eat a third of an OTEC plant's electricity?",
+    "parent": "GridAtlas",
+    "section": "DI",
+    "section_name": "Energy, Thermodynamics, Power & Storage V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "JP",
+      "IN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Prime Tropics (28/4°C)",
+      "surfaceC": 28,
+      "deepC": 4,
+      "pipeLenM": 1000
+    },
+    {
+      "name": "Warm Equator (30/4°C)",
+      "surfaceC": 30,
+      "deepC": 4,
+      "pipeLenM": 900
+    },
+    {
+      "name": "Standard OTEC (24/4°C)",
+      "surfaceC": 24,
+      "deepC": 4,
+      "pipeLenM": 1000
+    },
+    {
+      "name": "Marginal Sea (20/4°C)",
+      "surfaceC": 20,
+      "deepC": 4,
+      "pipeLenM": 1000
+    },
+    {
+      "name": "Deep Shelf (26/4°C, 2km)",
+      "surfaceC": 26,
+      "deepC": 4,
+      "pipeLenM": 2000
+    },
+    {
+      "name": "Shallow Drop (28/6°C)",
+      "surfaceC": 28,
+      "deepC": 6,
+      "pipeLenM": 600
+    }
+  ]
+}

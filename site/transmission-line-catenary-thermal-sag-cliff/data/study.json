@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1328,
+    "slug": "transmission-line-catenary-thermal-sag-cliff",
+    "title": "Transmission Line Thermal Sag: Why a Calm Hot Afternoon Drops Power Lines Into Trees",
+    "question": "Why did a single hot, windless Ohio afternoon trigger the 2003 Northeast Blackout — and how much extra power can Dynamic Line Rating unlock when a 3 m/s breeze blows?",
+    "parent": "GridAtlas",
+    "section": "DI",
+    "section_name": "Energy, Thermodynamics, Power & Storage V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Still heatwave (0.6 m/s)",
+      "currentAmps": 1100,
+      "windMs": 0.6,
+      "ambientC": 38
+    },
+    {
+      "name": "Light breeze (1.5 m/s)",
+      "currentAmps": 1100,
+      "windMs": 1.5,
+      "ambientC": 38
+    },
+    {
+      "name": "Moderate wind (3.0 m/s)",
+      "currentAmps": 1100,
+      "windMs": 3.0,
+      "ambientC": 38
+    },
+    {
+      "name": "Windy front (5.0 m/s)",
+      "currentAmps": 1100,
+      "windMs": 5.0,
+      "ambientC": 38
+    },
+    {
+      "name": "Overload still (1350 A)",
+      "currentAmps": 1350,
+      "windMs": 0.6,
+      "ambientC": 38
+    },
+    {
+      "name": "Cool winter (10°C, 2m/s)",
+      "currentAmps": 1100,
+      "windMs": 2.0,
+      "ambientC": 10
+    }
+  ]
+}
