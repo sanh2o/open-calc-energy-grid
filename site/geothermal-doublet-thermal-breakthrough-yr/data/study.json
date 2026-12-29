@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1225,
+    "slug": "geothermal-doublet-thermal-breakthrough-yr",
+    "title": "Geothermal Reinjection Doublet Breakthrough: Why Halving Well Spacing Cuts Life 4×",
+    "question": "When a geothermal district-heating plant reinjects cooled 30°C brine back underground, how many years before the cold front reaches the hot production well?",
+    "parent": "SubsurfaceQuarry",
+    "section": "CY",
+    "section_name": "Energy, Grids, Storage & Thermodynamics IV",
+    "places": [
+      "GLOBAL",
+      "NL",
+      "FR",
+      "US"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Too close (500m spacing)",
+      "spacingM": 500,
+      "thickM": 50,
+      "flowM3h": 200
+    },
+    {
+      "name": "Paris Dogger std (1000m)",
+      "spacingM": 1000,
+      "thickM": 50,
+      "flowM3h": 200
+    },
+    {
+      "name": "Dutch greenhouse (1400m)",
+      "spacingM": 1400,
+      "thickM": 60,
+      "flowM3h": 250
+    },
+    {
+      "name": "High-flow stress (350 m³/h)",
+      "spacingM": 1000,
+      "thickM": 50,
+      "flowM3h": 350
+    },
+    {
+      "name": "Thin 25m reservoir",
+      "spacingM": 1000,
+      "thickM": 25,
+      "flowM3h": 200
+    },
+    {
+      "name": "Wide 1800m doublet",
+      "spacingM": 1800,
+      "thickM": 60,
+      "flowM3h": 200
+    }
+  ]
+}

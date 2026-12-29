@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1226,
+    "slug": "critical-radius-pipe-insulation-paradox",
+    "title": "Critical Radius of Pipe Insulation: Why Wrapping Thin Wires Makes Them Cool Faster",
+    "question": "How can wrapping insulating rubber or plastic around a hot 6 mm copper wire or steam tube actually DOUBLE its heat loss instead of trapping heat?",
+    "parent": "FacilityAtlas",
+    "section": "CY",
+    "section_name": "Energy, Grids, Storage & Thermodynamics IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "IN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Bare 3mm wire (r2=3mm)",
+      "outerRadiusMm": 3,
+      "kWmK": 0.2,
+      "hWm2K": 10
+    },
+    {
+      "name": "Thin PVC coat (r2=10mm)",
+      "outerRadiusMm": 10,
+      "kWmK": 0.2,
+      "hWm2K": 10
+    },
+    {
+      "name": "Worst peak r_c (20mm)",
+      "outerRadiusMm": 20,
+      "kWmK": 0.2,
+      "hWm2K": 10
+    },
+    {
+      "name": "Thick PVC (50mm)",
+      "outerRadiusMm": 50,
+      "kWmK": 0.2,
+      "hWm2K": 10
+    },
+    {
+      "name": "Fiberglass (r2=20mm)",
+      "outerRadiusMm": 20,
+      "kWmK": 0.04,
+      "hWm2K": 10
+    },
+    {
+      "name": "Windy air h=30 (10mm)",
+      "outerRadiusMm": 10,
+      "kWmK": 0.2,
+      "hWm2K": 30
+    }
+  ]
+}

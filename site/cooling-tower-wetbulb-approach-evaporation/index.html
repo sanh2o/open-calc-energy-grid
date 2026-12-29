@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Evaporative Cooling Tower Water Math: Latent Heat &amp; Cycles of Concentration</title>
+<meta name="description" content="Why does a 500 MW thermal cooling tower gulp 15–25 million liters of water every single day — and how do &#x27;Cycles of Concentration&#x27; cut withdrawal by 40%?">
+<meta property="og:title" content="Evaporative Cooling Tower Water Math: Latent Heat &amp; Cycles of Concentration">
+<meta property="og:description" content="Why does a 500 MW thermal cooling tower gulp 15–25 million liters of water every single day — and how do &#x27;Cycles of Concentration&#x27; cut withdrawal by 40%?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1229 · Energy, Grids, Storage &amp; Thermodynamics IV · FacilityAtlas · GLOBAL · US · IN · AE</div>
+  <h1>Why does a 500 MW thermal cooling tower gulp 15–25 million liters of water every single day — and how do &#x27;Cycles of Concentration&#x27; cut withdrawal by 40%?</h1>
+  <p class="thesis" id="thesis">Water&#x27;s latent heat (2.43 MJ/kg) locks evaporative cooling to ~1.19 L per kWh of rejected heat! Worse, running at just 2 Cycles of Concentration dumps an EQUAL volume as salty blowdown (2.0× makeup), whereas raising to 6 Cycles slashes total water use by 40%!</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Total daily makeup water demand (m³/day) across plant &amp; water regimes</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Evaporation is fixed by thermodynamics; only blowdown responds to water chemistry treatment (CoC).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Evaporation, blowdown, and total makeup water across 6 cooling-tower setups</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Notice why dry air-cooled condensers cost more electricity: wet towers ride the huge 2,430 kJ/kg latent vaporization jump right down toward ambient wet-bulb temperature, whereas dry fin-fans hit the much hotter dry-bulb ceiling.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style="margin:0;padding-left:18px"><li><strong>Target 5–6 Cycles of Concentration:</strong> captures >80% of all achievable blowdown water savings before silica scaling spikes.</li><li><strong>100 MW of IT/industrial heat</strong> evaporates roughly <strong>1.1–1.3 billion liters</strong> of water every year.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { compute } from './js/model.js';
+renderChrome({"brandMain": "M = E \u00b7 C/(C\u22121)", "brandSub": "Cooling Tower", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.scenarios.map((sc) => ({ ...sc, ...compute(sc) }));
+function fmtVal(v, kind) {
+  if (typeof v === 'string') return v;
+  if (v == null || !isFinite(v)) return '—';
+  if (kind === 'pct0') return (v * 100).toFixed(0) + '%';
+  if (kind === 'pct1') return (v * 100).toFixed(1) + '%';
+  if (kind === 'pct2') return (v * 100).toFixed(2) + '%';
+  if (kind === 'pct3') return (v * 100).toFixed(3) + '%';
+  if (kind === 'n0') return fmt.n(v, 0);
+  if (kind === 'n1') return fmt.n(v, 1);
+  if (kind === 'n2') return fmt.n(v, 2);
+  if (kind === 'n3') return fmt.n(v, 3);
+  if (kind === 'n4') return fmt.n(v, 4);
+  if (kind === 'usd') return fmt.usd(v, 0);
+  return String(v);
+}
+const kpiCfg = [{"idx": 0, "key": "makeupM3Day", "label": "500MW @ CoC=2", "fmt": "n0", "suffix": " m\u00b3/d", "cls": "bad"}, {"idx": 2, "key": "makeupM3Day", "label": "500MW @ CoC=6", "fmt": "n0", "suffix": " m\u00b3/d", "cls": "good"}, {"idx": 4, "key": "makeupM3Day", "label": "100MW AI campus", "fmt": "n0", "suffix": " m\u00b3/d", "cls": "warn"}, {"idx": 1, "key": "makeupLPerKwh", "label": "Typical intensity", "fmt": "n2", "suffix": " L/kWh", "cls": ""}];
+document.getElementById('kpis').innerHTML = kpiCfg.map((k) => {
+  const r = rows[k.idx];
+  const val = fmtVal(r[k.key], k.fmt) + (k.suffix || '');
+  return `<div class="kpi ${k.cls || ''}"><b>${val}</b><span>${k.label}</span></div>`;
+}).join('');
+const chartKey = "makeupM3Day";
+const chartFmt = "n0";
+const chartSuffix = " m\u00b3";
+const vals = rows.map((r) => Number(r[chartKey]) || 0);
+const loV = Math.min(0, ...vals);
+const hiV = Math.max(1e-6, ...vals) * 1.15;
+const W = 680, H = 230, sy = scale(loV, hiV, 184, 26), y0 = sy(0);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 42, y1: y0, x2: W - 18, y2: y0, stroke: COL.line2 }, g);
+const stepX = (W - 76) / rows.length;
+const barW = Math.min(54, stepX * 0.56);
+rows.forEach((r, i) => {
+  const v = Number(r[chartKey]) || 0;
+  const x = 48 + i * stepX + (stepX - barW) / 2;
+  const top = v >= 0 ? sy(v) : y0;
+  const h = Math.max(3, Math.abs(sy(v) - y0));
+  const fill = v < 0 ? COL.terra : (i === rows.length - 1 ? COL.ochre : COL.teal);
+  svg('rect', { x, y: top, width: barW, height: h, rx: 3, fill }, g);
+  const shortLbl = r.name.length > 14 ? r.name.slice(0, 13) + '…' : r.name;
+  text(g, x + barW / 2, 206, shortLbl, { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + barW / 2, v >= 0 ? top - 5 : top + h + 12, fmtVal(v, chartFmt) + chartSuffix, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+const cols = [["Tower Setup", "name", "str", false, ""], ["Heat MW", "heatLoadMw", "n0", true, " MW"], ["CoC", "coc", "n0", true, "\u00d7"], ["Evap/day", "evapM3Day", "n0", true, " m\u00b3"], ["Blowdown", "blowdownM3Day", "n0", true, " m\u00b3"], ["L / kWh_th", "makeupLPerKwh", "n2", true, " L"]];
+document.getElementById('tbl').innerHTML = '<thead><tr>' + cols.map(([h, , , isN]) => `<th${isN ? ' class="n"' : ''}>${h}</th>`).join('') + '</tr></thead><tbody>' + rows.map((r) => '<tr>' + cols.map(([, key, kind, isN, suf]) => `<td${isN ? ' class="n"' : ''}>${fmtVal(r[key], kind)}${suf || ''}</td>`).join('') + '</tr>').join('') + '</tbody>';
+</script>
+</body></html>

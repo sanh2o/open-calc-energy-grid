@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1222,
+    "slug": "carnot-battery-ptes-roundtrip-efficiency",
+    "title": "Carnot Battery (PTES) Round-Trip Efficiency: Why 90% Turbines Yield Only 60%",
+    "question": "If an ideal heat pump times an ideal heat engine equals 100% round-trip efficiency, why does a real pumped-thermal Carnot battery lose 40% of its electricity?",
+    "parent": "GridAtlas",
+    "section": "CY",
+    "section_name": "Energy, Grids, Storage & Thermodynamics IV",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Ideal reversible (100%)",
+      "hotTempC": 500,
+      "turboEffPct": 100,
+      "thermalRetPct": 100
+    },
+    {
+      "name": "Next-gen sCO2 (93%)",
+      "hotTempC": 550,
+      "turboEffPct": 93,
+      "thermalRetPct": 98
+    },
+    {
+      "name": "Commercial PTES (90%)",
+      "hotTempC": 500,
+      "turboEffPct": 90,
+      "thermalRetPct": 98
+    },
+    {
+      "name": "Moderate machines (85%)",
+      "hotTempC": 500,
+      "turboEffPct": 85,
+      "thermalRetPct": 98
+    },
+    {
+      "name": "Low-grade turbo (80%)",
+      "hotTempC": 500,
+      "turboEffPct": 80,
+      "thermalRetPct": 98
+    },
+    {
+      "name": "Cooler 350°C store (90%)",
+      "hotTempC": 350,
+      "turboEffPct": 90,
+      "thermalRetPct": 98
+    }
+  ]
+}

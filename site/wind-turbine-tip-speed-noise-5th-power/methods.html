@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Wind Turbine Acoustic Noise 5th-Power Law: Why 12% Slower Tips Cut Sound in Half</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1224</div>
+  <h1>How Wind Turbine Acoustic Noise 5th-Power Law: Why 12% Slower Tips Cut Sound in Half is computed</h1>
+  <p class="thesis">Applies Lowson / Brooks–Pope–Marcolini v⁵ trailing-edge broadband sound scaling with ISO 9613-2 hemispherical spreading and air absorption.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">L_w = 105 + 50·log₁₀(v/75) + 10·log₁₀(D/100)  |  L_p = L_w − 10·log₁₀(2πr²) − 0.005r</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Brooks, T. F., Pope, D. S. &amp; Marcolini, M. A. (1989), NASA RP-1218; IEC 61400-11:</strong> Airfoil self-noise 5th-power scaling and wind turbine acoustic measurement.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Excludes downwind refraction, terrain barriers, and trailing-edge serration retrofits (−2 to −3 dBA).</li><li>Background ambient wind noise typically rises with wind speed, partially masking turbine sound.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "P_ac \u221d v\u2075", "brandSub": "Blade Aero-Noise", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

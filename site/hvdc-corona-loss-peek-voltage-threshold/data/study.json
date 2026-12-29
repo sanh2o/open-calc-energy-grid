@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1227,
+    "slug": "hvdc-corona-loss-peek-voltage-threshold",
+    "title": "High-Voltage Power Line Corona Loss: Why Rain Makes 400 kV Lines Hiss & Bleed MW",
+    "question": "Why do 400 kV and 765 kV transmission towers split each phase into 4 bundled wires instead of one thick cable — and why does rain spike corona losses 10×?",
+    "parent": "GridAtlas",
+    "section": "CY",
+    "section_name": "Energy, Grids, Storage & Thermodynamics IV",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "CN",
+      "US"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "220 kV dry single (15mm)",
+      "lineKv": 220,
+      "condRadiusMm": 15,
+      "weatherFactor": 0.85
+    },
+    {
+      "name": "400 kV dry single (15mm)",
+      "lineKv": 400,
+      "condRadiusMm": 15,
+      "weatherFactor": 0.85
+    },
+    {
+      "name": "400 kV rain single (15mm)",
+      "lineKv": 400,
+      "condRadiusMm": 15,
+      "weatherFactor": 0.68
+    },
+    {
+      "name": "400 kV rain twin (24mm)",
+      "lineKv": 400,
+      "condRadiusMm": 24,
+      "weatherFactor": 0.68
+    },
+    {
+      "name": "400 kV rain quad (30mm)",
+      "lineKv": 400,
+      "condRadiusMm": 30,
+      "weatherFactor": 0.68
+    },
+    {
+      "name": "765 kV rain quad (34mm)",
+      "lineKv": 765,
+      "condRadiusMm": 34,
+      "weatherFactor": 0.68
+    }
+  ]
+}

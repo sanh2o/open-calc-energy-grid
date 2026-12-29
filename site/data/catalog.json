@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-energy-grid",
   "theme": "Energy & the grid",
-  "title": "Energy & Grid Studies (82)",
-  "count": 82,
+  "title": "Energy & Grid Studies (92)",
+  "count": 92,
   "studies": [
     {
       "num": 129,
@@ -2116,6 +2116,276 @@
         "IN"
       ],
       "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1221,
+      "slug": "solar-bifacial-pv-albedo-rear-gain",
+      "chunk": 113,
+      "section": "CY",
+      "section_name": "Energy, Grids, Storage & Thermodynamics IV",
+      "title": "Bifacial Solar PV Albedo Gain: Why Snow & White Gravel Boost Yield by 25%",
+      "question": "If you replace a black solar backsheet with clear glass, how much free extra electricity can the rear side harvest over snow, white gravel, grass, or dark asphalt?",
+      "hook": "Over fresh snow (75% albedo) mounted 1.5 m high, rear-side reflected sunlight lifts",
+      "key_stat": "Over fresh snow (75% albedo) mounted 1.5 m high, rear-side reflected sunlight lifts bifacial solar yield by +25.6% — whereas mounting the exact same panel flush over dark asphalt (10% albedo) delivers under 4%!",
+      "blurb": "View-factor bifacial solar PV calculator modeling ground albedo, rack clearance height, self-shadowing, and rear-side bifaciality factor.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "DE"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1222,
+      "slug": "carnot-battery-ptes-roundtrip-efficiency",
+      "chunk": 113,
+      "section": "CY",
+      "section_name": "Energy, Grids, Storage & Thermodynamics IV",
+      "title": "Carnot Battery (PTES) Round-Trip Efficiency: Why 90% Turbines Yield Only 60%",
+      "question": "If an ideal heat pump times an ideal heat engine equals 100% round-trip efficiency, why does a real pumped-thermal Carnot battery lose 40% of its electricity?",
+      "hook": "In a Brayton Carnot battery, turbomachinery inefficiency strikes FOUR times (charge",
+      "key_stat": "In a Brayton Carnot battery, turbomachinery inefficiency strikes FOUR times (charge compressor, charge expander, discharge turbine, discharge compressor): 90% machines yield 60.3% round-trip efficiency, while 80% machines collapse to just 30.7%!",
+      "blurb": "Exact Joule–Brayton Pumped Thermal Electricity Storage (PTES) thermodynamic calculator modeling hot-store temperature, polytropic efficiency, and thermal leakage.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "US",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1223,
+      "slug": "green-ammonia-vs-lh2-shipping-density",
+      "chunk": 113,
+      "section": "CY",
+      "section_name": "Energy, Grids, Storage & Thermodynamics IV",
+      "title": "Green Ammonia vs. Liquid Hydrogen Shipping: The Volumetric Tanker Paradox",
+      "question": "Hydrogen packs 6.4× more energy per kilogram than ammonia — so why does an ocean tanker carry 49% MORE energy as liquid ammonia than as liquid hydrogen?",
+      "hook": "Cryogenic liquid H₂ (−253°C) is feather-light at 70.9 kg/m³ (2.36 MWh/m³), whereas liquid",
+      "key_stat": "Cryogenic liquid H₂ (−253°C) is feather-light at 70.9 kg/m³ (2.36 MWh/m³), whereas liquid NH₃ (−33°C) is 9.6× denser at 682 kg/m³ (3.53 MWh/m³) — delivering 56% more energy per 160,000 m³ voyage unless you burn 25–30% cracking it back into H₂!",
+      "blurb": "Ocean-carrier energy-density calculator comparing liquid ammonia vs. cryogenic liquid hydrogen across tanker size, voyage boil-off, and cracking efficiency.",
+      "parent": "Setu",
+      "places": [
+        "GLOBAL",
+        "JP",
+        "AU",
+        "EU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1224,
+      "slug": "wind-turbine-tip-speed-noise-5th-power",
+      "chunk": 113,
+      "section": "CY",
+      "section_name": "Energy, Grids, Storage & Thermodynamics IV",
+      "title": "Wind Turbine Acoustic Noise 5th-Power Law: Why 12% Slower Tips Cut Sound in Half",
+      "question": "Why are modern giant 150-meter wind turbines capped near 80 m/s blade tip speed even though faster blades would shrink gearbox torque?",
+      "hook": "Trailing-edge aerodynamic noise scales with blade tip speed to the FIFTH power (L_w ∝",
+      "key_stat": "Trailing-edge aerodynamic noise scales with blade tip speed to the FIFTH power (L_w ∝ 50·log₁₀ v_tip): slowing tip speed by just 12.5% (80 → 70 m/s) cuts acoustic sound power by 49% (−2.9 dBA), dropping a 500 m home below Europe's 40 dBA nighttime limit!",
+      "blurb": "Aeroacoustic 5th-power wind turbine noise calculator modeling blade tip speed, rotor diameter, and hemispherical setback attenuation.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "GB",
+        "US"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1225,
+      "slug": "geothermal-doublet-thermal-breakthrough-yr",
+      "chunk": 113,
+      "section": "CY",
+      "section_name": "Energy, Grids, Storage & Thermodynamics IV",
+      "title": "Geothermal Reinjection Doublet Breakthrough: Why Halving Well Spacing Cuts Life 4×",
+      "question": "When a geothermal district-heating plant reinjects cooled 30°C brine back underground, how many years before the cold front reaches the hot production well?",
+      "hook": "Gringarten's dipole reservoir equation scales thermal breakthrough with well spacing",
+      "key_stat": "Gringarten's dipole reservoir equation scales thermal breakthrough with well spacing SQUARED (t_bt = π·H·L²·γ / 3Q): spacing wells 1,000 m apart in a 50 m aquifer delivers 19.1 years of steady 10.5 MW heat, while squeezing them to 500 m short-circuits in just 4.8 years!",
+      "blurb": "Exact Gringarten–Sauty geothermal doublet calculator modeling well spacing, aquifer thickness, brine flow rate, and thermal breakthrough lifetime.",
+      "parent": "SubsurfaceQuarry",
+      "places": [
+        "GLOBAL",
+        "NL",
+        "FR",
+        "US"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1226,
+      "slug": "critical-radius-pipe-insulation-paradox",
+      "chunk": 113,
+      "section": "CY",
+      "section_name": "Energy, Grids, Storage & Thermodynamics IV",
+      "title": "Critical Radius of Pipe Insulation: Why Wrapping Thin Wires Makes Them Cool Faster",
+      "question": "How can wrapping insulating rubber or plastic around a hot 6 mm copper wire or steam tube actually DOUBLE its heat loss instead of trapping heat?",
+      "hook": "Adding insulation thickens conduction resistance yet expands outer surface area for",
+      "key_stat": "Adding insulation thickens conduction resistance yet expands outer surface area for convection: whenever outer radius sits below critical radius r_c = k/h (20 mm for PVC rubber in still air), wrapping a 3 mm wire up to 20 mm INCREASES heat loss by +133%!",
+      "blurb": "Exact cylindrical conduction-plus-convection thermal resistance calculator demonstrating the critical insulation radius paradox.",
+      "parent": "FacilityAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1227,
+      "slug": "hvdc-corona-loss-peek-voltage-threshold",
+      "chunk": 113,
+      "section": "CY",
+      "section_name": "Energy, Grids, Storage & Thermodynamics IV",
+      "title": "High-Voltage Power Line Corona Loss: Why Rain Makes 400 kV Lines Hiss & Bleed MW",
+      "question": "Why do 400 kV and 765 kV transmission towers split each phase into 4 bundled wires instead of one thick cable — and why does rain spike corona losses 10×?",
+      "hook": "By Peek's Law, air ionizes into glowing violet corona once conductor voltage exceeds V_d =",
+      "key_stat": "By Peek's Law, air ionizes into glowing violet corona once conductor voltage exceeds V_d = 21.1·m·r·ln(D/r): in heavy rain (m = 0.68), a single 15 mm radius wire at 400 kV bleeds 176 kW/km (17.6 MW per 100 km), while bundling to 30 mm effective radius eliminates it to zero!",
+      "blurb": "Peek's Law high-voltage corona discharge calculator modeling line kV, effective conductor bundle radius, weather irregularity, and 100 km power loss.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "CN",
+        "US"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1228,
+      "slug": "solar-thermal-csp-receiver-reradiation-opt",
+      "chunk": 113,
+      "section": "CY",
+      "section_name": "Energy, Grids, Storage & Thermodynamics IV",
+      "title": "Concentrated Solar Tower Optimum Temperature: Carnot Gain vs. T⁴ Glow Loss",
+      "question": "If hotter steam boosts Carnot turbine efficiency, why do molten-salt solar power towers stop around 565–750°C instead of heating receivers to 1,400°C?",
+      "hook": "Blackbody reradiation surges with T⁴ (σT⁴): at 500 suns (450 kW/m²), a 650°C receiver",
+      "key_stat": "Blackbody reradiation surges with T⁴ (σT⁴): at 500 suns (450 kW/m²), a 650°C receiver achieves peak ideal solar-to-work efficiency of 61.1% — push it to 1,400°C and it glows away 98.6% of incoming sunlight, collapsing total efficiency to 1.1%!",
+      "blurb": "Concentrated solar power (CSP) receiver thermodynamics balancing Stefan–Boltzmann T⁴ reradiation loss against Carnot power-cycle efficiency.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "ES",
+        "US",
+        "AE"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1229,
+      "slug": "cooling-tower-wetbulb-approach-evaporation",
+      "chunk": 113,
+      "section": "CY",
+      "section_name": "Energy, Grids, Storage & Thermodynamics IV",
+      "title": "Evaporative Cooling Tower Water Math: Latent Heat & Cycles of Concentration",
+      "question": "Why does a 500 MW thermal cooling tower gulp 15–25 million liters of water every single day — and how do 'Cycles of Concentration' cut withdrawal by 40%?",
+      "hook": "Water's latent heat (2.43 MJ/kg) locks evaporative cooling to ~1.19 L per kWh of rejected",
+      "key_stat": "Water's latent heat (2.43 MJ/kg) locks evaporative cooling to ~1.19 L per kWh of rejected heat! Worse, running at just 2 Cycles of Concentration dumps an EQUAL volume as salty blowdown (2.0× makeup), whereas raising to 6 Cycles slashes total water use by 40%!",
+      "blurb": "Cooling-tower mass-and-energy balance calculator computing latent evaporation, mineral blowdown, and total daily makeup water across Cycles of Concentration.",
+      "parent": "FacilityAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "AE"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1230,
+      "slug": "vanadium-flow-battery-power-energy-decouple",
+      "chunk": 113,
+      "section": "CY",
+      "section_name": "Energy, Grids, Storage & Thermodynamics IV",
+      "title": "Vanadium Flow Battery vs. Li-Ion: The 8-Hour Storage Duration Crossover",
+      "question": "Why does Lithium-Ion dominate 2-to-4-hour grid batteries, while Vanadium Redox Flow Batteries overtake on installed capital cost past 8–12 hours of storage?",
+      "hook": "Flow batteries decouple expensive power stacks ($900/kW) from cheap plastic electrolyte",
+      "key_stat": "Flow batteries decouple expensive power stacks ($900/kW) from cheap plastic electrolyte tanks ($130/kWh), whereas Li-ion packs scale both together ($260/kW + $210/kWh): Li-ion wins by 71% at 2 hours, ties at 8.0 hours, and loses by 18% at 16 hours!",
+      "blurb": "Power-vs-energy capex decoupling model comparing Li-ion LFP and Vanadium Redox Flow Battery installed $/kWh across storage durations.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "CN",
+        "US",
+        "AU"
+      ],
+      "tone": "slate",
       "status": "published",
       "built_at": "2026-12-29",
       "tab_labels": [

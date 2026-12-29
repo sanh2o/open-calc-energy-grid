@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1230,
+    "slug": "vanadium-flow-battery-power-energy-decouple",
+    "title": "Vanadium Flow Battery vs. Li-Ion: The 8-Hour Storage Duration Crossover",
+    "question": "Why does Lithium-Ion dominate 2-to-4-hour grid batteries, while Vanadium Redox Flow Batteries overtake on installed capital cost past 8–12 hours of storage?",
+    "parent": "GridAtlas",
+    "section": "CY",
+    "section_name": "Energy, Grids, Storage & Thermodynamics IV",
+    "places": [
+      "GLOBAL",
+      "CN",
+      "US",
+      "AU"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "2h grid peaker",
+      "durationHr": 2,
+      "vrfbEnergyUsd": 130,
+      "liEnergyUsd": 210
+    },
+    {
+      "name": "4h solar shift",
+      "durationHr": 4,
+      "vrfbEnergyUsd": 130,
+      "liEnergyUsd": 210
+    },
+    {
+      "name": "8h exact crossover",
+      "durationHr": 8,
+      "vrfbEnergyUsd": 130,
+      "liEnergyUsd": 210
+    },
+    {
+      "name": "12h overnight firm",
+      "durationHr": 12,
+      "vrfbEnergyUsd": 130,
+      "liEnergyUsd": 210
+    },
+    {
+      "name": "24h multi-day tank",
+      "durationHr": 24,
+      "vrfbEnergyUsd": 130,
+      "liEnergyUsd": 210
+    },
+    {
+      "name": "Cheap LFP ($150/kWh) @ 12h",
+      "durationHr": 12,
+      "vrfbEnergyUsd": 130,
+      "liEnergyUsd": 150
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1223,
+    "slug": "green-ammonia-vs-lh2-shipping-density",
+    "title": "Green Ammonia vs. Liquid Hydrogen Shipping: The Volumetric Tanker Paradox",
+    "question": "Hydrogen packs 6.4× more energy per kilogram than ammonia — so why does an ocean tanker carry 49% MORE energy as liquid ammonia than as liquid hydrogen?",
+    "parent": "Setu",
+    "section": "CY",
+    "section_name": "Energy, Grids, Storage & Thermodynamics IV",
+    "places": [
+      "GLOBAL",
+      "JP",
+      "AU",
+      "EU"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Direct NH₃ burn (20d)",
+      "tankM3": 160000,
+      "voyageDays": 20,
+      "crackEffPct": 100
+    },
+    {
+      "name": "Catalytic crack 80% (20d)",
+      "tankM3": 160000,
+      "voyageDays": 20,
+      "crackEffPct": 80
+    },
+    {
+      "name": "Thermal crack 72% (20d)",
+      "tankM3": 160000,
+      "voyageDays": 20,
+      "crackEffPct": 72
+    },
+    {
+      "name": "Poor crack 65% (10d)",
+      "tankM3": 160000,
+      "voyageDays": 10,
+      "crackEffPct": 65
+    },
+    {
+      "name": "Long haul 40d direct",
+      "tankM3": 160000,
+      "voyageDays": 40,
+      "crackEffPct": 100
+    },
+    {
+      "name": "Small 40k m³ coastal",
+      "tankM3": 40000,
+      "voyageDays": 7,
+      "crackEffPct": 75
+    }
+  ]
+}

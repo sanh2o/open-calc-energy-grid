@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Concentrated Solar Tower Optimum Temperature: Carnot Gain vs. T⁴ Glow Loss</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1228</div>
+  <h1>How Concentrated Solar Tower Optimum Temperature: Carnot Gain vs. T⁴ Glow Loss is computed</h1>
+  <p class="thesis">Combines blackbody receiver Stefan–Boltzmann reradiation efficiency with ideal Carnot conversion efficiency at ambient T_a = 300 K.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">η_rec = 1 − σ(T⁴ − T_a⁴)/(C·I)  |  η_tot = η_rec · (1 − T_a/T)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Steinfeld, A. &amp; Schubnell, M. (1993), Solar Energy:</strong> Optimum aperture size and operating temperature of a solar cavity-receiver.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Assumes blackbody receiver (α = ε = 1) and ignores convective wind loss and heliostat cosine/spillage optical losses (~30–40%).</li><li>Real nitrate molten salts decompose above ~565°C, forcing particle or chloride-salt receivers at higher temperatures.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "\u03b7_rec \u00b7 \u03b7_C", "brandSub": "Solar Tower Opt", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

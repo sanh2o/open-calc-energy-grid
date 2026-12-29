@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1229,
+    "slug": "cooling-tower-wetbulb-approach-evaporation",
+    "title": "Evaporative Cooling Tower Water Math: Latent Heat & Cycles of Concentration",
+    "question": "Why does a 500 MW thermal cooling tower gulp 15–25 million liters of water every single day — and how do 'Cycles of Concentration' cut withdrawal by 40%?",
+    "parent": "FacilityAtlas",
+    "section": "CY",
+    "section_name": "Energy, Grids, Storage & Thermodynamics IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "AE"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Hard water (CoC = 2)",
+      "heatLoadMw": 500,
+      "coc": 2,
+      "evapFracPct": 80
+    },
+    {
+      "name": "Typical plant (CoC = 4)",
+      "heatLoadMw": 500,
+      "coc": 4,
+      "evapFracPct": 80
+    },
+    {
+      "name": "Treated plant (CoC = 6)",
+      "heatLoadMw": 500,
+      "coc": 6,
+      "evapFracPct": 80
+    },
+    {
+      "name": "Zero-liquid push (CoC = 10)",
+      "heatLoadMw": 500,
+      "coc": 10,
+      "evapFracPct": 80
+    },
+    {
+      "name": "100 MW AI data center",
+      "heatLoadMw": 100,
+      "coc": 5,
+      "evapFracPct": 80
+    },
+    {
+      "name": "Dry desert air (92% latent)",
+      "heatLoadMw": 500,
+      "coc": 4,
+      "evapFracPct": 92
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1228,
+    "slug": "solar-thermal-csp-receiver-reradiation-opt",
+    "title": "Concentrated Solar Tower Optimum Temperature: Carnot Gain vs. T⁴ Glow Loss",
+    "question": "If hotter steam boosts Carnot turbine efficiency, why do molten-salt solar power towers stop around 565–750°C instead of heating receivers to 1,400°C?",
+    "parent": "GridAtlas",
+    "section": "CY",
+    "section_name": "Energy, Grids, Storage & Thermodynamics IV",
+    "places": [
+      "GLOBAL",
+      "ES",
+      "US",
+      "AE"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Trough C=80 @ 400°C",
+      "recvTempC": 400,
+      "concRatio": 80,
+      "dniWm2": 900
+    },
+    {
+      "name": "Trough overheated 650°C",
+      "recvTempC": 650,
+      "concRatio": 80,
+      "dniWm2": 900
+    },
+    {
+      "name": "Salt tower C=500 @ 565°C",
+      "recvTempC": 565,
+      "concRatio": 500,
+      "dniWm2": 900
+    },
+    {
+      "name": "Tower peak C=500 @ 650°C",
+      "recvTempC": 650,
+      "concRatio": 500,
+      "dniWm2": 900
+    },
+    {
+      "name": "Dish C=1500 @ 900°C",
+      "recvTempC": 900,
+      "concRatio": 1500,
+      "dniWm2": 900
+    },
+    {
+      "name": "Tower glow-out 1400°C",
+      "recvTempC": 1400,
+      "concRatio": 500,
+      "dniWm2": 900
+    }
+  ]
+}

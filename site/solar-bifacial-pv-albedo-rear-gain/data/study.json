@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1221,
+    "slug": "solar-bifacial-pv-albedo-rear-gain",
+    "title": "Bifacial Solar PV Albedo Gain: Why Snow & White Gravel Boost Yield by 25%",
+    "question": "If you replace a black solar backsheet with clear glass, how much free extra electricity can the rear side harvest over snow, white gravel, grass, or dark asphalt?",
+    "parent": "GridAtlas",
+    "section": "CY",
+    "section_name": "Energy, Grids, Storage & Thermodynamics IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "DE"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Dark asphalt (10%, 1.5m)",
+      "albedoPct": 10,
+      "heightM": 1.5,
+      "bifacialityPct": 80
+    },
+    {
+      "name": "Green grass (20%, 1.5m)",
+      "albedoPct": 20,
+      "heightM": 1.5,
+      "bifacialityPct": 80
+    },
+    {
+      "name": "Desert sand (35%, 1.5m)",
+      "albedoPct": 35,
+      "heightM": 1.5,
+      "bifacialityPct": 80
+    },
+    {
+      "name": "White gravel (50%, 1.5m)",
+      "albedoPct": 50,
+      "heightM": 1.5,
+      "bifacialityPct": 80
+    },
+    {
+      "name": "Fresh snow (75%, 1.5m)",
+      "albedoPct": 75,
+      "heightM": 1.5,
+      "bifacialityPct": 80
+    },
+    {
+      "name": "Low flush white (50%, 0.3m)",
+      "albedoPct": 50,
+      "heightM": 0.3,
+      "bifacialityPct": 80
+    }
+  ]
+}

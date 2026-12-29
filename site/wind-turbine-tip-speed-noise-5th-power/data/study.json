@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1224,
+    "slug": "wind-turbine-tip-speed-noise-5th-power",
+    "title": "Wind Turbine Acoustic Noise 5th-Power Law: Why 12% Slower Tips Cut Sound in Half",
+    "question": "Why are modern giant 150-meter wind turbines capped near 80 m/s blade tip speed even though faster blades would shrink gearbox torque?",
+    "parent": "GridAtlas",
+    "section": "CY",
+    "section_name": "Energy, Grids, Storage & Thermodynamics IV",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "GB",
+      "US"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Quiet night mode (60 m/s)",
+      "tipSpeedMs": 60,
+      "rotorDiaM": 120,
+      "setbackM": 500
+    },
+    {
+      "name": "Curtailment (70 m/s)",
+      "tipSpeedMs": 70,
+      "rotorDiaM": 120,
+      "setbackM": 500
+    },
+    {
+      "name": "Standard onshore (80 m/s)",
+      "tipSpeedMs": 80,
+      "rotorDiaM": 120,
+      "setbackM": 500
+    },
+    {
+      "name": "Fast offshore tip (95 m/s)",
+      "tipSpeedMs": 95,
+      "rotorDiaM": 180,
+      "setbackM": 500
+    },
+    {
+      "name": "Close neighbor (300m)",
+      "tipSpeedMs": 80,
+      "rotorDiaM": 120,
+      "setbackM": 300
+    },
+    {
+      "name": "1 km rural setback",
+      "tipSpeedMs": 80,
+      "rotorDiaM": 120,
+      "setbackM": 1000
+    }
+  ]
+}
