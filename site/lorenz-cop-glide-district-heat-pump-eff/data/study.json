@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1530,
+    "slug": "lorenz-cop-glide-district-heat-pump-eff",
+    "title": "Lorenz Heat-Pump COP: Why Gliding Fluid Temperatures Beat Constant-Temp Carnot",
+    "question": "When heating water from 30 °C to 70 °C using a 0 °C river, why does the textbook Carnot COP underestimate what a CO₂ heat pump can achieve?",
+    "parent": "FacilityAtlas",
+    "section": "EC",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics VII",
+    "places": [
+      "GLOBAL",
+      "NO",
+      "DE",
+      "EU"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Radiant Floor (30→35)",
+      "tSrcC": 5,
+      "tOutStartC": 30,
+      "tOutEndC": 35
+    },
+    {
+      "name": "Modern Rad (40→55)",
+      "tSrcC": 0,
+      "tOutStartC": 40,
+      "tOutEndC": 55
+    },
+    {
+      "name": "District DHW (30→70)",
+      "tSrcC": 0,
+      "tOutStartC": 30,
+      "tOutEndC": 70
+    },
+    {
+      "name": "Tap Boiler (10→65)",
+      "tSrcC": 5,
+      "tOutStartC": 10,
+      "tOutEndC": 65
+    },
+    {
+      "name": "Deep Cold (-10→65)",
+      "tSrcC": -10,
+      "tOutStartC": 25,
+      "tOutEndC": 65
+    },
+    {
+      "name": "Industrial (20→90)",
+      "tSrcC": 15,
+      "tOutStartC": 20,
+      "tOutEndC": 90
+    }
+  ]
+}

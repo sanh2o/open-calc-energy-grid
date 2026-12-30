@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1525,
+    "slug": "ottocycle-compression-ratio-knock-efficiency",
+    "title": "Otto Cycle Compression Ratio: Why Petrol Engines Plateau Near 60% Ideal Efficiency",
+    "question": "Why does squeezing fuel 10× instead of 8× boost gasoline efficiency — and why do diminishing returns stop engineers chasing 30:1?",
+    "parent": "ManufacturingAtlas",
+    "section": "EC",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics VII",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "JP",
+      "US"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Vintage (6:1)",
+      "compRatio": 6,
+      "gamma": 1.4
+    },
+    {
+      "name": "Economy (8:1)",
+      "compRatio": 8,
+      "gamma": 1.4
+    },
+    {
+      "name": "Modern (10:1)",
+      "compRatio": 10,
+      "gamma": 1.4
+    },
+    {
+      "name": "Atkinson (13:1)",
+      "compRatio": 13,
+      "gamma": 1.4
+    },
+    {
+      "name": "SkyActiv (14:1)",
+      "compRatio": 14,
+      "gamma": 1.4
+    },
+    {
+      "name": "Real Hot Gas (γ=1.30)",
+      "compRatio": 10,
+      "gamma": 1.3
+    }
+  ]
+}

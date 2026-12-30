@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1523,
+    "slug": "grid-short-circuit-scr-inverter-stiffness",
+    "title": "Grid Short-Circuit Ratio (SCR): Why Weak Rural Solar Lines Trip Off Randomly",
+    "question": "What happens when a 100 MW solar farm plugs into a skinny transmission line with only 180 MVA of fault strength?",
+    "parent": "GridAtlas",
+    "section": "EC",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics VII",
+    "places": [
+      "GLOBAL",
+      "AU",
+      "IN",
+      "US"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Strong Metro (SCR=8)",
+      "faultMva": 800,
+      "invMw": 100
+    },
+    {
+      "name": "Stiff Grid (SCR=5)",
+      "faultMva": 500,
+      "invMw": 100
+    },
+    {
+      "name": "Boundary (SCR=3)",
+      "faultMva": 300,
+      "invMw": 100
+    },
+    {
+      "name": "Weak Line (SCR=2)",
+      "faultMva": 200,
+      "invMw": 100
+    },
+    {
+      "name": "Very Weak (SCR=1.5)",
+      "faultMva": 150,
+      "invMw": 100
+    },
+    {
+      "name": "Mega Farm (250 MW)",
+      "faultMva": 300,
+      "invMw": 250
+    }
+  ]
+}

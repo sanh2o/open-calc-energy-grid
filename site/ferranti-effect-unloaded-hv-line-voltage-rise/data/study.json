@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1527,
+    "slug": "ferranti-effect-unloaded-hv-line-voltage-rise",
+    "title": "Ferranti Effect: Why a 500 km Unloaded Power Line Has HIGHER Voltage at the Far End",
+    "question": "How can electricity traveling down a long power line mysteriously arrive at a HIGHER voltage than it left the generator?",
+    "parent": "GridAtlas",
+    "section": "EC",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics VII",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "BR"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Short (100 km, 50Hz)",
+      "lengthKm": 100,
+      "freqHz": 50
+    },
+    {
+      "name": "Regional (250 km, 50Hz)",
+      "lengthKm": 250,
+      "freqHz": 50
+    },
+    {
+      "name": "Long (400 km, 50Hz)",
+      "lengthKm": 400,
+      "freqHz": 50
+    },
+    {
+      "name": "Ultra (600 km, 50Hz)",
+      "lengthKm": 600,
+      "freqHz": 50
+    },
+    {
+      "name": "Long (400 km, 60Hz)",
+      "lengthKm": 400,
+      "freqHz": 60
+    },
+    {
+      "name": "Ultra (600 km, 60Hz)",
+      "lengthKm": 600,
+      "freqHz": 60
+    }
+  ]
+}

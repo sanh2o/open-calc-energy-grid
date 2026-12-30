@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1526,
+    "slug": "claude-liquefaction-hydrogen-ortho-para-kwh",
+    "title": "Hydrogen Liquefaction Tax: Why Chilling H₂ to 20 K Eats 30% of Its Own Energy",
+    "question": "Before liquid hydrogen even reaches a rocket or truck tank, how much electricity disappears just cooling the gas down to −253 °C?",
+    "parent": "GridAtlas",
+    "section": "EC",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics VII",
+    "places": [
+      "GLOBAL",
+      "JP",
+      "DE",
+      "US"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Ideal Carnot (100%)",
+      "fomPct": 100,
+      "orthoConv": 0
+    },
+    {
+      "name": "Future Mega (45%)",
+      "fomPct": 45,
+      "orthoConv": 1
+    },
+    {
+      "name": "Best Modern (38%)",
+      "fomPct": 38,
+      "orthoConv": 1
+    },
+    {
+      "name": "Typical Plant (32%)",
+      "fomPct": 32,
+      "orthoConv": 1
+    },
+    {
+      "name": "Small Skid (22%)",
+      "fomPct": 22,
+      "orthoConv": 1
+    },
+    {
+      "name": "No Ortho Conv (32%)",
+      "fomPct": 32,
+      "orthoConv": 0
+    }
+  ]
+}

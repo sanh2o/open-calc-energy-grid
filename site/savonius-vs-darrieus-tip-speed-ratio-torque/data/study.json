@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1529,
+    "slug": "savonius-vs-darrieus-tip-speed-ratio-torque",
+    "title": "Wind Rotor Tip-Speed Ratio: Why 3-Blade Propellers Spin 7× Faster Than the Wind",
+    "question": "Why do giant utility wind turbines look like skinny helicopter blades spinning fast while farm water-pump windmills have 18 wide paddles?",
+    "parent": "GridAtlas",
+    "section": "EC",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics VII",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "NL",
+      "IN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Savonius (λ=0.8)",
+      "tsr": 0.8,
+      "radiusM": 50,
+      "windMs": 10
+    },
+    {
+      "name": "Farm Pump (λ=1.5)",
+      "tsr": 1.5,
+      "radiusM": 50,
+      "windMs": 10
+    },
+    {
+      "name": "Darrieus VAWT (λ=4)",
+      "tsr": 4.0,
+      "radiusM": 50,
+      "windMs": 10
+    },
+    {
+      "name": "3-Blade Opt (λ=7.5)",
+      "tsr": 7.5,
+      "radiusM": 50,
+      "windMs": 10
+    },
+    {
+      "name": "2-Blade Fast (λ=10)",
+      "tsr": 10.0,
+      "radiusM": 50,
+      "windMs": 10
+    },
+    {
+      "name": "Over-Spin (λ=13)",
+      "tsr": 13.0,
+      "radiusM": 50,
+      "windMs": 10
+    }
+  ]
+}

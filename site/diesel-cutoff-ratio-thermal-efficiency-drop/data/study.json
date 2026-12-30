@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1528,
+    "slug": "diesel-cutoff-ratio-thermal-efficiency-drop",
+    "title": "Diesel Cutoff Ratio: Why Flooring the Throttle Actually Lowers Engine Thermal Efficiency",
+    "question": "If a diesel engine burns fuel longer during the power stroke at heavy load, how much thermodynamic efficiency does it surrender?",
+    "parent": "FacilityAtlas",
+    "section": "EC",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics VII",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "EU",
+      "US"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Ultra-Light (1.2)",
+      "compRatio": 18,
+      "cutoffRc": 1.2
+    },
+    {
+      "name": "Cruise (1.8)",
+      "compRatio": 18,
+      "cutoffRc": 1.8
+    },
+    {
+      "name": "Heavy (2.5)",
+      "compRatio": 18,
+      "cutoffRc": 2.5
+    },
+    {
+      "name": "Full Load (3.5)",
+      "compRatio": 18,
+      "cutoffRc": 3.5
+    },
+    {
+      "name": "High-CR Truck (22:1)",
+      "compRatio": 22,
+      "cutoffRc": 2.0
+    },
+    {
+      "name": "Low-CR Turbo (15:1)",
+      "compRatio": 15,
+      "cutoffRc": 2.5
+    }
+  ]
+}

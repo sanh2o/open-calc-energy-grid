@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-energy-grid",
   "theme": "Energy & the grid",
-  "title": "Energy & Grid Studies (112)",
-  "count": 112,
+  "title": "Energy & Grid Studies (122)",
+  "count": 122,
   "studies": [
     {
       "num": 129,
@@ -2924,6 +2924,276 @@
         "DE",
         "NL",
         "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1521,
+      "slug": "francis-vs-kaplan-hydro-specific-speed-ns",
+      "chunk": 143,
+      "section": "EC",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics VII",
+      "title": "Hydro Turbine Specific Speed: Why Dams Pick Pelton, Francis, or Kaplan by Head Alone",
+      "question": "What single dimensionless-style number N_s = N·√P / H^(5/4) decides whether a waterfall spins a spoon wheel, scroll wheel, or giant propeller?",
+      "hook": "Power grows slower than head^(5/4) —",
+      "key_stat": "A 400 m Alpine drop (100 MW, 500 RPM) yields metric specific speed N_s = 88 (multi-jet / high-head range)! Drop head to 120 m and N_s jumps to 239 → Francis! At a 20 m river weir (30 MW), N_s hits 614 → Kaplan propeller!",
+      "blurb": "Exact metric hydro turbine specific-speed selector classifying Pelton, Francis, and Kaplan regimes from head, power, and RPM.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "NO",
+        "IN",
+        "BR"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1522,
+      "slug": "supercritical-co2-brayton-recompression-eff",
+      "chunk": 143,
+      "section": "EC",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics VII",
+      "title": "Supercritical CO₂ Brayton Cycle: Why Dense 7.4 MPa CO₂ Shrinks Turbines 10×",
+      "question": "Why can a supercritical CO₂ turbine fit inside an office desk while delivering 45%+ efficiency from nuclear or solar heat?",
+      "hook": "At 31 °C and 7.4 MPa, CO₂ turns nearly as dense as liquid —",
+      "key_stat": "Raising turbine inlet temperature from 500 °C to 700 °C (γ_eff = 1.28, P_ratio = 2.6, η_t = 0.90, η_c = 0.85) lifts recuperated sCO₂ thermal efficiency from 43.9% (450 °C) to 53.3% (750 °C, +9.4 pp) while slashing compressor work near the critical point!",
+      "blurb": "Idealized recuperated Brayton cycle calculator for supercritical CO₂ comparing turbine inlet temperature, pressure ratio, and Carnot limit.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "CN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1523,
+      "slug": "grid-short-circuit-scr-inverter-stiffness",
+      "chunk": 143,
+      "section": "EC",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics VII",
+      "title": "Grid Short-Circuit Ratio (SCR): Why Weak Rural Solar Lines Trip Off Randomly",
+      "question": "What happens when a 100 MW solar farm plugs into a skinny transmission line with only 180 MVA of fault strength?",
+      "hook": "Below SCR = 3.0, grid-following inverters lose their voltage anchor —",
+      "key_stat": "Short-Circuit Ratio SCR = S_fault / P_inv measures electrical stiffness: a strong urban bus (SCR = 8.0) holds voltage rock-steady, while a weak remote line (SCR = 1.8) swings voltage sharply and trips PLL synchronization!",
+      "blurb": "Grid-strength Short-Circuit Ratio (SCR) calculator evaluating voltage sensitivity and weak-grid inverter stability margins.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "AU",
+        "IN",
+        "US"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1524,
+      "slug": "heat-pipe-capillary-wick-boiling-watt-limit",
+      "chunk": 143,
+      "section": "EC",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics VII",
+      "title": "Heat-Pipe Thermal Limit: How a Sealed Copper Straw Moves 100× More Heat Than Solid Copper",
+      "question": "Why does a laptop cooling tube move 50 W down 20 cm with almost zero temperature drop — yet hit a sudden dry-out wall if tipped or overloaded?",
+      "hook": "Phase change turns tiny water mass into massive latent-heat flow —",
+      "key_stat": "A 6 mm water-copper heat pipe circulating just 19.9 mg/s of steam transports 45 W continuously — 265× the effective conductivity of solid copper — until capillary suction runs dry at Q_max = 63.9 W!",
+      "blurb": "Simplified heat-pipe capillary-limit and mass-flow calculator comparing latent-heat transport against solid copper conduction.",
+      "parent": "FacilityAtlas",
+      "places": [
+        "GLOBAL",
+        "CN",
+        "US",
+        "JP"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1525,
+      "slug": "ottocycle-compression-ratio-knock-efficiency",
+      "chunk": 143,
+      "section": "EC",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics VII",
+      "title": "Otto Cycle Compression Ratio: Why Petrol Engines Plateau Near 60% Ideal Efficiency",
+      "question": "Why does squeezing fuel 10× instead of 8× boost gasoline efficiency — and why do diminishing returns stop engineers chasing 30:1?",
+      "hook": "Ideal Otto efficiency η = 1 − r^(1−γ) climbs steeply at first, then flattens —",
+      "key_stat": "For air (γ = 1.40), raising compression ratio from 6:1 to 10:1 jumps ideal Otto efficiency from 51.2% to 60.2% (+9.0 pp) — yet leaping from 10:1 to 18:1 only adds +8.3 pp before knock ruins it!",
+      "blurb": "Exact ideal air-standard Otto cycle thermal efficiency calculator exploring compression ratio and specific-heat ratio γ.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "JP",
+        "US"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1526,
+      "slug": "claude-liquefaction-hydrogen-ortho-para-kwh",
+      "chunk": 143,
+      "section": "EC",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics VII",
+      "title": "Hydrogen Liquefaction Tax: Why Chilling H₂ to 20 K Eats 30% of Its Own Energy",
+      "question": "Before liquid hydrogen even reaches a rocket or truck tank, how much electricity disappears just cooling the gas down to −253 °C?",
+      "hook": "Ideal Carnot liquefaction takes ~3.9 kWh/kg — real plants burn 10–13 kWh/kg —",
+      "key_stat": "Against hydrogen's 33.3 kWh/kg lower heating value, real Claude liquefaction consumes 10–13 kWh/kg — a brutal 30%–39% energy penalty BEFORE fuel-cell conversion losses!",
+      "blurb": "Liquid-hydrogen liquefaction energy calculator splitting ideal reversible work, compressor inefficiency, and ortho-para conversion heat.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "JP",
+        "DE",
+        "US"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1527,
+      "slug": "ferranti-effect-unloaded-hv-line-voltage-rise",
+      "chunk": 143,
+      "section": "EC",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics VII",
+      "title": "Ferranti Effect: Why a 500 km Unloaded Power Line Has HIGHER Voltage at the Far End",
+      "question": "How can electricity traveling down a long power line mysteriously arrive at a HIGHER voltage than it left the generator?",
+      "hook": "Distributed capacitance charges itself like a resonant spring: V_r = V_s / cos(β·L) —",
+      "key_stat": "At 50 Hz (β ≈ 0.00105 rad/km), an unloaded 400 km line boosts receiving voltage +9.8% automatically — a 600 km 50 Hz line jumps +24.6%, and a 600 km 60 Hz line surges +38.9%, forcing massive shunt reactors to stop insulation flashover!",
+      "blurb": "Exact lossless transmission-line Ferranti effect calculator computing open-circuit far-end voltage rise across frequency and length.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "BR"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1528,
+      "slug": "diesel-cutoff-ratio-thermal-efficiency-drop",
+      "chunk": 143,
+      "section": "EC",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics VII",
+      "title": "Diesel Cutoff Ratio: Why Flooring the Throttle Actually Lowers Engine Thermal Efficiency",
+      "question": "If a diesel engine burns fuel longer during the power stroke at heavy load, how much thermodynamic efficiency does it surrender?",
+      "hook": "At equal compression ratio, a diesel engine ALWAYS trails Otto slightly —",
+      "key_stat": "At 18:1 compression (γ = 1.40), zero-cutoff ideal efficiency hits 68.5% — yet stretching fuel injection to cutoff ratio r_c = 2.5 drops it to 61.9%, and r_c = 3.5 sinks it to 58.6%!",
+      "blurb": "Exact air-standard Diesel cycle efficiency calculator showing the cutoff-ratio efficiency penalty across load levels.",
+      "parent": "FacilityAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "EU",
+        "US"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1529,
+      "slug": "savonius-vs-darrieus-tip-speed-ratio-torque",
+      "chunk": 143,
+      "section": "EC",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics VII",
+      "title": "Wind Rotor Tip-Speed Ratio: Why 3-Blade Propellers Spin 7× Faster Than the Wind",
+      "question": "Why do giant utility wind turbines look like skinny helicopter blades spinning fast while farm water-pump windmills have 18 wide paddles?",
+      "hook": "Power = torque × RPM — drag buckets stall at TSR < 1 —",
+      "key_stat": "A typical Savonius drag bucket tops out near λ = 0.8 (C_p ≈ 0.16 in field tests, 0.05 floor on this lift-rotor curve) — whereas a sleek 3-blade lift rotor peaks at λ = 7.5 (C_p ≈ 0.48), capturing 3.0× more wind energy per square meter!",
+      "blurb": "Stylized wind-turbine C_p(λ) power-coefficient and rotor RPM calculator comparing Savonius drag vs. Darrieus vs. 3-blade horizontal lift rotors.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "NL",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1530,
+      "slug": "lorenz-cop-glide-district-heat-pump-eff",
+      "chunk": 143,
+      "section": "EC",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics VII",
+      "title": "Lorenz Heat-Pump COP: Why Gliding Fluid Temperatures Beat Constant-Temp Carnot",
+      "question": "When heating water from 30 °C to 70 °C using a 0 °C river, why does the textbook Carnot COP underestimate what a CO₂ heat pump can achieve?",
+      "hook": "Log-mean temperature replaces the worst-case peak —",
+      "key_stat": "Heating water 30→70 °C from a 0 °C river gives Carnot COP = 4.90 using peak 70 °C — yet the Lorenz logarithmic-mean temperature (49.7 °C) lifts the ideal COP ceiling +32.8% higher to 6.51!",
+      "blurb": "Exact Lorenz vs. Carnot heat-pump COP calculator using logarithmic-mean source and sink temperatures for wide-glide heating.",
+      "parent": "FacilityAtlas",
+      "places": [
+        "GLOBAL",
+        "NO",
+        "DE",
+        "EU"
       ],
       "tone": "teal",
       "status": "published",

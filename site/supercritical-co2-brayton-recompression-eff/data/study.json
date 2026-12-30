@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1522,
+    "slug": "supercritical-co2-brayton-recompression-eff",
+    "title": "Supercritical CO₂ Brayton Cycle: Why Dense 7.4 MPa CO₂ Shrinks Turbines 10×",
+    "question": "Why can a supercritical CO₂ turbine fit inside an office desk while delivering 45%+ efficiency from nuclear or solar heat?",
+    "parent": "GridAtlas",
+    "section": "EC",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "CN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Low Temp (450 °C)",
+      "tHotC": 450,
+      "pRatio": 2.6,
+      "tColdC": 35
+    },
+    {
+      "name": "Mid Solar (550 °C)",
+      "tHotC": 550,
+      "pRatio": 2.6,
+      "tColdC": 35
+    },
+    {
+      "name": "Gen-IV (650 °C)",
+      "tHotC": 650,
+      "pRatio": 2.6,
+      "tColdC": 35
+    },
+    {
+      "name": "High CSP (750 °C)",
+      "tHotC": 750,
+      "pRatio": 2.6,
+      "tColdC": 35
+    },
+    {
+      "name": "Low Ratio (1.8×)",
+      "tHotC": 650,
+      "pRatio": 1.8,
+      "tColdC": 35
+    },
+    {
+      "name": "Warm Dry-Cool (50 °C)",
+      "tHotC": 650,
+      "pRatio": 2.6,
+      "tColdC": 50
+    }
+  ]
+}

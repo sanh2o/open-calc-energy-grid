@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1524,
+    "slug": "heat-pipe-capillary-wick-boiling-watt-limit",
+    "title": "Heat-Pipe Thermal Limit: How a Sealed Copper Straw Moves 100× More Heat Than Solid Copper",
+    "question": "Why does a laptop cooling tube move 50 W down 20 cm with almost zero temperature drop — yet hit a sudden dry-out wall if tipped or overloaded?",
+    "parent": "FacilityAtlas",
+    "section": "EC",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics VII",
+    "places": [
+      "GLOBAL",
+      "CN",
+      "US",
+      "JP"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Phone Slim (3 mm)",
+      "diamMm": 3,
+      "lengthCm": 12,
+      "watts": 10
+    },
+    {
+      "name": "Laptop Std (6 mm)",
+      "diamMm": 6,
+      "lengthCm": 20,
+      "watts": 45
+    },
+    {
+      "name": "Gaming (8 mm)",
+      "diamMm": 8,
+      "lengthCm": 20,
+      "watts": 85
+    },
+    {
+      "name": "Long Server (35 cm)",
+      "diamMm": 6,
+      "lengthCm": 35,
+      "watts": 45
+    },
+    {
+      "name": "Overload (6 mm, 120W)",
+      "diamMm": 6,
+      "lengthCm": 20,
+      "watts": 120
+    },
+    {
+      "name": "Heavy Tower (10 mm)",
+      "diamMm": 10,
+      "lengthCm": 20,
+      "watts": 120
+    }
+  ]
+}

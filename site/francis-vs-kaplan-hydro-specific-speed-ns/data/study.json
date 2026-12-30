@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1521,
+    "slug": "francis-vs-kaplan-hydro-specific-speed-ns",
+    "title": "Hydro Turbine Specific Speed: Why Dams Pick Pelton, Francis, or Kaplan by Head Alone",
+    "question": "What single dimensionless-style number N_s = N·√P / H^(5/4) decides whether a waterfall spins a spoon wheel, scroll wheel, or giant propeller?",
+    "parent": "GridAtlas",
+    "section": "EC",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics VII",
+    "places": [
+      "GLOBAL",
+      "NO",
+      "IN",
+      "BR"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Alpine (400 m)",
+      "headM": 400,
+      "powerMw": 100,
+      "rpm": 500
+    },
+    {
+      "name": "High Francis (200 m)",
+      "headM": 200,
+      "powerMw": 100,
+      "rpm": 375
+    },
+    {
+      "name": "Mid Francis (120 m)",
+      "headM": 120,
+      "powerMw": 100,
+      "rpm": 300
+    },
+    {
+      "name": "Low Francis (60 m)",
+      "headM": 60,
+      "powerMw": 60,
+      "rpm": 200
+    },
+    {
+      "name": "Kaplan Weir (20 m)",
+      "headM": 20,
+      "powerMw": 30,
+      "rpm": 150
+    },
+    {
+      "name": "Run-of-River (10 m)",
+      "headM": 10,
+      "powerMw": 15,
+      "rpm": 100
+    }
+  ]
+}
