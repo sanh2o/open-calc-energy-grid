@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1727,
+    "slug": "seebeck-thermoelectric-zt-carnot-eff-wall",
+    "title": "Thermoelectric ZT Ceiling: Why Exhaust-Heat Chips Struggle to Beat 10%",
+    "question": "If a solid-state Seebeck generator makes electricity from waste heat with zero moving parts, how high must figure-of-merit ZT climb to rival steam?",
+    "parent": "GridAtlas",
+    "section": "EW",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "JP",
+      "DE"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Poor (ZT=0.2)",
+      "zt": 0.2,
+      "tHotC": 300,
+      "tColdC": 30
+    },
+    {
+      "name": "Today (ZT=1.0)",
+      "zt": 1.0,
+      "tHotC": 300,
+      "tColdC": 30
+    },
+    {
+      "name": "Lab Best (ZT=2.0)",
+      "zt": 2.0,
+      "tHotC": 300,
+      "tColdC": 30
+    },
+    {
+      "name": "Dream (ZT=4.0)",
+      "zt": 4.0,
+      "tHotC": 300,
+      "tColdC": 30
+    },
+    {
+      "name": "Extreme (ZT=10.0)",
+      "zt": 10.0,
+      "tHotC": 300,
+      "tColdC": 30
+    },
+    {
+      "name": "Hot Exhaust (500°C)",
+      "zt": 1.0,
+      "tHotC": 500,
+      "tColdC": 30
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1725,
+    "slug": "generator-droop-control-grid-frequency-hz",
+    "title": "Grid Governor Droop (5%): How Turbines Split Sudden Power Shocks Automatically",
+    "question": "If a city suddenly switches on 200 MW of load, how do dozens of independent power plants know EXACTLY how much extra MW to supply with zero phone calls?",
+    "parent": "GridAtlas",
+    "section": "EW",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics IX",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "EU",
+      "US"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Tiny Dip (−0.1 Hz)",
+      "dfHz": 0.1,
+      "droopPct": 5,
+      "ratedMw": 1000
+    },
+    {
+      "name": "Heavy Dip (−0.5 Hz)",
+      "dfHz": 0.5,
+      "droopPct": 5,
+      "ratedMw": 1000
+    },
+    {
+      "name": "Emergency (−1.0 Hz)",
+      "dfHz": 1.0,
+      "droopPct": 5,
+      "ratedMw": 1000
+    },
+    {
+      "name": "Tight 3% Droop",
+      "dfHz": 0.5,
+      "droopPct": 3,
+      "ratedMw": 1000
+    },
+    {
+      "name": "Sluggish 8% Droop",
+      "dfHz": 0.5,
+      "droopPct": 8,
+      "ratedMw": 1000
+    },
+    {
+      "name": "Giant 2 GW Unit",
+      "dfHz": 0.5,
+      "droopPct": 5,
+      "ratedMw": 2000
+    }
+  ]
+}

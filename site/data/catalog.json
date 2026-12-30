@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-energy-grid",
   "theme": "Energy & the grid",
-  "title": "Energy & Grid Studies (132)",
-  "count": 132,
+  "title": "Energy & Grid Studies (142)",
+  "count": 142,
   "studies": [
     {
       "num": 129,
@@ -3466,6 +3466,276 @@
         "IN"
       ],
       "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1721,
+      "slug": "diesel-cycle-cutoff-ratio-vs-otto-eff-gap",
+      "chunk": 163,
+      "section": "EW",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics IX",
+      "title": "Diesel Cycle Cutoff Penalty: Why High Compression Beats Constant-Pressure Burn",
+      "question": "At the exact same 18:1 compression ratio, why is an ideal Diesel engine slightly less efficient than Otto — yet dominates real trucks anyway?",
+      "hook": "Cutoff factor [r_c^γ − 1] / [γ(r_c − 1)] > 1 lowers η —",
+      "key_stat": "At 18:1 compression (γ = 1.40), ideal Otto hits 68.5% while Diesel with cutoff ratio r_c = 2.0 slips to 63.2% (−5.3 pp!) — real diesels still win because gasoline knocks past ~11:1 (61.7%)!",
+      "blurb": "Exact cold-air Diesel-cycle efficiency calculator comparing cutoff ratio r_c penalty directly against Otto at equal compression.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "IN",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1722,
+      "slug": "tafel-electrolysis-overpotential-current-mv",
+      "chunk": 163,
+      "section": "EW",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics IX",
+      "title": "Tafel Electrolysis Law: Extra Volts Needed to Push Green Hydrogen 10× Faster",
+      "question": "If a platinum electrolyzer loses 150 mV pushing 1 mA/cm², how much extra voltage penalty hits when you crank hydrogen output 1,000× faster?",
+      "hook": "η = a + b · log₁₀(j / j₀) adds fixed mV per decade —",
+      "key_stat": "With classic Tafel slope b = 120 mV/decade (j₀ = 0.01 mA/cm²), raising current density 100× (0.1 → 10 mA/cm²) adds +240 mV (1.35 → 1.59 V), and industrial 1,000 mA/cm² hits 1.83 V (33% wasted heat!)",
+      "blurb": "Exact Tafel (1905) electrochemical overpotential calculator quantifying hydrogen electrolyzer activation voltage loss.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "IN",
+        "US"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1723,
+      "slug": "thevenin-maximum-power-transfer-50pct-wall",
+      "chunk": 163,
+      "section": "EW",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics IX",
+      "title": "Maximum Power Transfer: Why Peak Watts Force Exactly 50% Wasted Heat",
+      "question": "If you tune a load resistor to pull maximum possible watts from a battery or antenna, how much energy burns uselessly inside the source itself?",
+      "hook": "Power peaks at R_L = R_s — locking efficiency at 50% —",
+      "key_stat": "For a 12 V source with 2 Ω internal resistance, maximum power hits 18.0 W precisely when R_L = 2 Ω — wasting 18.0 W (exact 50%!) inside the battery! Raising load to 18 Ω sacrifices power but jumps efficiency straight to 90%!",
+      "blurb": "Exact Thévenin/Jacobi maximum-power-transfer theorem calculator showing the sharp trade-off between peak power and efficiency.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1724,
+      "slug": "transmission-surge-impedance-loading-sil-mw",
+      "chunk": 163,
+      "section": "EW",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics IX",
+      "title": "Surge Impedance Loading (SIL): Why 765 kV Lines Carry 12× More Than 220 kV",
+      "question": "If you jump transmission line voltage from 220 kV to 765 kV, how absurdly does natural lossless power capacity explode?",
+      "hook": "SIL = V² / Z_c grows straight with voltage² —",
+      "key_stat": "Using typical overhead surge impedance Z_c = 320 Ω, a 220 kV line naturally carries 151 MW — jumping to 400 kV hits 500 MW, and a 765 kV superhighway surges to 1,829 MW (12.1× more!)",
+      "blurb": "Exact AC transmission Surge Impedance Loading (SIL = V²/Z_c) calculator explaining why grids climb toward 765–1,200 kV.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "CN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1725,
+      "slug": "generator-droop-control-grid-frequency-hz",
+      "chunk": 163,
+      "section": "EW",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics IX",
+      "title": "Grid Governor Droop (5%): How Turbines Split Sudden Power Shocks Automatically",
+      "question": "If a city suddenly switches on 200 MW of load, how do dozens of independent power plants know EXACTLY how much extra MW to supply with zero phone calls?",
+      "hook": "Δf / f₀ = −R · (ΔP / P_rated) sets exact share —",
+      "key_stat": "Under standard 5% governor droop on a 50 Hz, 1,000 MW generator, dropping frequency just 0.50 Hz (−1.0%) automatically commands +200 MW extra turbine output (+20% rated capacity)!",
+      "blurb": "Exact synchronous-grid speed-droop governor calculator computing automatic MW response from grid frequency dips.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "EU",
+        "US"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1726,
+      "slug": "generator-swing-equation-inertia-rocof-hzs",
+      "chunk": 163,
+      "section": "EW",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics IX",
+      "title": "Grid Inertia & RoCoF: Why Losing Spinning Steel Speeds Up Blackouts",
+      "question": "The instant a 1,000 MW power plant trips offline, how fast does grid frequency plunge in Hz per second?",
+      "hook": "RoCoF = ΔP · f₀ / (2 · H · S_sys) —",
+      "key_stat": "When a 1,000 MW generator trips on a 50 Hz, 20 GW grid with heavy steam inertia (H = 5.0 s), frequency initially falls at −0.25 Hz/s — cut inertia in half (H = 2.5 s) and plunge speed doubles straight to −0.50 Hz/s!",
+      "blurb": "Exact power-system swing-equation Rate of Change of Frequency (RoCoF) calculator illustrating renewable grid-inertia challenges.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "GB",
+        "IE",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1727,
+      "slug": "seebeck-thermoelectric-zt-carnot-eff-wall",
+      "chunk": 163,
+      "section": "EW",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics IX",
+      "title": "Thermoelectric ZT Ceiling: Why Exhaust-Heat Chips Struggle to Beat 10%",
+      "question": "If a solid-state Seebeck generator makes electricity from waste heat with zero moving parts, how high must figure-of-merit ZT climb to rival steam?",
+      "hook": "η = η_Carnot · (√(1+ZT) − 1) / (√(1+ZT) + T_C/T_H) —",
+      "key_stat": "Running between 300 °C and 30 °C (Carnot 47.1%), today's ZT = 1.0 thermoelectric hits just 10.0% efficiency — you need ZT = 4.0 to touch 21.1%!",
+      "blurb": "Exact Ioffe thermoelectric ZT efficiency calculator comparing solid-state Seebeck generators against Carnot and steam turbines.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "JP",
+        "DE"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1728,
+      "slug": "richardson-dushman-thermionic-emission-a-cm2",
+      "chunk": 163,
+      "section": "EW",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics IX",
+      "title": "Richardson–Dushman Law: Why Glowing Filaments Jump 1,000× From 200 °C Warmth",
+      "question": "Why does a tungsten light-bulb filament emit virtually zero free electrons at 1,500 K — then flood currents past 2,500 K?",
+      "hook": "J = A · T² · exp(−φ / k_B T) explodes exponentially —",
+      "key_stat": "For tungsten (work function φ = 4.5 eV), heating from 1,500 K → 2,500 K (+67% temperature!) rockets thermionic emission current density straight up by ~3.1 million× (to ~0.64 A/cm²)!",
+      "blurb": "Exact Richardson–Dushman (1923) thermionic electron-emission calculator spanning tungsten, thoriated emitters, and LaB₆ cathodes.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "JP"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1729,
+      "slug": "solar-cell-fill-factor-series-resistance-drop",
+      "chunk": 163,
+      "section": "EW",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics IX",
+      "title": "Solar Panel Fill Factor: How Tiny Wiring Resistance Kills 20% of Sunlight",
+      "question": "A silicon solar cell shows strong open-circuit voltage and current — how brutally does just 1 Ω of corroded solder eat real watt output?",
+      "hook": "FF = FF₀ · (1 − R_s · I_sc / V_oc) erodes peak power —",
+      "key_stat": "When a clean cell hits ideal fill factor FF₀ = 84.3% (normalized r_s = 0), adding normalized series resistance r_s = 0.154 collapses fill factor down to 71.3% (−15.4% lost watts!) — and r_s = 0.307 crushes it to 58.4%!",
+      "blurb": "Interactive photovoltaic fill-factor degradation calculator quantifying series-resistance losses via Green's empirical law.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "CN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1730,
+      "slug": "proximity-effect-high-freq-winding-ac-loss",
+      "chunk": 163,
+      "section": "EW",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics IX",
+      "title": "Dowell Proximity Effect: Why Stacking 6 Copper Layers Multiplies Heat 5×",
+      "question": "If one copper coil handles 100 kHz AC fine, why does wrapping 6 stacked layers inside a charger transformer melt the wire?",
+      "hook": "Layer factor scales AC loss as m² —",
+      "key_stat": "Under Dowell's classic small-Δ scaling F_R ≈ 1 + ((5m²−1)/45)·Δ⁴ (thickness / skin depth Δ = 1.0), 1 single layer shows just 1.09× DC resistance — yet 6 stacked layers jump straight to 4.98× AC heat loss!",
+      "blurb": "Interactive Dowell (1966) high-frequency transformer proximity-effect calculator showing m² layer losses in EV and laptop chargers.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "CN",
+        "DE"
+      ],
+      "tone": "ochre",
       "status": "published",
       "built_at": "2026-12-30",
       "tab_labels": [

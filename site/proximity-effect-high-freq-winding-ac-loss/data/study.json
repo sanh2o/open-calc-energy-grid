@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1730,
+    "slug": "proximity-effect-high-freq-winding-ac-loss",
+    "title": "Dowell Proximity Effect: Why Stacking 6 Copper Layers Multiplies Heat 5×",
+    "question": "If one copper coil handles 100 kHz AC fine, why does wrapping 6 stacked layers inside a charger transformer melt the wire?",
+    "parent": "GridAtlas",
+    "section": "EW",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "CN",
+      "DE"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "1 Layer (Δ=1.0)",
+      "layers": 1,
+      "deltaRatio": 1.0
+    },
+    {
+      "name": "2 Layers (Δ=1.0)",
+      "layers": 2,
+      "deltaRatio": 1.0
+    },
+    {
+      "name": "4 Layers (Δ=1.0)",
+      "layers": 4,
+      "deltaRatio": 1.0
+    },
+    {
+      "name": "6 Layers (Δ=1.0)",
+      "layers": 6,
+      "deltaRatio": 1.0
+    },
+    {
+      "name": "Fine Litz (6L, Δ=0.4)",
+      "layers": 6,
+      "deltaRatio": 0.4
+    },
+    {
+      "name": "Thick Wire (4L, Δ=1.5)",
+      "layers": 4,
+      "deltaRatio": 1.5
+    }
+  ]
+}

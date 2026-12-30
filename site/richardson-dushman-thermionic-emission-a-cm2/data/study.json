@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1728,
+    "slug": "richardson-dushman-thermionic-emission-a-cm2",
+    "title": "Richardson–Dushman Law: Why Glowing Filaments Jump 1,000× From 200 °C Warmth",
+    "question": "Why does a tungsten light-bulb filament emit virtually zero free electrons at 1,500 K — then flood currents past 2,500 K?",
+    "parent": "ScienceLedger",
+    "section": "EW",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "JP"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Tungsten (1,500 K)",
+      "tempK": 1500,
+      "phiEv": 4.5
+    },
+    {
+      "name": "Tungsten (2,000 K)",
+      "tempK": 2000,
+      "phiEv": 4.5
+    },
+    {
+      "name": "Tungsten (2,500 K)",
+      "tempK": 2500,
+      "phiEv": 4.5
+    },
+    {
+      "name": "Tungsten (3,000 K)",
+      "tempK": 3000,
+      "phiEv": 4.5
+    },
+    {
+      "name": "LaB₆ (2.7 eV, 1800 K)",
+      "tempK": 1800,
+      "phiEv": 2.7
+    },
+    {
+      "name": "Oxide (2.0 eV, 1100 K)",
+      "tempK": 1100,
+      "phiEv": 2.0
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1722,
+    "slug": "tafel-electrolysis-overpotential-current-mv",
+    "title": "Tafel Electrolysis Law: Extra Volts Needed to Push Green Hydrogen 10× Faster",
+    "question": "If a platinum electrolyzer loses 150 mV pushing 1 mA/cm², how much extra voltage penalty hits when you crank hydrogen output 1,000× faster?",
+    "parent": "GridAtlas",
+    "section": "EW",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics IX",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "IN",
+      "US"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Slow (0.1 mA/cm²)",
+      "jMa": 0.1,
+      "j0Ma": 0.01,
+      "slopeMv": 120
+    },
+    {
+      "name": "Mid (10 mA/cm²)",
+      "jMa": 10,
+      "j0Ma": 0.01,
+      "slopeMv": 120
+    },
+    {
+      "name": "Industrial (1000 mA)",
+      "jMa": 1000,
+      "j0Ma": 0.01,
+      "slopeMv": 120
+    },
+    {
+      "name": "Platinum (b=40 mV)",
+      "jMa": 1000,
+      "j0Ma": 0.01,
+      "slopeMv": 40
+    },
+    {
+      "name": "Sluggish (j₀=1e-4)",
+      "jMa": 1000,
+      "j0Ma": 0.0001,
+      "slopeMv": 120
+    },
+    {
+      "name": "High j₀ (1 mA/cm²)",
+      "jMa": 1000,
+      "j0Ma": 1.0,
+      "slopeMv": 120
+    }
+  ]
+}

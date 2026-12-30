@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1729,
+    "slug": "solar-cell-fill-factor-series-resistance-drop",
+    "title": "Solar Panel Fill Factor: How Tiny Wiring Resistance Kills 20% of Sunlight",
+    "question": "A silicon solar cell shows strong open-circuit voltage and current — how brutally does just 1 Ω of corroded solder eat real watt output?",
+    "parent": "GridAtlas",
+    "section": "EW",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics IX",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "CN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Ideal Cell (r_s=0)",
+      "vOc": 0.68,
+      "iSc": 9.5,
+      "rSeriesOhm": 0.0
+    },
+    {
+      "name": "Good Module (0.004Ω)",
+      "vOc": 0.68,
+      "iSc": 9.5,
+      "rSeriesOhm": 0.004
+    },
+    {
+      "name": "Aged Solder (0.011Ω)",
+      "vOc": 0.68,
+      "iSc": 9.5,
+      "rSeriesOhm": 0.011
+    },
+    {
+      "name": "Bad Ribbon (0.022Ω)",
+      "vOc": 0.68,
+      "iSc": 9.5,
+      "rSeriesOhm": 0.022
+    },
+    {
+      "name": "Hot 65 °C (0.58 V)",
+      "vOc": 0.58,
+      "iSc": 9.5,
+      "rSeriesOhm": 0.004
+    },
+    {
+      "name": "Shade / Low Sun (3 A)",
+      "vOc": 0.63,
+      "iSc": 3.0,
+      "rSeriesOhm": 0.011
+    }
+  ]
+}

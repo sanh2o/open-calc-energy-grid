@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1724,
+    "slug": "transmission-surge-impedance-loading-sil-mw",
+    "title": "Surge Impedance Loading (SIL): Why 765 kV Lines Carry 12× More Than 220 kV",
+    "question": "If you jump transmission line voltage from 220 kV to 765 kV, how absurdly does natural lossless power capacity explode?",
+    "parent": "GridAtlas",
+    "section": "EW",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics IX",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "CN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Sub-Trans (132 kV)",
+      "kv": 132,
+      "zOhm": 350
+    },
+    {
+      "name": "Regional (220 kV)",
+      "kv": 220,
+      "zOhm": 320
+    },
+    {
+      "name": "Backbone (400 kV)",
+      "kv": 400,
+      "zOhm": 320
+    },
+    {
+      "name": "US 500 kV",
+      "kv": 500,
+      "zOhm": 300
+    },
+    {
+      "name": "India 765 kV",
+      "kv": 765,
+      "zOhm": 320
+    },
+    {
+      "name": "UHV 1,200 kV",
+      "kv": 1200,
+      "zOhm": 260
+    }
+  ]
+}

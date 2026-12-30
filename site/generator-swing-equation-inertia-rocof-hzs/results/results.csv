@@ -1,0 +1,7 @@
+name,lossMw,sysGw,inertiaSec,rocofHzS,secToDrop1Hz,kineticGws
+"Heavy Grid (H=5.0 s)",1000,20,5,0.25,4,100
+"Half Inertia (H=2.5)",1000,20,2.5,0.5,2,50
+"Low Inertia (H=1.5)",1000,20,1.5,0.8333333333333334,1.2,30
+"Island Grid (5 GW)",500,5,3,0.8333333333333334,1.2,15
+"Huge Sync (100 GW)",1000,100,5,0.05,20,500
+"Big Trip (2,000 MW)",2000,20,4,0.625,1.6,80

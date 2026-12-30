@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1721,
+    "slug": "diesel-cycle-cutoff-ratio-vs-otto-eff-gap",
+    "title": "Diesel Cycle Cutoff Penalty: Why High Compression Beats Constant-Pressure Burn",
+    "question": "At the exact same 18:1 compression ratio, why is an ideal Diesel engine slightly less efficient than Otto — yet dominates real trucks anyway?",
+    "parent": "GridAtlas",
+    "section": "EW",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics IX",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "IN",
+      "US"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Near-Otto (r_c=1.01)",
+      "rComp": 18,
+      "cutoff": 1.01,
+      "gamma": 1.4
+    },
+    {
+      "name": "Light Load (1.5×)",
+      "rComp": 18,
+      "cutoff": 1.5,
+      "gamma": 1.4
+    },
+    {
+      "name": "Typical (r_c=2.0)",
+      "rComp": 18,
+      "cutoff": 2.0,
+      "gamma": 1.4
+    },
+    {
+      "name": "Heavy Load (3.0×)",
+      "rComp": 18,
+      "cutoff": 3.0,
+      "gamma": 1.4
+    },
+    {
+      "name": "Gas Otto Ref (11:1)",
+      "rComp": 11,
+      "cutoff": 1.01,
+      "gamma": 1.4
+    },
+    {
+      "name": "Ship 22:1 (2.0×)",
+      "rComp": 22,
+      "cutoff": 2.0,
+      "gamma": 1.4
+    }
+  ]
+}

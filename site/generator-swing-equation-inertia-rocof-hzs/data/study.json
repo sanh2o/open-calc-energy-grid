@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1726,
+    "slug": "generator-swing-equation-inertia-rocof-hzs",
+    "title": "Grid Inertia & RoCoF: Why Losing Spinning Steel Speeds Up Blackouts",
+    "question": "The instant a 1,000 MW power plant trips offline, how fast does grid frequency plunge in Hz per second?",
+    "parent": "GridAtlas",
+    "section": "EW",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics IX",
+    "places": [
+      "GLOBAL",
+      "GB",
+      "IE",
+      "IN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Heavy Grid (H=5.0 s)",
+      "lossMw": 1000,
+      "sysGw": 20,
+      "inertiaSec": 5.0
+    },
+    {
+      "name": "Half Inertia (H=2.5)",
+      "lossMw": 1000,
+      "sysGw": 20,
+      "inertiaSec": 2.5
+    },
+    {
+      "name": "Low Inertia (H=1.5)",
+      "lossMw": 1000,
+      "sysGw": 20,
+      "inertiaSec": 1.5
+    },
+    {
+      "name": "Island Grid (5 GW)",
+      "lossMw": 500,
+      "sysGw": 5,
+      "inertiaSec": 3.0
+    },
+    {
+      "name": "Huge Sync (100 GW)",
+      "lossMw": 1000,
+      "sysGw": 100,
+      "inertiaSec": 5.0
+    },
+    {
+      "name": "Big Trip (2,000 MW)",
+      "lossMw": 2000,
+      "sysGw": 20,
+      "inertiaSec": 4.0
+    }
+  ]
+}
