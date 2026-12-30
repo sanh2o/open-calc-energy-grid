@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1629,
+    "slug": "carson-earth-return-impedance-hv-fault-loop",
+    "title": "Carson's Earth-Return Formula: Why Lightning & HV Faults Travel 1 km Deep Underground",
+    "question": "When a power line shorts to ground, how deep inside the Earth does the return fault current actually spread out?",
+    "parent": "GridAtlas",
+    "section": "EM",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Wet Clay (20 Ω·m, 50Hz)",
+      "rhoSoil": 20,
+      "freqHz": 50
+    },
+    {
+      "name": "Avg Soil (100 Ω·m, 50Hz)",
+      "rhoSoil": 100,
+      "freqHz": 50
+    },
+    {
+      "name": "Dry Sand (500 Ω·m, 50Hz)",
+      "rhoSoil": 500,
+      "freqHz": 50
+    },
+    {
+      "name": "Granite (2000 Ω·m, 50Hz)",
+      "rhoSoil": 2000,
+      "freqHz": 50
+    },
+    {
+      "name": "US 60 Hz (100 Ω·m)",
+      "rhoSoil": 100,
+      "freqHz": 60
+    },
+    {
+      "name": "Harmonic 300 Hz",
+      "rhoSoil": 100,
+      "freqHz": 300
+    }
+  ]
+}

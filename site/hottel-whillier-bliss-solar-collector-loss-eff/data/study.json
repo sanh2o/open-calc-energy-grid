@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1626,
+    "slug": "hottel-whillier-bliss-solar-collector-loss-eff",
+    "title": "Solar Thermal Collector Curve: Why Boiling Water Cuts Flat-Plate Efficiency in Half",
+    "question": "A rooftop solar water heater hits 75% efficiency in warm summer sun — why does efficiency plunge straight to 20% on a freezing winter roof?",
+    "parent": "FacilityAtlas",
+    "section": "EM",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics VIII",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "AU",
+      "EU"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Pool Warm (ΔT=10°C)",
+      "deltaTC": 10,
+      "irradWm2": 800,
+      "uLoss": 4.5
+    },
+    {
+      "name": "Shower (ΔT=35°C)",
+      "deltaTC": 35,
+      "irradWm2": 800,
+      "uLoss": 4.5
+    },
+    {
+      "name": "Hot Bath (ΔT=60°C)",
+      "deltaTC": 60,
+      "irradWm2": 800,
+      "uLoss": 4.5
+    },
+    {
+      "name": "Boiling (ΔT=100°C)",
+      "deltaTC": 100,
+      "irradWm2": 800,
+      "uLoss": 4.5
+    },
+    {
+      "name": "Cloudy (400 W, 50°C)",
+      "deltaTC": 50,
+      "irradWm2": 400,
+      "uLoss": 4.5
+    },
+    {
+      "name": "Evac Tube (U=1.5)",
+      "deltaTC": 100,
+      "irradWm2": 800,
+      "uLoss": 1.5
+    }
+  ]
+}

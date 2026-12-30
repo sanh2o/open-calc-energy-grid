@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1623,
+    "slug": "joule-thomson-hydrogen-inversion-valve-warming",
+    "title": "Joule–Thomson Inversion: Why Expanding Hydrogen at Room Temp Actually HEATS It Up!",
+    "question": "Releasing compressed CO₂ chills your valve frosty cold — so why does leaking high-pressure hydrogen gas at 25 °C get hotter instead?",
+    "parent": "GridAtlas",
+    "section": "EM",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics VIII",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "JP",
+      "US"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "H₂ @ 25 °C (350 bar)",
+      "tInitC": 25,
+      "tInvK": 202,
+      "dropBar": 350
+    },
+    {
+      "name": "H₂ @ −150 °C (Precool)",
+      "tInitC": -150,
+      "tInvK": 202,
+      "dropBar": 350
+    },
+    {
+      "name": "N₂ @ 25 °C (100 bar)",
+      "tInitC": 25,
+      "tInvK": 621,
+      "dropBar": 100
+    },
+    {
+      "name": "CH₄ @ 25 °C (100 bar)",
+      "tInitC": 25,
+      "tInvK": 968,
+      "dropBar": 100
+    },
+    {
+      "name": "He @ 25 °C (100 bar)",
+      "tInitC": 25,
+      "tInvK": 40,
+      "dropBar": 100
+    },
+    {
+      "name": "CO₂ @ 25 °C (60 bar)",
+      "tInitC": 25,
+      "tInvK": 1500,
+      "dropBar": 60
+    }
+  ]
+}

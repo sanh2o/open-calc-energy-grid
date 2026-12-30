@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1630,
+    "slug": "gibbs-helmholtz-reversible-battery-entropy-v",
+    "title": "Battery Entropy Heating: Why Charging LFP Cells Can Actually Cool Them Down",
+    "question": "Every battery wastes heat via I²R resistance — so why do certain cells actually absorb reversible heat from the room during part of a charge cycle?",
+    "parent": "GridAtlas",
+    "section": "EM",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics VIII",
+    "places": [
+      "GLOBAL",
+      "CN",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Slow Charge (10 A)",
+      "currentA": -10,
+      "rIntMohm": 2.0,
+      "dEdTMvK": -0.35
+    },
+    {
+      "name": "Fast Charge (50 A)",
+      "currentA": -50,
+      "rIntMohm": 2.0,
+      "dEdTMvK": -0.35
+    },
+    {
+      "name": "Gentle Disch (10 A)",
+      "currentA": 10,
+      "rIntMohm": 2.0,
+      "dEdTMvK": -0.35
+    },
+    {
+      "name": "Heavy Disch (50 A)",
+      "currentA": 50,
+      "rIntMohm": 2.0,
+      "dEdTMvK": -0.35
+    },
+    {
+      "name": "High-Power (100 A)",
+      "currentA": 100,
+      "rIntMohm": 2.0,
+      "dEdTMvK": -0.35
+    },
+    {
+      "name": "Positive dE/dT (+0.4)",
+      "currentA": 50,
+      "rIntMohm": 2.0,
+      "dEdTMvK": 0.4
+    }
+  ]
+}

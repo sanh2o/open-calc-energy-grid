@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1628,
+    "slug": "lenoir-pulse-jet-uncompressed-cycle-eff-wall",
+    "title": "Lenoir Engine Cycle: Why Skipping Compression Caps Efficiency Under 25%",
+    "question": "Why did 1860 gas engines and WWII pulsejets waste 80%+ of their fuel even with ideal frictionless pistons?",
+    "parent": "GridAtlas",
+    "section": "EM",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics VIII",
+    "places": [
+      "GLOBAL",
+      "FR",
+      "DE",
+      "US"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Weak Burn (α=2×)",
+      "pMult": 2,
+      "gamma": 1.4
+    },
+    {
+      "name": "Early Gas (α=3×)",
+      "pMult": 3,
+      "gamma": 1.4
+    },
+    {
+      "name": "Classic (α=4×)",
+      "pMult": 4,
+      "gamma": 1.4
+    },
+    {
+      "name": "Pulsejet (α=6×)",
+      "pMult": 6,
+      "gamma": 1.4
+    },
+    {
+      "name": "High Burn (α=10×)",
+      "pMult": 10,
+      "gamma": 1.4
+    },
+    {
+      "name": "Hot Gas (γ=1.30, 4×)",
+      "pMult": 4,
+      "gamma": 1.3
+    }
+  ]
+}

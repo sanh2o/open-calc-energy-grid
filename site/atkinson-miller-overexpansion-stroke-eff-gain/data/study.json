@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1622,
+    "slug": "atkinson-miller-overexpansion-stroke-eff-gain",
+    "title": "Atkinson / Miller Engine Cycle: Harvesting Extra Expansion Work Before Exhaust Opens",
+    "question": "Why do Toyota and Mazda hybrids squeeze +5 percentage points of extra fuel efficiency by letting the expansion stroke exceed compression?",
+    "parent": "GridAtlas",
+    "section": "EM",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics VIII",
+    "places": [
+      "GLOBAL",
+      "JP",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Standard Otto (1.0×)",
+      "rComp": 10,
+      "overExp": 1.0,
+      "gamma": 1.4
+    },
+    {
+      "name": "Mild Miller (1.2×)",
+      "rComp": 10,
+      "overExp": 1.2,
+      "gamma": 1.4
+    },
+    {
+      "name": "Hybrid (1.4×)",
+      "rComp": 10,
+      "overExp": 1.4,
+      "gamma": 1.4
+    },
+    {
+      "name": "Deep Atk (1.8×)",
+      "rComp": 10,
+      "overExp": 1.8,
+      "gamma": 1.4
+    },
+    {
+      "name": "SkyActiv (12:1, 1.3×)",
+      "rComp": 12,
+      "overExp": 1.3,
+      "gamma": 1.4
+    },
+    {
+      "name": "Hot Gas (γ=1.30)",
+      "rComp": 10,
+      "overExp": 1.4,
+      "gamma": 1.3
+    }
+  ]
+}

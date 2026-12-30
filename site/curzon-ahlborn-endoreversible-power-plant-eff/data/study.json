@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1621,
+    "slug": "curzon-ahlborn-endoreversible-power-plant-eff",
+    "title": "Curzon–Ahlborn Efficiency: Why Real Power Plants Match 1 − √(T_C / T_H), Not Carnot",
+    "question": "A Carnot engine runs infinitely slow for zero watts — what exact efficiency do heat engines hit when running at maximum power output?",
+    "parent": "GridAtlas",
+    "section": "EM",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "IN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Geothermal (180 °C)",
+      "tHotC": 180,
+      "tColdC": 25
+    },
+    {
+      "name": "Nuclear PWR (300 °C)",
+      "tHotC": 300,
+      "tColdC": 25
+    },
+    {
+      "name": "Coal Steam (565 °C)",
+      "tHotC": 565,
+      "tColdC": 25
+    },
+    {
+      "name": "CCGT Gas (1,200 °C)",
+      "tHotC": 1200,
+      "tColdC": 25
+    },
+    {
+      "name": "Hot Desert (565/50)",
+      "tHotC": 565,
+      "tColdC": 50
+    },
+    {
+      "name": "Extreme 1,600 °C",
+      "tHotC": 1600,
+      "tColdC": 25
+    }
+  ]
+}

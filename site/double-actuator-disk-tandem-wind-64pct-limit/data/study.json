@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1624,
+    "slug": "double-actuator-disk-tandem-wind-64pct-limit",
+    "title": "Tandem Wind Rotors: Pushing Past Betz's 59.3% Limit to 64.0% Theoretical Cap",
+    "question": "If one ideal wind turbine caps at 59.3% (16/27), how much extra power can two perfectly spaced tandem rotors extract from the same streamtube?",
+    "parent": "GridAtlas",
+    "section": "EM",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics VIII",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "1 Rotor (Betz)",
+      "stages": 1
+    },
+    {
+      "name": "2 Rotors (Newman)",
+      "stages": 2
+    },
+    {
+      "name": "3 Rotors",
+      "stages": 3
+    },
+    {
+      "name": "4 Rotors",
+      "stages": 4
+    },
+    {
+      "name": "6 Rotors",
+      "stages": 6
+    },
+    {
+      "name": "10 Rotors",
+      "stages": 10
+    }
+  ]
+}

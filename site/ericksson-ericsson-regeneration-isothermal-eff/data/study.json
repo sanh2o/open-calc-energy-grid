@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1625,
+    "slug": "ericksson-ericsson-regeneration-isothermal-eff",
+    "title": "Ericsson Cycle Regeneration: How One Heat Exchanger Hits Full Carnot Efficiency",
+    "question": "Why does an ideal Ericsson engine with 100% regeneration achieve the exact same efficiency as Carnot — and how fast does leaky regeneration wreck it?",
+    "parent": "GridAtlas",
+    "section": "EM",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics VIII",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Ideal Regen (100%)",
+      "regenPct": 100,
+      "tHotC": 650,
+      "tColdC": 35,
+      "pRatio": 3
+    },
+    {
+      "name": "High Regen (90%)",
+      "regenPct": 90,
+      "tHotC": 650,
+      "tColdC": 35,
+      "pRatio": 3
+    },
+    {
+      "name": "Mid Regen (70%)",
+      "regenPct": 70,
+      "tHotC": 650,
+      "tColdC": 35,
+      "pRatio": 3
+    },
+    {
+      "name": "Poor Regen (50%)",
+      "regenPct": 50,
+      "tHotC": 650,
+      "tColdC": 35,
+      "pRatio": 3
+    },
+    {
+      "name": "Zero Regen (0%)",
+      "regenPct": 0,
+      "tHotC": 650,
+      "tColdC": 35,
+      "pRatio": 3
+    },
+    {
+      "name": "High Ratio (6×, 80%)",
+      "regenPct": 80,
+      "tHotC": 650,
+      "tColdC": 35,
+      "pRatio": 6
+    }
+  ]
+}

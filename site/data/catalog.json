@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-energy-grid",
   "theme": "Energy & the grid",
-  "title": "Energy & Grid Studies (122)",
-  "count": 122,
+  "title": "Energy & Grid Studies (132)",
+  "count": 132,
   "studies": [
     {
       "num": 129,
@@ -3196,6 +3196,276 @@
         "EU"
       ],
       "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1621,
+      "slug": "curzon-ahlborn-endoreversible-power-plant-eff",
+      "chunk": 153,
+      "section": "EM",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics VIII",
+      "title": "Curzon–Ahlborn Efficiency: Why Real Power Plants Match 1 − √(T_C / T_H), Not Carnot",
+      "question": "A Carnot engine runs infinitely slow for zero watts — what exact efficiency do heat engines hit when running at maximum power output?",
+      "hook": "1 − √(T_C / T_H) hits real turbine numbers dead on —",
+      "key_stat": "For a coal boiler at 565 °C and 25 °C condenser, Carnot promises 64.4% — yet Curzon–Ahlborn maximum-power efficiency is 40.3%, matching real steam stations almost to the exact decimal!",
+      "blurb": "Interactive Curzon–Ahlborn (1975) endoreversible heat-engine calculator comparing maximum-power efficiency straight against Carnot.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1622,
+      "slug": "atkinson-miller-overexpansion-stroke-eff-gain",
+      "chunk": 153,
+      "section": "EM",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics VIII",
+      "title": "Atkinson / Miller Engine Cycle: Harvesting Extra Expansion Work Before Exhaust Opens",
+      "question": "Why do Toyota and Mazda hybrids squeeze +5 percentage points of extra fuel efficiency by letting the expansion stroke exceed compression?",
+      "hook": "Expanding farther harvests wasted exhaust pressure —",
+      "key_stat": "When an engine compresses air 10:1 yet expands exhaust to 14:1 (overexpansion ratio k = 1.40, γ = 1.40), ideal thermal efficiency jumps from 60.2% (Otto) straight to 61.6% (+1.4 pp) — recovering energy that ordinary engines blow out the tailpipe!",
+      "blurb": "Exact cold-air Atkinson/Miller cycle efficiency calculator measuring the gain from overexpansion ratio r_e / r_c.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "JP",
+        "US",
+        "EU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1623,
+      "slug": "joule-thomson-hydrogen-inversion-valve-warming",
+      "chunk": 153,
+      "section": "EM",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics VIII",
+      "title": "Joule–Thomson Inversion: Why Expanding Hydrogen at Room Temp Actually HEATS It Up!",
+      "question": "Releasing compressed CO₂ chills your valve frosty cold — so why does leaking high-pressure hydrogen gas at 25 °C get hotter instead?",
+      "hook": "Hydrogen's inversion temperature sits way down at 202 K —",
+      "key_stat": "Because H₂ has a Joule–Thomson inversion temperature of 202 K (−71 °C), expanding hydrogen across a 350-bar valve at 25 °C (298 K) heats the gas up by ~+15.0 °C — reversing normal refrigeration cooling!",
+      "blurb": "Interactive Joule–Thomson expansion temperature-shift calculator comparing N₂, CH₄, CO₂, H₂, and He around their inversion temperatures.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "JP",
+        "US"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1624,
+      "slug": "double-actuator-disk-tandem-wind-64pct-limit",
+      "chunk": 153,
+      "section": "EM",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics VIII",
+      "title": "Tandem Wind Rotors: Pushing Past Betz's 59.3% Limit to 64.0% Theoretical Cap",
+      "question": "If one ideal wind turbine caps at 59.3% (16/27), how much extra power can two perfectly spaced tandem rotors extract from the same streamtube?",
+      "hook": "Newman's (1983) double-disk cap equals exact 16/25 —",
+      "key_stat": "Betz's single-disk cap is 16/27 = 59.26% — yet Newman's (1983) double-actuator-disk proof raises the theoretical ceiling to 16/25 = 64.00% (+4.74 pp), with diminishing returns approaching 66.7% at infinite stages!",
+      "blurb": "Interactive multi-stage actuator-disk wind-limit calculator comparing single Betz (59.3%) against Newman tandem (64.0%) and N-disk ceilings.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "US",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1625,
+      "slug": "ericksson-ericsson-regeneration-isothermal-eff",
+      "chunk": 153,
+      "section": "EM",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics VIII",
+      "title": "Ericsson Cycle Regeneration: How One Heat Exchanger Hits Full Carnot Efficiency",
+      "question": "Why does an ideal Ericsson engine with 100% regeneration achieve the exact same efficiency as Carnot — and how fast does leaky regeneration wreck it?",
+      "hook": "Every missed regenerator % adds unrecovered heat —",
+      "key_stat": "Operating between 650 °C and 35 °C (Carnot 66.6%), an ideal Ericsson cycle with 100% regenerator recovers full 66.6% efficiency — yet dropping regenerator effectiveness to 50% slashes cycle efficiency straight down to 32.3%!",
+      "blurb": "Interactive Ericsson-cycle thermal efficiency calculator quantifying the exact cost of imperfect heat-exchanger regeneration.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "US",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1626,
+      "slug": "hottel-whillier-bliss-solar-collector-loss-eff",
+      "chunk": 153,
+      "section": "EM",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics VIII",
+      "title": "Solar Thermal Collector Curve: Why Boiling Water Cuts Flat-Plate Efficiency in Half",
+      "question": "A rooftop solar water heater hits 75% efficiency in warm summer sun — why does efficiency plunge straight to 20% on a freezing winter roof?",
+      "hook": "Linear heat loss U_L·(T_p − T_a) / G eats every extra degree —",
+      "key_stat": "Under the exact Hottel–Whillier–Bliss equation η = 0.78 − 4.5·ΔT/G, a glazed collector at 800 W/m² hits 72% for tepid pool water (ΔT = 10 °C), yet collapses to 22% trying to brew 100 °C steam (ΔT = 100 °C)!",
+      "blurb": "Interactive Hottel–Whillier–Bliss solar-thermal collector efficiency calculator comparing flat-plate vs. evacuated-tube heat-loss slopes.",
+      "parent": "FacilityAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "AU",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1627,
+      "slug": "langmuir-child-space-charge-vacuum-diode-law",
+      "chunk": 153,
+      "section": "EM",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics VIII",
+      "title": "Child–Langmuir 3/2 Power Law: Universal Current Ceiling in Vacuum Tubes & Ion Thrusters",
+      "question": "Why does doubling voltage across a vacuum tube or spacecraft ion thruster boost current 2.83× — not 2×?",
+      "hook": "Electron clouds repel newcomers in the gap —",
+      "key_stat": "Under exact Child–Langmuir scaling J ∝ V^(3/2) / d², doubling anode voltage multiplies space-charge-limited current 2.83× — while halving gap distance explodes current 4.0×!",
+      "blurb": "Exact Child–Langmuir space-charge-limited electron current-density calculator for vacuum diodes, X-ray tubes, and Hall/ion thrusters.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "JP"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1628,
+      "slug": "lenoir-pulse-jet-uncompressed-cycle-eff-wall",
+      "chunk": 153,
+      "section": "EM",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics VIII",
+      "title": "Lenoir Engine Cycle: Why Skipping Compression Caps Efficiency Under 25%",
+      "question": "Why did 1860 gas engines and WWII pulsejets waste 80%+ of their fuel even with ideal frictionless pistons?",
+      "hook": "Burning fuel at ambient 1 bar kills thermal efficiency —",
+      "key_stat": "Without pre-compression, raising pressure 4× via combustion alone (α = 4, γ = 1.40) traps the ideal Lenoir cycle at just 21.0% efficiency — almost 3× below an ordinary 10:1 Otto engine's 60.2%!",
+      "blurb": "Exact ideal Lenoir-cycle efficiency calculator explaining why Otto's compression stroke transformed mechanical history.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "FR",
+        "DE",
+        "US"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1629,
+      "slug": "carson-earth-return-impedance-hv-fault-loop",
+      "chunk": 153,
+      "section": "EM",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics VIII",
+      "title": "Carson's Earth-Return Formula: Why Lightning & HV Faults Travel 1 km Deep Underground",
+      "question": "When a power line shorts to ground, how deep inside the Earth does the return fault current actually spread out?",
+      "hook": "Skin depth δ_E = 503·√(ρ / f) reaches straight down a kilometer —",
+      "key_stat": "In typical damp soil (ρ = 100 Ω·m) at 50 Hz, Carson's ground-return current plunges to equivalent depth D_e = 932 m — adding 0.049 Ω/km resistance that barely shifts even if soil resistivity quadruples!",
+      "blurb": "Interactive Carson (1926) earth-return impedance and effective ground penetration depth calculator for 50/60 Hz power grids.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1630,
+      "slug": "gibbs-helmholtz-reversible-battery-entropy-v",
+      "chunk": 153,
+      "section": "EM",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics VIII",
+      "title": "Battery Entropy Heating: Why Charging LFP Cells Can Actually Cool Them Down",
+      "question": "Every battery wastes heat via I²R resistance — so why do certain cells actually absorb reversible heat from the room during part of a charge cycle?",
+      "hook": "Reversible heat q_rev = I · T · (dE/dT) changes sign —",
+      "key_stat": "When entropic coefficient dE/dT = −0.35 mV/K at 298 K and 50 A discharge, reversible entropy releases 5.22 W on top of Joule I²R — flipping sign during charge to COOL the cell by 5.22 W!",
+      "blurb": "Interactive Bernardi–Gibbs–Helmholtz battery heat-generation calculator separating irreversible I²R heating from sign-flipping entropic heat.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "CN",
+        "US",
+        "IN"
+      ],
+      "tone": "sage",
       "status": "published",
       "built_at": "2026-12-30",
       "tab_labels": [

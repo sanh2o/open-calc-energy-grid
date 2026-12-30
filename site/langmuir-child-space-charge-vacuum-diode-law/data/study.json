@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1627,
+    "slug": "langmuir-child-space-charge-vacuum-diode-law",
+    "title": "Child–Langmuir 3/2 Power Law: Universal Current Ceiling in Vacuum Tubes & Ion Thrusters",
+    "question": "Why does doubling voltage across a vacuum tube or spacecraft ion thruster boost current 2.83× — not 2×?",
+    "parent": "ScienceLedger",
+    "section": "EM",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "JP"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Low (50 V, 2 mm)",
+      "voltV": 50,
+      "gapMm": 2
+    },
+    {
+      "name": "Base (100 V, 2 mm)",
+      "voltV": 100,
+      "gapMm": 2
+    },
+    {
+      "name": "Double V (200 V, 2 mm)",
+      "voltV": 200,
+      "gapMm": 2
+    },
+    {
+      "name": "Half Gap (100 V, 1 mm)",
+      "voltV": 100,
+      "gapMm": 1
+    },
+    {
+      "name": "X-Ray Tube (1 kV, 5 mm)",
+      "voltV": 1000,
+      "gapMm": 5
+    },
+    {
+      "name": "HV Diode (500 V, 2 mm)",
+      "voltV": 500,
+      "gapMm": 2
+    }
+  ]
+}
