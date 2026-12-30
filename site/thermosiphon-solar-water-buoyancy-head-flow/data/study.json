@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1427,
+    "slug": "thermosiphon-solar-water-buoyancy-head-flow",
+    "title": "Passive Solar Thermosiphon: How Just 10 °C of Hot Water Drives Pump-Free Roof Circulation",
+    "question": "With zero electric pump or controller, how much buoyancy pressure does a 1.5 m roof-mounted solar collector create just from warm water being lighter than cold?",
+    "parent": "FacilityAtlas",
+    "section": "DS",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics VI",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "AU",
+      "EU"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Gentle Sun (ΔT=10°C)",
+      "coldC": 25,
+      "hotC": 35,
+      "heightM": 1.5
+    },
+    {
+      "name": "Midday (ΔT=25°C)",
+      "coldC": 25,
+      "hotC": 50,
+      "heightM": 1.5
+    },
+    {
+      "name": "Peak Sun (ΔT=35°C)",
+      "coldC": 25,
+      "hotC": 60,
+      "heightM": 1.5
+    },
+    {
+      "name": "Tall Tank (H=3.0 m)",
+      "coldC": 25,
+      "hotC": 50,
+      "heightM": 3.0
+    },
+    {
+      "name": "Low Head (H=0.5 m)",
+      "coldC": 25,
+      "hotC": 50,
+      "heightM": 0.5
+    },
+    {
+      "name": "Near-Boil (ΔT=60°C)",
+      "coldC": 25,
+      "hotC": 85,
+      "heightM": 1.5
+    }
+  ]
+}

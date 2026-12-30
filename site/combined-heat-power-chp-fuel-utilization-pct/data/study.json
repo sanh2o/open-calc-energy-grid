@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1430,
+    "slug": "combined-heat-power-chp-fuel-utilization-pct",
+    "title": "CHP Cogeneration Primary Energy Savings: Why Waste-Heat Recovery Cuts Fuel by 28%",
+    "question": "If a standalone gas plant is 50% efficient and a boiler is 90% efficient, how much fuel does a combined-heat-and-power (CHP) plant save by capturing its own exhaust?",
+    "parent": "FacilityAtlas",
+    "section": "DS",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics VI",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "NL",
+      "US"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Engine CHP (40e/45h)",
+      "chpElecPct": 40,
+      "chpHeatPct": 45,
+      "refElecPct": 50
+    },
+    {
+      "name": "CCGT Dist Heat (48e/38h)",
+      "chpElecPct": 48,
+      "chpHeatPct": 38,
+      "refElecPct": 50
+    },
+    {
+      "name": "Micro-CHP (30e/58h)",
+      "chpElecPct": 30,
+      "chpHeatPct": 58,
+      "refElecPct": 50
+    },
+    {
+      "name": "Old Grid Ref (40%)",
+      "chpElecPct": 40,
+      "chpHeatPct": 45,
+      "refElecPct": 40
+    },
+    {
+      "name": "Modern Grid Ref (55%)",
+      "chpElecPct": 40,
+      "chpHeatPct": 45,
+      "refElecPct": 55
+    },
+    {
+      "name": "No Heat Use (40e/0h)",
+      "chpElecPct": 40,
+      "chpHeatPct": 0,
+      "refElecPct": 50
+    }
+  ]
+}

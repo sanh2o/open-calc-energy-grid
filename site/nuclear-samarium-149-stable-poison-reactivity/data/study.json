@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1426,
+    "slug": "nuclear-samarium-149-stable-poison-reactivity",
+    "title": "Samarium-149 Reactor Poison: Why This Shutdown Reactivity Tax NEVER Decays Away",
+    "question": "Unlike short-lived Xenon-135 (9.1 hr half-life), why does Samarium-149 build up permanently after reactor shutdown and wait until you pull the rods back out?",
+    "parent": "ScienceLedger",
+    "section": "DS",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics VI",
+    "places": [
+      "GLOBAL",
+      "FR",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Low Flux (1e13)",
+      "flux1e13": 1,
+      "daysShutdown": 10,
+      "burnupShare": 1.0
+    },
+    {
+      "name": "Mid PWR (3e13)",
+      "flux1e13": 3,
+      "daysShutdown": 10,
+      "burnupShare": 1.0
+    },
+    {
+      "name": "High PWR (5e13)",
+      "flux1e13": 5,
+      "daysShutdown": 10,
+      "burnupShare": 1.0
+    },
+    {
+      "name": "Short Outage (2 d)",
+      "flux1e13": 3,
+      "daysShutdown": 2,
+      "burnupShare": 1.0
+    },
+    {
+      "name": "Long Outage (30 d)",
+      "flux1e13": 3,
+      "daysShutdown": 30,
+      "burnupShare": 1.0
+    },
+    {
+      "name": "Research (1e14)",
+      "flux1e13": 10,
+      "daysShutdown": 15,
+      "burnupShare": 1.0
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Passive Solar Thermosiphon: How Just 10 °C of Hot Water Drives Pump-Free Roof Circulation</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1427</div>
+  <h1>How Passive Solar Thermosiphon: How Just 10 °C of Hot Water Drives Pump-Free Roof Circulation is computed</h1>
+  <p class="thesis">Exact Kell water-density correlation (0–100 °C) driving hydrostatic buoyancy head ΔP = Δρ·g·H with turbulent square-root loop-flow proxy.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">ΔP = (ρ(T_c) − ρ(T_h)) · g · H   |   h_mm = ΔP / g</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Kell, G. S. (1975), J. Chem. Eng. Data:</strong> Density, thermal expansivity, and compressibility of liquid water.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Flow-rate estimate uses a representative 22 mm copper loop coefficient; real loops depend heavily on elbow fittings and collector header geometry.</li><li>Assumes tank base stays strictly above collector top to prevent reverse nighttime cooling.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Thermosiphon", "brandSub": "Pump-Free Buoyancy", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Battery Warehouse Heat Death: Why 45 °C Cuts Shelf Life by 7× vs. 15 °C</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1423</div>
+  <h1>How Battery Warehouse Heat Death: Why 45 °C Cuts Shelf Life by 7× vs. 15 °C is computed</h1>
+  <p class="thesis">Exponential self-discharge decay using Q10 = 2.0 Arrhenius temperature-acceleration factor anchored at 25 °C.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">k(T) = k₂₅ · 2^((T − 25)/10)   |   SOC(t) = 100 · exp(−k·t)   |   t_½ = ln(2) / k</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Linden&#x27;s Handbook of Batteries (5th Ed.):</strong> Temperature dependence of self-discharge across Li-ion &amp; NiMH chemistries.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Actual self-discharge depends on state-of-charge (SOC) and chemistry (LFP &lt; NMC &lt; NiMH) as well as BMS quiescent drain.</li><li>Does not separate reversible charge loss from irreversible SEI calendar aging.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Shelf Half-Life", "brandSub": "Battery Arrhenius", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

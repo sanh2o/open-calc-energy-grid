@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-energy-grid",
   "theme": "Energy & the grid",
-  "title": "Energy & Grid Studies (102)",
-  "count": 102,
+  "title": "Energy & Grid Studies (112)",
+  "count": 112,
   "studies": [
     {
       "num": 129,
@@ -2658,6 +2658,276 @@
       "tone": "indigo",
       "status": "published",
       "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1421,
+      "slug": "ac-skin-effect-copper-depth-frequency-ohms",
+      "chunk": 133,
+      "section": "DS",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics VI",
+      "title": "AC Skin Effect: Why 50 Hz Wastes Thick Copper Cores & 1 MHz Uses Just 66 Microns",
+      "question": "If you double the radius of a thick copper AC cable, why does high-frequency alternating current refuse to flow through the middle of the wire?",
+      "hook": "Skin depth δ = √(ρ / (π·f·μ₀)) shrinks as 1/√f — confining",
+      "key_stat": "In pure copper (ρ = 1.68×10⁻⁸ Ω·m), AC skin depth drops from 9.22 mm at 50 Hz mains power to 0.65 mm at 10 kHz and just 65.2 μm at 1 MHz — forcing power-electronics engineers to weave thousands of hair-thin insulated strands (Litz wire) instead of solid bars!",
+      "blurb": "Exact electromagnetic skin-depth and AC-to-DC resistance-ratio calculator across frequency (Hz to MHz), conductor radius, and metal resistivity.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1422,
+      "slug": "geothermal-organic-rankine-brine-carnot-cap",
+      "chunk": 133,
+      "section": "DS",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics VI",
+      "title": "Low-Heat Geothermal ORC: Why 120 °C Brine Converts Only 11% Into Electricity",
+      "question": "If you pump 120 °C geothermal water from 3 km underground against 25 °C cooling air, why does the best Organic Rankine plant barely top 10–12% net efficiency?",
+      "hook": "Carnot caps 120 °C vs 25 °C at 24.2%, and real ORC turbines + pumps",
+      "key_stat": "Against 25 °C ambient air, 120 °C geothermal brine carries a hard Carnot ceiling of 24.2% — real Organic Rankine Cycle (ORC) plants capture ~55% of Carnot (13.3% gross), and parasitic brine-pump loads leave just 10.6% net electricity! Raising brine to 180 °C doubles net efficiency to 19.7%!",
+      "blurb": "Low-enthalpy geothermal Organic Rankine Cycle (ORC) calculator comparing Carnot ceiling, gross turbine efficiency, and net output after pumping losses.",
+      "parent": "SubsurfaceQuarry",
+      "places": [
+        "GLOBAL",
+        "US",
+        "NZ",
+        "KE"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1423,
+      "slug": "battery-arrhenius-self-discharge-shelf-life",
+      "chunk": 133,
+      "section": "DS",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics VI",
+      "title": "Battery Warehouse Heat Death: Why 45 °C Cuts Shelf Life by 7× vs. 15 °C",
+      "question": "If a stored battery slowly self-discharges at 3% per month at 25 °C, how fast does a hot desert warehouse drain it below the 50% safe storage floor?",
+      "hook": "Arrhenius kinetics double side-reaction rate roughly every +10 °C",
+      "key_stat": "Under Arrhenius Q10 ≈ 2.0 electrochemical kinetics, raising warehouse temperature from 15 °C to 45 °C accelerates parasitic self-discharge 8.0×! A pack that holds above 50% charge for 46.2 months in cool storage (3%/mo @ 25 °C) crashes to dead deep-discharge risk in just 5.8 months at 45 °C!",
+      "blurb": "Arrhenius battery self-discharge and storage half-life calculator comparing charge retention and months-to-50% across ambient warehouse temperatures.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "CN",
+        "US",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1424,
+      "slug": "microgrid-n-minus-1-spinning-reserve-mw",
+      "chunk": 133,
+      "section": "DS",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics VI",
+      "title": "Island Microgrid N−1 Reserve: Why One Giant Diesel Sets Your Entire Backup Cost",
+      "question": "If an island or factory runs 5 generators totaling 20 MW, how much extra spinning reserve (and wasted idle fuel) vanishes if you replace one 8 MW giant with smaller modular units?",
+      "hook": "The N−1 criterion forces spinning reserve ≥ largest single online",
+      "key_stat": "Under the N−1 reliability rule, spinning reserve must equal the single largest online generator: running 2×10 MW units forces a massive 50% headroom buffer (10 MW idle), whereas splitting the exact same 20 MW across 8×2.5 MW modular units slashes required reserve to just 12.5% (2.5 MW)!",
+      "blurb": "Microgrid N−1 contingency spinning-reserve calculator comparing required headroom %, idle capacity, and wasted standby fuel across unit granularity.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "CA",
+        "AU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1425,
+      "slug": "butler-volmer-electrode-exchange-current-loss",
+      "chunk": 133,
+      "section": "DS",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics VI",
+      "title": "Butler–Volmer Kinetics: Why Poor Catalysts Lose 0.3 V Before Any Current Flows",
+      "question": "In an electrolyzer or fuel cell, how much voltage efficiency disappears purely fighting the surface-activation barrier across different catalyst exchange currents j₀?",
+      "hook": "At high current density, the Tafel limit η = (RT/αF)·ln(j/j₀)",
+      "key_stat": "Because activation overpotential scales logarithmically as η = (RT / αF)·ln(j / j₀), a sluggish catalyst (j₀ = 10⁻⁶ A/cm²) wastes 0.79 V at 1 A/cm², 60 °C (~54% of the 1.48 V thermoneutral voltage!), whereas platinum (j₀ = 10⁻³ A/cm²) trims that barrier to 0.40 V (27%)!",
+      "blurb": "Exact Butler–Volmer / Tafel electrochemical activation-overpotential calculator comparing voltage loss and efficiency across catalyst exchange current j₀.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "JP"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1426,
+      "slug": "nuclear-samarium-149-stable-poison-reactivity",
+      "chunk": 133,
+      "section": "DS",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics VI",
+      "title": "Samarium-149 Reactor Poison: Why This Shutdown Reactivity Tax NEVER Decays Away",
+      "question": "Unlike short-lived Xenon-135 (9.1 hr half-life), why does Samarium-149 build up permanently after reactor shutdown and wait until you pull the rods back out?",
+      "hook": "Pm-149 decays (53.1 h) into stable Sm-149 — leaving an un-decaying",
+      "key_stat": "Because Samarium-149 is completely STABLE (zero radioactive decay!), shutting down a reactor converts leftover Promethium-149 (53.1 h half-life) into a permanent neutron absorber climbing from −0.44% (444 pcm) at equilibrium to −0.59% to −0.68% in PWRs (−0.94% in high-flux research cores) — forcing extra fuel enrichment or burn-out run time after every outage!",
+      "blurb": "Nuclear reactor Samarium-149 equilibrium vs. post-shutdown peak reactivity poison calculator across thermal neutron flux and fuel burnup.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "FR",
+        "US",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1427,
+      "slug": "thermosiphon-solar-water-buoyancy-head-flow",
+      "chunk": 133,
+      "section": "DS",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics VI",
+      "title": "Passive Solar Thermosiphon: How Just 10 °C of Hot Water Drives Pump-Free Roof Circulation",
+      "question": "With zero electric pump or controller, how much buoyancy pressure does a 1.5 m roof-mounted solar collector create just from warm water being lighter than cold?",
+      "hook": "Buoyancy head ΔP = Δρ·g·H rises sharply with water temperature",
+      "key_stat": "Raising water from 25 °C to 60 °C trims its density by 14.0 kg/m³ — generating 206 Pa of passive buoyancy head over a 1.5 m height difference! That's less than 0.03 PSI, yet inside smooth 22 mm copper pipes it circulates water silently with zero electricity for 20+ years!",
+      "blurb": "Passive solar thermosiphon buoyancy-pressure calculator quantifying density differential Δρ, driving head ΔP (Pa), and estimated laminar circulation flow.",
+      "parent": "FacilityAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "AU",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1428,
+      "slug": "dc-microgrid-12v-vs-48v-copper-mass-ratio",
+      "chunk": 133,
+      "section": "DS",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics VI",
+      "title": "12 V vs. 48 V DC Wiring: Why Quadrupling Voltage Slashes Copper Weight by 16×",
+      "question": "For a 3 kW solar battery bank 10 m away, how many kilograms of heavy copper cable vanish simply by switching from a 12 V DC bus to 48 V DC?",
+      "hook": "At equal power and % voltage drop, cable copper mass scales as",
+      "key_stat": "Delivering 3,000 W over 10 m (20 m round-trip) at 2% voltage drop demands 250 A on a 12 V bus — requiring a monstrous 358 mm² copper wire (64.2 kg)! Jumping to 48 V cuts current 4× and slashes copper mass by EXACTLY 16× down to just 4.01 kg!",
+      "blurb": "DC distribution bus-voltage copper-mass calculator comparing required current, wire cross-section, copper kg, and Joule loss across 12 V, 24 V, 48 V, and 400 V.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "KE"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1429,
+      "slug": "wind-shear-hellmann-hub-height-yield-gain",
+      "chunk": 133,
+      "section": "DS",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics VI",
+      "title": "Tall Wind Towers & Hellmann Shear: Why Going From 80 m to 140 m Adds +37% Power",
+      "question": "If the exact same wind turbine sits on a 140 m tower instead of an 80 m tower, how much extra wind power does it harvest above ground friction?",
+      "hook": "Power scales as (H / H₀)^(3α), amplifying modest wind-shear",
+      "key_stat": "Over rolling farmland (Hellmann exponent α = 0.20), raising hub height from 80 m to 140 m increases wind speed by 11.8% — yet because wind power scales as v³, harvested kinetic power leaps by EXACTLY +39.8%! Over rough forests (α = 0.30), that jump explodes to +65.6%!",
+      "blurb": "Hellmann power-law atmospheric wind-shear calculator quantifying hub-height wind speed boost and cubic power-density gain across terrain roughness.",
+      "parent": "GridAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "US",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1430,
+      "slug": "combined-heat-power-chp-fuel-utilization-pct",
+      "chunk": 133,
+      "section": "DS",
+      "section_name": "Energy, Thermodynamics, Grid & Storage Physics VI",
+      "title": "CHP Cogeneration Primary Energy Savings: Why Waste-Heat Recovery Cuts Fuel by 28%",
+      "question": "If a standalone gas plant is 50% efficient and a boiler is 90% efficient, how much fuel does a combined-heat-and-power (CHP) plant save by capturing its own exhaust?",
+      "hook": "EU Primary Energy Savings formula PES = 1 − 1/(CHP_e/Ref_e +",
+      "key_stat": "Under the EU Energy Efficiency Directive PES formula, a CHP plant delivering 40% electricity + 45% useful heat (85% total!) versus separate 50% power + 90% boiler benchmarks achieves EXACTLY 23.1% primary energy savings — turning 100 units of gas into the work of 130 units!",
+      "blurb": "Combined-heat-and-power (CHP) Primary Energy Savings calculator comparing cogeneration against separate grid generation and gas-boiler benchmarks.",
+      "parent": "FacilityAtlas",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "NL",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
       "tab_labels": [
         "Overview",
         "Calculator",

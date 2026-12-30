@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1425,
+    "slug": "butler-volmer-electrode-exchange-current-loss",
+    "title": "Butler–Volmer Kinetics: Why Poor Catalysts Lose 0.3 V Before Any Current Flows",
+    "question": "In an electrolyzer or fuel cell, how much voltage efficiency disappears purely fighting the surface-activation barrier across different catalyst exchange currents j₀?",
+    "parent": "GridAtlas",
+    "section": "DS",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "JP"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Platinum (1e-3)",
+      "logJ0": -3,
+      "currentAcm2": 1.0,
+      "tempC": 60
+    },
+    {
+      "name": "Nickel Alloy (1e-4)",
+      "logJ0": -4,
+      "currentAcm2": 1.0,
+      "tempC": 60
+    },
+    {
+      "name": "Cobalt Oxide (1e-5)",
+      "logJ0": -5,
+      "currentAcm2": 1.0,
+      "tempC": 60
+    },
+    {
+      "name": "Sluggish Metal (1e-6)",
+      "logJ0": -6,
+      "currentAcm2": 1.0,
+      "tempC": 60
+    },
+    {
+      "name": "Pt Low Load (0.1 A)",
+      "logJ0": -3,
+      "currentAcm2": 0.1,
+      "tempC": 60
+    },
+    {
+      "name": "Pt Hot (90 °C)",
+      "logJ0": -3,
+      "currentAcm2": 1.0,
+      "tempC": 90
+    }
+  ]
+}

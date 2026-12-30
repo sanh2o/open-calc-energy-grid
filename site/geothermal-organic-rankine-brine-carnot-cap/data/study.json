@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1422,
+    "slug": "geothermal-organic-rankine-brine-carnot-cap",
+    "title": "Low-Heat Geothermal ORC: Why 120 °C Brine Converts Only 11% Into Electricity",
+    "question": "If you pump 120 °C geothermal water from 3 km underground against 25 °C cooling air, why does the best Organic Rankine plant barely top 10–12% net efficiency?",
+    "parent": "SubsurfaceQuarry",
+    "section": "DS",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "NZ",
+      "KE"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Warm Aquifer (90 °C)",
+      "brineC": 90,
+      "ambientC": 25,
+      "pumpLossPct": 25
+    },
+    {
+      "name": "Binary Plant (120 °C)",
+      "brineC": 120,
+      "ambientC": 25,
+      "pumpLossPct": 20
+    },
+    {
+      "name": "Mid-Temp (150 °C)",
+      "brineC": 150,
+      "ambientC": 25,
+      "pumpLossPct": 16
+    },
+    {
+      "name": "High Binary (180 °C)",
+      "brineC": 180,
+      "ambientC": 25,
+      "pumpLossPct": 12
+    },
+    {
+      "name": "Desert Air (40 °C)",
+      "brineC": 120,
+      "ambientC": 40,
+      "pumpLossPct": 20
+    },
+    {
+      "name": "Iceland Cold (5 °C)",
+      "brineC": 120,
+      "ambientC": 5,
+      "pumpLossPct": 20
+    }
+  ]
+}

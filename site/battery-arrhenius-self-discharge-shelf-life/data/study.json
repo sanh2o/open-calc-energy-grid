@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1423,
+    "slug": "battery-arrhenius-self-discharge-shelf-life",
+    "title": "Battery Warehouse Heat Death: Why 45 °C Cuts Shelf Life by 7× vs. 15 °C",
+    "question": "If a stored battery slowly self-discharges at 3% per month at 25 °C, how fast does a hot desert warehouse drain it below the 50% safe storage floor?",
+    "parent": "GridAtlas",
+    "section": "DS",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics VI",
+    "places": [
+      "GLOBAL",
+      "CN",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Cold Storage (5 °C)",
+      "tempC": 5,
+      "baseRateMoPct": 3.0,
+      "months": 12
+    },
+    {
+      "name": "Cool Depot (15 °C)",
+      "tempC": 15,
+      "baseRateMoPct": 3.0,
+      "months": 12
+    },
+    {
+      "name": "Room Temp (25 °C)",
+      "tempC": 25,
+      "baseRateMoPct": 3.0,
+      "months": 12
+    },
+    {
+      "name": "Warm Garage (35 °C)",
+      "tempC": 35,
+      "baseRateMoPct": 3.0,
+      "months": 12
+    },
+    {
+      "name": "Hot Container (45 °C)",
+      "tempC": 45,
+      "baseRateMoPct": 3.0,
+      "months": 12
+    },
+    {
+      "name": "NiMH @ 25 °C (15%)",
+      "tempC": 25,
+      "baseRateMoPct": 15.0,
+      "months": 12
+    }
+  ]
+}

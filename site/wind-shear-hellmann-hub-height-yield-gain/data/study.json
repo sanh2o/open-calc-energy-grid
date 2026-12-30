@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1429,
+    "slug": "wind-shear-hellmann-hub-height-yield-gain",
+    "title": "Tall Wind Towers & Hellmann Shear: Why Going From 80 m to 140 m Adds +37% Power",
+    "question": "If the exact same wind turbine sits on a 140 m tower instead of an 80 m tower, how much extra wind power does it harvest above ground friction?",
+    "parent": "GridAtlas",
+    "section": "DS",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics VI",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Open Ocean (α=0.10)",
+      "refSpeedMs": 7.0,
+      "hubHeightM": 140,
+      "alpha": 0.1
+    },
+    {
+      "name": "Flat Plains (α=0.15)",
+      "refSpeedMs": 7.0,
+      "hubHeightM": 140,
+      "alpha": 0.15
+    },
+    {
+      "name": "Farmland (α=0.20)",
+      "refSpeedMs": 7.0,
+      "hubHeightM": 140,
+      "alpha": 0.2
+    },
+    {
+      "name": "Forest/Hills (α=0.30)",
+      "refSpeedMs": 7.0,
+      "hubHeightM": 140,
+      "alpha": 0.3
+    },
+    {
+      "name": "Ref 80 m Tower",
+      "refSpeedMs": 7.0,
+      "hubHeightM": 80,
+      "alpha": 0.2
+    },
+    {
+      "name": "Ultra-Tall 180 m",
+      "refSpeedMs": 7.0,
+      "hubHeightM": 180,
+      "alpha": 0.2
+    }
+  ]
+}

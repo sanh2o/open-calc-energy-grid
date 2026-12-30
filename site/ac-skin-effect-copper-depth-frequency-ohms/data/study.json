@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1421,
+    "slug": "ac-skin-effect-copper-depth-frequency-ohms",
+    "title": "AC Skin Effect: Why 50 Hz Wastes Thick Copper Cores & 1 MHz Uses Just 66 Microns",
+    "question": "If you double the radius of a thick copper AC cable, why does high-frequency alternating current refuse to flow through the middle of the wire?",
+    "parent": "GridAtlas",
+    "section": "DS",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "IN"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "EU Grid (50 Hz)",
+      "freqHz": 50,
+      "radiusMm": 15,
+      "relResistivity": 1.0
+    },
+    {
+      "name": "US Grid (60 Hz)",
+      "freqHz": 60,
+      "radiusMm": 15,
+      "relResistivity": 1.0
+    },
+    {
+      "name": "Aircraft (400 Hz)",
+      "freqHz": 400,
+      "radiusMm": 8,
+      "relResistivity": 1.0
+    },
+    {
+      "name": "Audio (10 kHz)",
+      "freqHz": 10000,
+      "radiusMm": 2,
+      "relResistivity": 1.0
+    },
+    {
+      "name": "EV Charger (100 kHz)",
+      "freqHz": 100000,
+      "radiusMm": 1.5,
+      "relResistivity": 1.0
+    },
+    {
+      "name": "RF Coil (1 MHz)",
+      "freqHz": 1000000,
+      "radiusMm": 1.0,
+      "relResistivity": 1.0
+    }
+  ]
+}

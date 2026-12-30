@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · 12 V vs. 48 V DC Wiring: Why Quadrupling Voltage Slashes Copper Weight by 16×</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1428</div>
+  <h1>How 12 V vs. 48 V DC Wiring: Why Quadrupling Voltage Slashes Copper Weight by 16× is computed</h1>
+  <p class="thesis">Exact Ohm&#x27;s-law voltage-drop conductor sizing for copper (ρ = 1.72×10⁻⁸ Ω·m, density = 8,960 kg/m³) at 2% round-trip drop.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">I = P / V   |   A = ρ · (2L) · P / (0.02 · V²)   |   m_Cu = ρ_mass · A · (2L)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>IEC 60364 / NEC Chapter 9:</strong> Copper resistivity and voltage-drop sizing guidelines.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Pure voltage-drop sizing; very short high-current runs may instead be constrained by thermal ampacity limits.</li><li>Excludes insulation jacket weight and connector contact resistance.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "12V vs 48V DC", "brandSub": "1/V\u00b2 Copper Scaling", "repo": "https://github.com/sanh2o/open-calc-energy-grid", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

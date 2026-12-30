@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1424,
+    "slug": "microgrid-n-minus-1-spinning-reserve-mw",
+    "title": "Island Microgrid N−1 Reserve: Why One Giant Diesel Sets Your Entire Backup Cost",
+    "question": "If an island or factory runs 5 generators totaling 20 MW, how much extra spinning reserve (and wasted idle fuel) vanishes if you replace one 8 MW giant with smaller modular units?",
+    "parent": "GridAtlas",
+    "section": "DS",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics VI",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "CA",
+      "AU"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "2 Big Units (10 MW)",
+      "loadMw": 20,
+      "unitCount": 2,
+      "largestMw": 10
+    },
+    {
+      "name": "4 Units (5 MW)",
+      "loadMw": 20,
+      "unitCount": 4,
+      "largestMw": 5
+    },
+    {
+      "name": "1 Giant + 4 Small",
+      "loadMw": 20,
+      "unitCount": 5,
+      "largestMw": 8
+    },
+    {
+      "name": "5 Equal (4 MW)",
+      "loadMw": 20,
+      "unitCount": 5,
+      "largestMw": 4
+    },
+    {
+      "name": "8 Modular (2.5 MW)",
+      "loadMw": 20,
+      "unitCount": 8,
+      "largestMw": 2.5
+    },
+    {
+      "name": "10 Modular (2 MW)",
+      "loadMw": 20,
+      "unitCount": 10,
+      "largestMw": 2
+    }
+  ]
+}

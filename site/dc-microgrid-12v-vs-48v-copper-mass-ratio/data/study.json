@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1428,
+    "slug": "dc-microgrid-12v-vs-48v-copper-mass-ratio",
+    "title": "12 V vs. 48 V DC Wiring: Why Quadrupling Voltage Slashes Copper Weight by 16×",
+    "question": "For a 3 kW solar battery bank 10 m away, how many kilograms of heavy copper cable vanish simply by switching from a 12 V DC bus to 48 V DC?",
+    "parent": "GridAtlas",
+    "section": "DS",
+    "section_name": "Energy, Thermodynamics, Grid & Storage Physics VI",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "KE"
+    ],
+    "hub": "open-calc-energy-grid",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "12 V RV / Solar",
+      "powerW": 3000,
+      "voltageV": 12,
+      "oneWayM": 10
+    },
+    {
+      "name": "24 V Cabin",
+      "powerW": 3000,
+      "voltageV": 24,
+      "oneWayM": 10
+    },
+    {
+      "name": "48 V Telecom/Home",
+      "powerW": 3000,
+      "voltageV": 48,
+      "oneWayM": 10
+    },
+    {
+      "name": "96 V Light EV",
+      "powerW": 3000,
+      "voltageV": 96,
+      "oneWayM": 10
+    },
+    {
+      "name": "400 V EV Pack",
+      "powerW": 3000,
+      "voltageV": 400,
+      "oneWayM": 10
+    },
+    {
+      "name": "48 V @ 20 m Run",
+      "powerW": 3000,
+      "voltageV": 48,
+      "oneWayM": 20
+    }
+  ]
+}
